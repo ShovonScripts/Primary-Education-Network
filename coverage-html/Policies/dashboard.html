@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for C:\xampp\htdocs\ProDo\penet\app\Policies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../_css/bootstrap.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/nv.d3.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/style.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../index.html">C:\xampp\htdocs\ProDo\penet\app</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Policies</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="EventPolicy.php.html#9">App\Policies\EventPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#9">App\Policies\OpinionPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#8">App\Policies\ResourcePolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#7">App\Policies\UserPolicy</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="OpinionPolicy.php.html#9">App\Policies\OpinionPolicy</a></td><td class="text-right">756</td></tr>
+       <tr><td><a href="EventPolicy.php.html#9">App\Policies\EventPolicy</a></td><td class="text-right">462</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#8">App\Policies\ResourcePolicy</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="UserPolicy.php.html#7">App\Policies\UserPolicy</a></td><td class="text-right">110</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="EventPolicy.php.html#11"><abbr title="App\Policies\EventPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#16"><abbr title="App\Policies\EventPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#25"><abbr title="App\Policies\EventPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#30"><abbr title="App\Policies\EventPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#39"><abbr title="App\Policies\EventPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#48"><abbr title="App\Policies\EventPolicy::publish">publish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#53"><abbr title="App\Policies\EventPolicy::cancel">cancel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#58"><abbr title="App\Policies\EventPolicy::toggleFeature">toggleFeature</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventPolicy.php.html#63"><abbr title="App\Policies\EventPolicy::register">register</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#11"><abbr title="App\Policies\OpinionPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#16"><abbr title="App\Policies\OpinionPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#25"><abbr title="App\Policies\OpinionPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#30"><abbr title="App\Policies\OpinionPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#40"><abbr title="App\Policies\OpinionPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#50"><abbr title="App\Policies\OpinionPolicy::submitForReview">submitForReview</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#56"><abbr title="App\Policies\OpinionPolicy::approve">approve</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#61"><abbr title="App\Policies\OpinionPolicy::reject">reject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#66"><abbr title="App\Policies\OpinionPolicy::requestRevision">requestRevision</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#71"><abbr title="App\Policies\OpinionPolicy::publish">publish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#76"><abbr title="App\Policies\OpinionPolicy::unpublish">unpublish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#81"><abbr title="App\Policies\OpinionPolicy::toggleFeature">toggleFeature</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#86"><abbr title="App\Policies\OpinionPolicy::schedule">schedule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#10"><abbr title="App\Policies\ResourcePolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#15"><abbr title="App\Policies\ResourcePolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#24"><abbr title="App\Policies\ResourcePolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#29"><abbr title="App\Policies\ResourcePolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#34"><abbr title="App\Policies\ResourcePolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#39"><abbr title="App\Policies\ResourcePolicy::publish">publish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#44"><abbr title="App\Policies\ResourcePolicy::toggleFeature">toggleFeature</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#49"><abbr title="App\Policies\ResourcePolicy::download">download</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#9"><abbr title="App\Policies\UserPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#14"><abbr title="App\Policies\UserPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#19"><abbr title="App\Policies\UserPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#24"><abbr title="App\Policies\UserPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#29"><abbr title="App\Policies\UserPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#34"><abbr title="App\Policies\UserPolicy::approve">approve</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserPolicy.php.html#39"><abbr title="App\Policies\UserPolicy::suspend">suspend</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="EventPolicy.php.html#63"><abbr title="App\Policies\EventPolicy::register">register</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="EventPolicy.php.html#16"><abbr title="App\Policies\EventPolicy::view">view</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="EventPolicy.php.html#30"><abbr title="App\Policies\EventPolicy::update">update</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="EventPolicy.php.html#39"><abbr title="App\Policies\EventPolicy::delete">delete</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#16"><abbr title="App\Policies\OpinionPolicy::view">view</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#30"><abbr title="App\Policies\OpinionPolicy::update">update</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#40"><abbr title="App\Policies\OpinionPolicy::delete">delete</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#15"><abbr title="App\Policies\ResourcePolicy::view">view</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#50"><abbr title="App\Policies\OpinionPolicy::submitForReview">submitForReview</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#56"><abbr title="App\Policies\OpinionPolicy::approve">approve</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#61"><abbr title="App\Policies\OpinionPolicy::reject">reject</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#66"><abbr title="App\Policies\OpinionPolicy::requestRevision">requestRevision</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#71"><abbr title="App\Policies\OpinionPolicy::publish">publish</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#76"><abbr title="App\Policies\OpinionPolicy::unpublish">unpublish</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#81"><abbr title="App\Policies\OpinionPolicy::toggleFeature">toggleFeature</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OpinionPolicy.php.html#86"><abbr title="App\Policies\OpinionPolicy::schedule">schedule</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#29"><abbr title="App\Policies\ResourcePolicy::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ResourcePolicy.php.html#34"><abbr title="App\Policies\ResourcePolicy::delete">delete</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserPolicy.php.html#14"><abbr title="App\Policies\UserPolicy::view">view</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserPolicy.php.html#24"><abbr title="App\Policies\UserPolicy::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserPolicy.php.html#29"><abbr title="App\Policies\UserPolicy::delete">delete</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.12</a> using <a href="https://www.php.net/" target="_top">PHP 8.2.12</a> and <a href="https://phpunit.de/">PHPUnit 11.5.55</a> at Sat Jun 13 5:01:06 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../_js/jquery.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/nv.d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([4,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([37,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,21,"<a href=\"EventPolicy.php.html#9\">App\\Policies\\EventPolicy<\/a>"],[0,27,"<a href=\"OpinionPolicy.php.html#9\">App\\Policies\\OpinionPolicy<\/a>"],[0,12,"<a href=\"ResourcePolicy.php.html#8\">App\\Policies\\ResourcePolicy<\/a>"],[0,10,"<a href=\"UserPolicy.php.html#7\">App\\Policies\\UserPolicy<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"EventPolicy.php.html#11\">App\\Policies\\EventPolicy::viewAny<\/a>"],[0,3,"<a href=\"EventPolicy.php.html#16\">App\\Policies\\EventPolicy::view<\/a>"],[0,1,"<a href=\"EventPolicy.php.html#25\">App\\Policies\\EventPolicy::create<\/a>"],[0,3,"<a href=\"EventPolicy.php.html#30\">App\\Policies\\EventPolicy::update<\/a>"],[0,3,"<a href=\"EventPolicy.php.html#39\">App\\Policies\\EventPolicy::delete<\/a>"],[0,1,"<a href=\"EventPolicy.php.html#48\">App\\Policies\\EventPolicy::publish<\/a>"],[0,1,"<a href=\"EventPolicy.php.html#53\">App\\Policies\\EventPolicy::cancel<\/a>"],[0,1,"<a href=\"EventPolicy.php.html#58\">App\\Policies\\EventPolicy::toggleFeature<\/a>"],[0,7,"<a href=\"EventPolicy.php.html#63\">App\\Policies\\EventPolicy::register<\/a>"],[0,1,"<a href=\"OpinionPolicy.php.html#11\">App\\Policies\\OpinionPolicy::viewAny<\/a>"],[0,3,"<a href=\"OpinionPolicy.php.html#16\">App\\Policies\\OpinionPolicy::view<\/a>"],[0,1,"<a href=\"OpinionPolicy.php.html#25\">App\\Policies\\OpinionPolicy::create<\/a>"],[0,3,"<a href=\"OpinionPolicy.php.html#30\">App\\Policies\\OpinionPolicy::update<\/a>"],[0,3,"<a href=\"OpinionPolicy.php.html#40\">App\\Policies\\OpinionPolicy::delete<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#50\">App\\Policies\\OpinionPolicy::submitForReview<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#56\">App\\Policies\\OpinionPolicy::approve<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#61\">App\\Policies\\OpinionPolicy::reject<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#66\">App\\Policies\\OpinionPolicy::requestRevision<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#71\">App\\Policies\\OpinionPolicy::publish<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#76\">App\\Policies\\OpinionPolicy::unpublish<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#81\">App\\Policies\\OpinionPolicy::toggleFeature<\/a>"],[0,2,"<a href=\"OpinionPolicy.php.html#86\">App\\Policies\\OpinionPolicy::schedule<\/a>"],[0,1,"<a href=\"ResourcePolicy.php.html#10\">App\\Policies\\ResourcePolicy::viewAny<\/a>"],[0,3,"<a href=\"ResourcePolicy.php.html#15\">App\\Policies\\ResourcePolicy::view<\/a>"],[0,1,"<a href=\"ResourcePolicy.php.html#24\">App\\Policies\\ResourcePolicy::create<\/a>"],[0,2,"<a href=\"ResourcePolicy.php.html#29\">App\\Policies\\ResourcePolicy::update<\/a>"],[0,2,"<a href=\"ResourcePolicy.php.html#34\">App\\Policies\\ResourcePolicy::delete<\/a>"],[0,1,"<a href=\"ResourcePolicy.php.html#39\">App\\Policies\\ResourcePolicy::publish<\/a>"],[0,1,"<a href=\"ResourcePolicy.php.html#44\">App\\Policies\\ResourcePolicy::toggleFeature<\/a>"],[0,1,"<a href=\"ResourcePolicy.php.html#49\">App\\Policies\\ResourcePolicy::download<\/a>"],[0,1,"<a href=\"UserPolicy.php.html#9\">App\\Policies\\UserPolicy::viewAny<\/a>"],[0,2,"<a href=\"UserPolicy.php.html#14\">App\\Policies\\UserPolicy::view<\/a>"],[0,1,"<a href=\"UserPolicy.php.html#19\">App\\Policies\\UserPolicy::create<\/a>"],[0,2,"<a href=\"UserPolicy.php.html#24\">App\\Policies\\UserPolicy::update<\/a>"],[0,2,"<a href=\"UserPolicy.php.html#29\">App\\Policies\\UserPolicy::delete<\/a>"],[0,1,"<a href=\"UserPolicy.php.html#34\">App\\Policies\\UserPolicy::approve<\/a>"],[0,1,"<a href=\"UserPolicy.php.html#39\">App\\Policies\\UserPolicy::suspend<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
