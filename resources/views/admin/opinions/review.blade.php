@@ -142,6 +142,10 @@
               <h3 class="text-xs font-bold text-text-primary uppercase tracking-wider">{{ __('Quick Actions') }}</h3>
             </div>
             <div class="px-5 py-4 space-y-2">
+              <a href="{{ route('admin.opinions.edit', $opinion) }}" class="btn btn-secondary btn-sm btn-block inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>{{ __('Edit Opinion') }}</span>
+              </a>
               <button @click="approveArticle()" class="btn btn-primary btn-sm btn-block inline-flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>{{ __('Approve & Publish') }}</span>
@@ -179,6 +183,18 @@
               <template x-if="scheduleDate">
                 <button @click="schedulePublish()" class="btn btn-primary btn-sm btn-block">{{ __('Set Schedule') }}</button>
               </template>
+              @if($opinion->status->value === 'published')
+              <hr class="border-border">
+              <button @click="unpublishOpinion()" class="btn btn-warning btn-sm btn-block inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                <span>{{ __('Unpublish') }}</span>
+              </button>
+              @endif
+              <hr class="border-border">
+              <button @click="deleteOpinion()" class="btn btn-danger btn-sm btn-block inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                <span>{{ __('Delete Opinion') }}</span>
+              </button>
             </div>
           </div>
 
@@ -351,6 +367,33 @@
           const data = await res.json();
           if (data.success) { alert('{{ __('Schedule set') }}'); location.reload(); }
           else { alert('{{ __('Error') }}: ' + (data.message || '{{ __('Schedule failed') }}')); }
+        } catch { alert('{{ __('Server error') }}'); }
+        finally { this.submitting = false; }
+      },
+
+      async unpublishOpinion() {
+        if (this.submitting) return;
+        if (!confirm('{{ __('This opinion will be unpublished and hidden from public?') }}')) return;
+        this.submitting = true;
+        try {
+          const res = await fetch('{{ route("admin.opinions.unpublish", $opinion) }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' } });
+          const data = await res.json();
+          if (data.success) { alert('{{ __('Opinion unpublished') }}'); location.reload(); }
+          else { alert('{{ __('Error') }}: ' + (data.message || '{{ __('Unpublish failed') }}')); }
+        } catch { alert('{{ __('Server error') }}'); }
+        finally { this.submitting = false; }
+      },
+
+      async deleteOpinion() {
+        if (this.submitting) return;
+        if (!confirm('{{ __('Are you sure you want to delete this opinion? This cannot be undone.') }}')) return;
+        this.submitting = true;
+        try {
+          const form = new FormData();
+          form.append('_method', 'DELETE');
+          const res = await fetch('{{ route("admin.opinions.destroy", $opinion) }}', { method: 'POST', body: form, headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' } });
+          if (res.ok) { window.location.href = '{{ route("admin.opinions") }}'; }
+          else { const data = await res.json(); alert('{{ __('Error') }}: ' + (data.message || '{{ __('Delete failed') }}')); }
         } catch { alert('{{ __('Server error') }}'); }
         finally { this.submitting = false; }
       },

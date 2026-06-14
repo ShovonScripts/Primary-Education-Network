@@ -47,6 +47,21 @@ class OpinionService
         return $opinion;
     }
 
+    public function createAndPublish(User $user, array $data): Opinion
+    {
+        $opinion = new Opinion();
+        $opinion->user_id = $user->id;
+        $opinion->status = OpinionStatus::Published;
+        $opinion->published_at = now();
+
+        $this->fillFields($opinion, $data);
+
+        $opinion->slug = Str::slug($opinion->title) . '-' . Str::random(6);
+        $opinion->save();
+
+        return $opinion;
+    }
+
     public function submitForReview(Opinion $opinion, User $user, ?string $note = null): Opinion
     {
         $opinion->status = OpinionStatus::Pending;

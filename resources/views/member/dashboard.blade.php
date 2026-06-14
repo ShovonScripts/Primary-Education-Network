@@ -342,7 +342,7 @@
         <div class="card-body space-y-3">
           @forelse($achievements as $badge)
             <x-member.achievement-badge
-              icon="{{ $badge['icon'] }}"
+              :icon="$badge['icon']"
               title="{{ $badge['title'] }}"
               description="{{ $badge['description'] }}"
               :earned="$badge['earned']"

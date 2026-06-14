@@ -93,6 +93,17 @@ class PublicOpinionService
         });
     }
 
+    public function getBestPost(): ?Opinion
+    {
+        return Cache::remember('public_best_opinion', self::CACHE_TTL, function () {
+            return Opinion::published()
+                ->with(['author', 'category'])
+                ->popular()
+                ->orderBy('published_at', 'desc')
+                ->first();
+        });
+    }
+
     public function getRelatedOpinions(Opinion $opinion, int $limit = 3)
     {
         $related = collect();

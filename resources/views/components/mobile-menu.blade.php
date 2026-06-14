@@ -34,7 +34,7 @@
 
     {{-- Header --}}
     <div class="flex items-center justify-between px-5 py-4 border-b border-border">
-      <x-site-logo size="sm" />
+      <x-site-logo size="sm" settingKey="logo_path" />
       <button type="button" @click="open = false"
               class="btn btn-ghost btn-sm btn-icon"
               aria-label="{{ __('Close menu') }}">

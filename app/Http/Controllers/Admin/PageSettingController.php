@@ -56,12 +56,37 @@ class PageSettingController extends Controller
         $validated['show_breadcrumb'] = $request->boolean('show_breadcrumb');
         $validated['is_active'] = $request->boolean('is_active');
 
+        $sections = $pageSetting->sections ?? [];
+
         if (isset($validated['sections'])) {
             foreach ($validated['sections'] as $key => $section) {
-                $validated['sections'][$key]['visible'] = filter_var($section['visible'] ?? false, FILTER_VALIDATE_BOOLEAN);
-                $validated['sections'][$key]['title'] = $section['title'] ?? null;
+                $sections[$key]['visible'] = filter_var($section['visible'] ?? false, FILTER_VALIDATE_BOOLEAN);
+                $sections[$key]['title'] = $section['title'] ?? null;
+
+                if ($key === 'executive_message') {
+                    $sections[$key]['name'] = $section['name'] ?? null;
+                    $sections[$key]['message'] = $section['message'] ?? null;
+                    $sections[$key]['date'] = $section['date'] ?? null;
+
+                    $removeImage = !empty($section['remove_image']);
+                    $hasNewImage = $request->hasFile("sections.$key.image");
+
+                    if ($removeImage) {
+                        $sections[$key]['image'] = null;
+                    }
+
+                    if ($hasNewImage) {
+                        $file = $request->file("sections.$key.image");
+                        if ($file->isValid()) {
+                            $path = $file->store('executive-messages', 'public');
+                            $sections[$key]['image'] = Storage::url($path);
+                        }
+                    }
+                }
             }
         }
+
+        $validated['sections'] = $sections;
 
         $slides = $pageSetting->hero_slides ?? [];
 

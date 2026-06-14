@@ -6,110 +6,20 @@
 @section('content')
 
 {{-- ============================================================
-     SECTION 1 — HERO
+     HERO
      ============================================================ --}}
-<section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white"
-         aria-label="{{ __('যোগাযোগ হিরো') }}">
-  <div class="absolute inset-0 opacity-[0.07]"
-       style="background-image:
-         radial-gradient(circle at 20% 30%, rgba(200,149,46,0.4) 0%, transparent 50%),
-         radial-gradient(circle at 80% 70%, rgba(59,130,246,0.2) 0%, transparent 50%);"
-       aria-hidden="true"></div>
-  <div class="absolute inset-0 opacity-[0.03]"
-       style="background-image: linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px); background-size: 4rem 4rem;"
-       aria-hidden="true"></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
-    <div class="grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 xl:col-span-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-radius-full bg-white/10 backdrop-blur-sm border border-white/10 text-gold-300 text-caption font-semibold tracking-wider mb-6">
-          <span class="w-1.5 h-1.5 rounded-radius-full bg-gold-400 animate-pulse" aria-hidden="true"></span>
-          {{ __('Contact') }}
-        </div>
-
-        <h1 class="text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
-          {{ __('আমাদের সাথে') }}<br>
-          <span class="text-gold-300">{{ __('যোগাযোগ করুন') }}</span>
-        </h1>
-
-        <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-xl leading-relaxed">
-          {{ __('আপনার প্রশ্ন, মতামত ও পরামর্শ আমাদের কাছে গুরুত্বপূর্ণ। প্রাথমিক শিক্ষা নেটওয়ার্ক সম্পর্কে জানতে, অংশ নিতে বা সহযোগিতা করতে আজই আমাদের সাথে যোগাযোগ করুন।') }}
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="#form" class="btn btn-gold btn-lg">
-            {{ __('মেসেজ পাঠান') }}
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </a>
-          <a href="#faq" class="btn btn-ghost btn-lg text-white border-white/30 hover:bg-white/10 hover:text-white hover:border-white/60">
-            {{ __('সাধারণ জিজ্ঞাসা') }}
-          </a>
-        </div>
-
-        {{-- Contact stats --}}
-        <div class="mt-12 pt-8 border-t border-white/10">
-          <div class="grid grid-cols-4 gap-4 sm:gap-6">
-            <div>
-              <p class="text-display-sm text-gold-300 !font-bold !font-family-display leading-none">১</p>
-              <p class="mt-1.5 text-caption text-deep-green-200/70">{{ __('জাতীয় অফিস') }}</p>
-            </div>
-            <div>
-              <p class="text-display-sm text-gold-300 !font-bold !font-family-display leading-none">৮</p>
-              <p class="mt-1.5 text-caption text-deep-green-200/70">{{ __('বিভাগীয় অফিস') }}</p>
-            </div>
-            <div>
-              <p class="text-display-sm text-gold-300 !font-bold !font-family-display leading-none">৬৪</p>
-              <p class="mt-1.5 text-caption text-deep-green-200/70">{{ __('জেলা সমন্বয়') }}</p>
-            </div>
-            <div>
-              <p class="text-display-sm text-gold-300 !font-bold !font-family-display leading-none">২৪/৭</p>
-              <p class="mt-1.5 text-caption text-deep-green-200/70">{{ __('অনলাইন সাপোর্ট') }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {{-- Visual --}}
-      <div class="lg:col-span-5 xl:col-span-6 hidden lg:block" aria-hidden="true">
-        <div class="relative">
-          <div class="relative rounded-radius-2xl overflow-hidden shadow-2xl">
-            <div class="aspect-[4/3] bg-gradient-to-br from-deep-green-600/40 via-deep-green-500/20 to-deep-green-800/40 backdrop-blur-sm border border-white/10">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="relative w-full h-full flex items-center justify-center">
-                  <svg class="w-24 h-24 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                  <svg class="w-20 h-20 text-white/10 ml-8 mt-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                  </svg>
-                  <svg class="absolute w-full h-full text-white/5" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="0.5">
-                    <circle cx="200" cy="150" r="4" fill="currentColor"/>
-                    <circle cx="80" cy="80" r="3" fill="currentColor"/>
-                    <circle cx="320" cy="80" r="3" fill="currentColor"/>
-                    <circle cx="100" cy="220" r="2" fill="currentColor"/>
-                    <circle cx="300" cy="220" r="2" fill="currentColor"/>
-                    <line x1="200" y1="150" x2="80" y2="80" stroke-dasharray="4 4"/>
-                    <line x1="200" y1="150" x2="320" y2="80" stroke-dasharray="4 4"/>
-                    <line x1="80" y1="80" x2="320" y2="80" stroke-dasharray="4 4"/>
-                    <line x1="200" y1="150" x2="100" y2="220" stroke-dasharray="4 4"/>
-                    <line x1="200" y1="150" x2="300" y2="220" stroke-dasharray="4 4"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="absolute -top-4 -right-4 w-20 h-20 rounded-radius-2xl bg-gold-500 shadow-lg flex flex-col items-center justify-center text-deep-green-950">
-            <span class="text-heading font-bold leading-none">উত্তর</span>
-            <span class="text-micro font-semibold tracking-wider mt-0.5">{{ __('২৪ ঘণ্টা') }}</span>
-          </div>
-          <div class="absolute -bottom-4 -left-4 px-4 py-3 rounded-radius-xl bg-white/10 backdrop-blur-md border border-white/10">
-            <p class="text-caption font-semibold text-white/80">{{ __('pen.edu.bd/contact') }}</p>
-          </div>
-        </div>
-      </div>
+<section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
+      {{ __('যোগাযোগ করুন') }}
+    </h1>
+    <p class="mt-4 text-lg text-white/60 max-w-2xl">
+      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক সম্পর্কে জানতে, অংশ নিতে বা সহযোগিতা করতে আজই আমাদের সাথে যোগাযোগ করুন।') }}
+    </p>
+    <div class="mt-8">
+      <a href="#form" class="btn btn-gold btn-lg">
+        {{ __('মেসেজ পাঠান') }}
+      </a>
     </div>
   </div>
 </section>

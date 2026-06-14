@@ -5,19 +5,19 @@
 @section('og_type', 'website')
 
 @section('content')
-    <section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white">
-        <div class="absolute inset-0 opacity-[0.07]"
-             style="background-image: radial-gradient(circle at 20% 30%, rgba(200,149,46,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(59,130,246,0.2) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(0,0,0,0.15) 0%, transparent 40%);" aria-hidden="true"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-            <div class="relative">
-                <h1 class="text-3xl md:text-4xl font-bold mb-4">{{ __('Resource Center') }}</h1>
-                <p class="text-lg text-white/80 max-w-2xl">{{ __('শিক্ষকদের জন্য শিক্ষামূলক রিসোর্স, গাইডলাইন, টেমপ্লেট ও অন্যান্য উপকরণ') }}</p>
-            </div>
+    <section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
+                {{ __('রিসোর্স সেন্টার') }}
+            </h1>
+            <p class="mt-4 text-lg text-white/60 max-w-2xl">
+                {{ __('শিক্ষকদের জন্য শিক্ষামূলক রিসোর্স, গাইডলাইন, টেমপ্লেট ও অন্যান্য উপকরণ') }}
+            </p>
         </div>
     </section>
 
     @if ($featured->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($featured as $resource)
                     <a href="{{ route('resources.show', $resource) }}"

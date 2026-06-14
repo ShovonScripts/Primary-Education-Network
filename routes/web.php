@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\PageSettingController;
 use App\Http\Controllers\Member\NotificationController as MemberNotificationController;
 use App\Http\Controllers\Member\SettingsController as MemberSettingsController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,7 +56,38 @@ Route::get('/sitemap.xml', function () {
 
 Route::get('/', function () {
     $pageSetting = app(\App\Services\PageSettingService::class)->get('home');
-    return view('public.home', compact('pageSetting'));
+
+    $totalTeachers = \App\Models\User::count();
+    $totalOpinions = \App\Models\Opinion::published()->count();
+    $totalEvents = \App\Models\Event::published()->count();
+    $totalUpcoming = \App\Models\Event::published()->upcoming()->count();
+
+    $featuredOpinions = \App\Models\Opinion::published()
+        ->with(['author', 'category', 'author.district'])
+        ->where(function ($q) {
+            $q->where('is_on_homepage', true)
+              ->orWhere('is_featured', true);
+        })
+        ->latest('published_at')
+        ->limit(3)
+        ->get();
+
+    if ($featuredOpinions->count() < 3) {
+        $existingIds = $featuredOpinions->pluck('id');
+        $fallback = \App\Models\Opinion::published()
+            ->with(['author', 'category', 'author.district'])
+            ->whereNotIn('id', $existingIds)
+            ->latest('published_at')
+            ->limit(3 - $featuredOpinions->count())
+            ->get();
+        $featuredOpinions = $featuredOpinions->concat($fallback);
+    }
+
+    $partners = \App\Models\Partner::active()->ordered()->get();
+
+    return view('public.home', compact(
+        'pageSetting', 'totalTeachers', 'totalOpinions', 'totalEvents', 'totalUpcoming', 'featuredOpinions', 'partners'
+    ));
 })->name('home');
 Route::get('/about', fn () => view('public.about'))->name('about');
 Route::get('/activities', fn () => view('public.activities'))->name('activities');
@@ -72,6 +104,9 @@ Route::post('/resources/{resource}/download', [PublicResourceController::class, 
 Route::get('/search', PublicSearchController::class)->name('search');
 Route::get('/opinions', [PublicOpinionController::class, 'index'])->name('opinions');
 Route::get('/opinions/{opinion}', [PublicOpinionController::class, 'show'])->name('opinions.show');
+Route::post('/opinions/quick', [PublicOpinionController::class, 'quickStore'])
+    ->name('opinions.quick')
+    ->middleware('auth');
 
 /*
 |--------------------------------------------------------------------------
@@ -175,6 +210,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/opinions/{opinion}/unpublish', [AdminOpinionController::class, 'unpublish'])->name('opinions.unpublish');
     Route::post('/opinions/{opinion}/feature', [AdminOpinionController::class, 'toggleFeature'])->name('opinions.feature');
     Route::post('/opinions/{opinion}/schedule', [AdminOpinionController::class, 'schedule'])->name('opinions.schedule');
+    Route::get('/opinions/{opinion}/edit', [AdminOpinionController::class, 'edit'])->name('opinions.edit');
+    Route::put('/opinions/{opinion}', [AdminOpinionController::class, 'update'])->name('opinions.update');
+    Route::delete('/opinions/{opinion}', [AdminOpinionController::class, 'destroy'])->name('opinions.destroy');
 
     Route::get('/events/create', [AdminEventController::class, 'create'])->name('events.create');
     Route::post('/events', [AdminEventController::class, 'store'])->name('events.store');
@@ -224,6 +262,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/notifications/broadcast', [AdminNotificationController::class, 'broadcast'])->name('notifications.broadcast');
 
     Route::get('/system/status', fn () => view('admin.system.status'))->name('system.status');
+
+    Route::get('/partners', [PartnerController::class, 'index'])->name('partners');
+    Route::get('/partners/create', [PartnerController::class, 'create'])->name('partners.create');
+    Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');
+    Route::get('/partners/{partner}/edit', [PartnerController::class, 'edit'])->name('partners.edit');
+    Route::put('/partners/{partner}', [PartnerController::class, 'update'])->name('partners.update');
+    Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
+    Route::post('/partners/{partner}/toggle-active', [PartnerController::class, 'toggleActive'])->name('partners.toggle-active');
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');

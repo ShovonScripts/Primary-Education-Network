@@ -360,6 +360,46 @@
                            class="form-input w-full text-sm"
                            placeholder="{{ __('Override section title (optional)') }}">
                   </div>
+
+                  @if($sectionKey === 'executive_message')
+                  <div class="mt-4 pl-[42px] space-y-4 border-t border-border pt-4">
+                    <div class="form-group">
+                      <label class="form-label text-xs">{{ __('President Name') }}</label>
+                      <input type="text" name="sections[{{ $sectionKey }}][name]"
+                             value="{{ $stored['name'] ?? '' }}"
+                             class="form-input w-full text-sm"
+                             placeholder="{{ __('e.g. অধ্যাপক ড. আব্দুল্লাহ আল-মামুন') }}">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label text-xs">{{ __('Message') }}</label>
+                      <textarea name="sections[{{ $sectionKey }}][message]" rows="4"
+                                class="form-input w-full text-sm"
+                                placeholder="{{ __('Message text...') }}">{{ $stored['message'] ?? '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label text-xs">{{ __('Date') }}</label>
+                      <input type="text" name="sections[{{ $sectionKey }}][date]"
+                             value="{{ $stored['date'] ?? '' }}"
+                             class="form-input w-full text-sm"
+                             placeholder="{{ __('e.g. জুন ২০২৬') }}">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label text-xs">{{ __('Photo') }}</label>
+                      @if(!empty($stored['image']))
+                        <div class="mb-3 flex items-center gap-4">
+                          <img src="{{ $stored['image'] }}" class="w-20 h-20 rounded-full object-cover border-2 border-border shadow-sm" alt="">
+                          <label class="inline-flex items-center gap-1.5 text-xs text-error-600 cursor-pointer hover:text-error-700 select-none">
+                            <input type="checkbox" name="sections[{{ $sectionKey }}][remove_image]" value="1">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            {{ __('Remove') }}
+                          </label>
+                        </div>
+                      @endif
+                      <input type="file" name="sections[{{ $sectionKey }}][image]" accept="image/*"
+                             class="block w-full text-sm text-text-tertiary file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-deep-green-50 file:text-deep-green-700 hover:file:bg-deep-green-100">
+                    </div>
+                  </div>
+                  @endif
                 </div>
 
                 {{-- Status badge --}}

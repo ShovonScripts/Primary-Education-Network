@@ -23,10 +23,17 @@ class SettingsSeeder extends Seeder
             ['key' => 'meta_description', 'value' => 'প্রাথমিক শিক্ষা নেটওয়ার্ক - বাংলাদেশের প্রাথমিক শিক্ষার মানোন্নয়নে নিবেদিত একটি ডিজিটাল প্ল্যাটফর্ম', 'group' => 'seo', 'type' => 'string', 'label' => 'Meta Description'],
             ['key' => 'google_analytics_id', 'value' => '', 'group' => 'seo', 'type' => 'string', 'label' => 'Google Analytics ID'],
             ['key' => 'primary_color', 'value' => '#166534', 'group' => 'appearance', 'type' => 'string', 'label' => 'Primary Color'],
-            ['key' => 'logo_path', 'value' => '', 'group' => 'appearance', 'type' => 'string', 'label' => 'Logo'],
+            ['key' => 'logo_path', 'value' => '', 'group' => 'appearance', 'type' => 'string', 'label' => 'Header Logo'],
+            ['key' => 'footer_logo_path', 'value' => '', 'group' => 'appearance', 'type' => 'string', 'label' => 'Footer Logo'],
             ['key' => 'favicon_path', 'value' => '', 'group' => 'appearance', 'type' => 'string', 'label' => 'Favicon'],
             ['key' => 'default_notification_channels', 'value' => '["mail","database"]', 'group' => 'notifications', 'type' => 'json', 'label' => 'Default Notification Channels'],
             ['key' => 'opinion_auto_approve', 'value' => 'false', 'group' => 'notifications', 'type' => 'boolean', 'label' => 'Auto Approve Opinions'],
+
+            // Social Links
+            ['key' => 'facebook_url', 'value' => '#', 'group' => 'social', 'type' => 'string', 'label' => 'Facebook URL'],
+            ['key' => 'twitter_url', 'value' => '#', 'group' => 'social', 'type' => 'string', 'label' => 'X (Twitter) URL'],
+            ['key' => 'linkedin_url', 'value' => '#', 'group' => 'social', 'type' => 'string', 'label' => 'LinkedIn URL'],
+            ['key' => 'youtube_url', 'value' => '#', 'group' => 'social', 'type' => 'string', 'label' => 'YouTube URL'],
         ];
 
         foreach ($settings as $setting) {

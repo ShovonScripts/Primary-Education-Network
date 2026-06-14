@@ -58,7 +58,7 @@
                   <p class="text-xs text-text-tertiary mt-0.5">{{ $setting['key'] }}</p>
                 </div>
                 <div class="px-6 py-5">
-                  @if(in_array($setting['key'], ['logo_path', 'favicon_path']))
+                  @if(in_array($setting['key'], ['logo_path', 'footer_logo_path', 'favicon_path']))
                     @if($setting['value'])
                       <div class="mb-4">
                         <img src="{{ asset('storage/' . $setting['value']) }}" alt="{{ $setting['label'] }}" class="max-w-[200px] max-h-[60px] rounded-lg border border-border shadow-sm">

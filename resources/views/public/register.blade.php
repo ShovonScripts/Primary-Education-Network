@@ -115,7 +115,7 @@
           {{-- Gender --}}
           <div>
             <label class="form-label form-label-required">লিঙ্গ</label>
-            <div class="flex gap-6 mt-2">
+            <div class="flex flex-wrap gap-4 mt-2">
               <label class="form-radio-group">
                 <input type="radio" name="gender" value="male" x-model="form.gender" class="form-radio">
                 <span class="form-radio-label">পুরুষ</span>

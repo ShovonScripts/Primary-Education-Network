@@ -23,6 +23,9 @@ class DemoDataSeeder extends Seeder
         $dhaka = Division::where('slug', 'dhaka')->first();
 
         // Admin user
+        $adminDistrict = \App\Models\District::where('division_id', $dhaka->id)->first();
+        $adminUpazila = \App\Models\Upazila::where('district_id', $adminDistrict?->id)->first();
+
         $admin = User::factory()->create([
             'name' => 'প্রশাসক',
             'email' => 'admin@pen.gov.bd',
@@ -32,6 +35,8 @@ class DemoDataSeeder extends Seeder
             'designation' => Designation::UpazilaEducationOfficer->value,
             'school' => 'প্রাথমিক শিক্ষা নেটওয়ার্ক',
             'division_id' => $dhaka->id,
+            'district_id' => $adminDistrict?->id,
+            'upazila_id' => $adminUpazila?->id,
             'status' => 'active',
         ]);
         $admin->roles()->attach($adminRole->id);
@@ -56,6 +61,8 @@ class DemoDataSeeder extends Seeder
         $categories = OpinionCategory::all();
         $districts = \App\Models\District::where('division_id', $dhaka->id)->get();
 
+        $upazilas = \App\Models\Upazila::whereIn('district_id', $districts->pluck('id'))->get();
+
         foreach ($teachers as $i => $teacherData) {
             $user = User::factory()->create([
                 'name' => $teacherData['name'],
@@ -68,6 +75,7 @@ class DemoDataSeeder extends Seeder
                 'bio' => $teacherData['bio'],
                 'division_id' => $dhaka->id,
                 'district_id' => $districts->random()->id,
+                'upazila_id' => $upazilas->random()->id,
                 'status' => 'active',
             ]);
             $user->roles()->attach($memberRole->id);

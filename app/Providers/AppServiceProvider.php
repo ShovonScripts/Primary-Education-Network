@@ -39,7 +39,9 @@ use App\Listeners\QueueMetricSubscriber;
 use App\Listeners\SendEmailVerificationHandler;
 use App\Models\Event;
 use App\Models\Opinion;
+use App\Models\Partner;
 use App\Models\Resource;
+use App\Policies\PartnerPolicy;
 use App\Policies\ResourcePolicy;
 use App\Models\User;
 use App\Policies\EventPolicy;
@@ -78,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Opinion::class, OpinionPolicy::class);
         Gate::policy(Event::class, EventPolicy::class);
         Gate::policy(Resource::class, ResourcePolicy::class);
+        Gate::policy(Partner::class, PartnerPolicy::class);
     }
 
     protected function registerEvents(): void

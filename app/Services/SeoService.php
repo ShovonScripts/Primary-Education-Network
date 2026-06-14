@@ -100,7 +100,7 @@ class SeoService
         }
 
         if ($seo['json_ld']) {
-            $tags .= '<script type="application/ld+json">' . $seo['json_ld'] . '</script>' . "\n";
+            $tags .= '<script type="application/ld+json">' . e($seo['json_ld']) . '</script>' . "\n";
         }
 
         return $tags;

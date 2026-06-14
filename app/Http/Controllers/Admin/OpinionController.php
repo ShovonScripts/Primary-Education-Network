@@ -231,6 +231,48 @@ class OpinionController extends Controller
         ]);
     }
 
+    public function edit(Opinion $opinion)
+    {
+        Gate::authorize('update', $opinion);
+
+        $opinion->load(['author', 'category']);
+
+        $categories = OpinionCategory::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('admin.opinions.edit', compact('opinion', 'categories'));
+    }
+
+    public function update(Request $request, Opinion $opinion)
+    {
+        Gate::authorize('update', $opinion);
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'content' => ['required', 'string'],
+            'summary' => ['nullable', 'string', 'max:500'],
+            'category_id' => ['required', 'integer', 'exists:opinion_categories,id'],
+        ]);
+
+        $opinion->title = $validated['title'];
+        $opinion->content = $validated['content'];
+        $opinion->summary = $validated['summary'];
+        $opinion->category_id = $validated['category_id'];
+        $opinion->save();
+
+        return redirect()->route('admin.opinions.review', $opinion)
+            ->with('success', __('Opinion has been updated.'));
+    }
+
+    public function destroy(Opinion $opinion)
+    {
+        Gate::authorize('delete', $opinion);
+
+        $opinion->delete();
+
+        return redirect()->route('admin.opinions')
+            ->with('success', __('Opinion has been deleted.'));
+    }
+
     protected function successResponse(string $message, Opinion $opinion)
     {
         if (request()->wantsJson()) {

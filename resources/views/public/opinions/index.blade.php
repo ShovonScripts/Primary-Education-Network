@@ -6,344 +6,327 @@
 
 @section('content')
   {{-- ================================================================
-       HERO — Featured Opinion
+       HERO
        ================================================================ --}}
-  <section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white"
-           aria-label="{{ __('মতামত হিরো') }}">
-    <div class="absolute inset-0 opacity-[0.07] bg-hero-pattern"
-         aria-hidden="true"></div>
-    <div class="absolute inset-0 opacity-[0.03] bg-grid-pattern"
-         aria-hidden="true"></div>
+  <section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight">
+        শিক্ষকদের কণ্ঠস্বর
+      </h1>
+      <p class="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
+        পড়ুন এবং নিজের মতামত শেয়ার করুন
+      </p>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24">
-      {{-- Header --}}
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-radius-full bg-white/10 backdrop-blur-sm border border-white/10 text-gold-300 text-caption font-semibold tracking-wider mb-5">
-          <span class="w-1.5 h-1.5 rounded-radius-full bg-gold-400 animate-pulse" aria-hidden="true"></span>
-          {{ __('শিক্ষক মতামত') }}
-        </div>
-        <h1 class="text-display-lg lg:text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
-          {{ __('শিক্ষকদের কণ্ঠস্বর') }}<br>
-          <span class="text-gold-300">{{ __('শিক্ষার মানোন্নয়নে') }}</span>
-        </h1>
-        <p class="mt-4 text-body-lg text-deep-green-100/80 max-w-2xl mx-auto leading-relaxed">
-          {{ __('প্রাথমিক শিক্ষার গুণগত মান উন্নয়নে দেশের বিভিন্ন প্রান্তের শিক্ষকদের মতামত, অভিজ্ঞতা ও পরামর্শ নিয়ে আমাদের মতামত প্ল্যাটফর্ম। পড়ুন, শেয়ার করুন এবং নিজের মতামত জানান।') }}
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-4">
-          <a href="{{ route('register') }}" class="btn btn-gold btn-lg">
-            {{ __('মতামত লিখুন') }}
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <a href="#latest" class="btn btn-ghost btn-lg text-white border-white/30 hover:bg-white/10 hover:text-white hover:border-white/60">
-            {{ __('সব মতামত') }}
-          </a>
-        </div>
-        <div class="mt-8 flex items-center justify-center gap-8 md:gap-12 text-center">
-          <div>
-            <p class="text-display-sm font-bold !font-family-display text-gold-300 leading-none">{{ number_format($stats['totalOpinions']) }}</p>
-            <p class="mt-1 text-caption text-deep-green-200/70">{{ __('প্রকাশিত মতামত') }}</p>
-          </div>
-          <div class="w-px h-8 bg-white/10"></div>
-          <div>
-            <p class="text-display-sm font-bold !font-family-display text-gold-300 leading-none">{{ number_format($stats['activeAuthors']) }}</p>
-            <p class="mt-1 text-caption text-deep-green-200/70">{{ __('সক্রিয় লেখক') }}</p>
-          </div>
-        </div>
-      </div>
+      {{-- ============================================================
+           POST BOX
+           ============================================================ --}}
+      <div class="mt-10 max-w-xl mx-auto">
+        @auth
+          <div class="bg-deep-green-900 border border-deep-green-700/50 rounded-2xl text-left"
+               x-data="{ expanded: false, submitting: false }">
+            <form action="{{ route('opinions.quick') }}" method="POST" @submit="submitting = true">
+              @csrf
 
-      {{-- Featured Opinion Card --}}
-      @if($featured)
-      <div class="max-w-4xl mx-auto">
-        <article class="group cursor-pointer">
-          <a href="{{ route('opinions.show', $featured) }}" class="block relative overflow-hidden rounded-radius-2xl bg-gradient-to-br from-deep-green-700/60 via-deep-green-600/40 to-deep-green-800/60 backdrop-blur-sm border border-white/10 shadow-2xl transition-shadow duration-300 hover:shadow-2xl hover:border-white/20">
-            <div class="absolute inset-0 opacity-[0.04]"
-                 style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2rem, rgba(0,0,0,0.12) 2rem, rgba(0,0,0,0.12) 2.1rem);"
-                 aria-hidden="true"></div>
-            <div class="relative p-6 sm:p-8 lg:p-10">
-              <div class="flex items-center gap-2 mb-4">
-                <span class="badge badge-sm badge-gold">{{ __('Featured') }}</span>
-                <span class="badge badge-sm bg-white/10 text-white/80 border border-white/10">{{ $featured->reading_time ?? ceil(mb_strlen(strip_tags($featured->content)) / 600) }} {{ __('মিনিট পড়া') }}</span>
-              </div>
-              <h2 class="text-heading-xl lg:text-display-sm font-bold !font-family-display text-white leading-tight group-hover:text-gold-200 transition-colors duration-200">
-                {{ $featured->title }}
-              </h2>
-              <p class="mt-3 text-body text-deep-green-100/80 leading-relaxed max-w-2xl">
-                {{ $featured->summary ?: Str::limit(strip_tags($featured->content), 200) }}
-              </p>
-              <div class="flex flex-wrap items-center gap-4 mt-6 pt-5 border-t border-white/10">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-deep-green-900 flex items-center justify-center text-sm font-bold font-display shrink-0">
-                    {{ preg_match('/^[A-Za-z]/', $featured->author->name) ? strtoupper(substr($featured->author->name, 0, 1)) : mb_substr($featured->author->name, 0, 1) }}
-                  </div>
-                  <div>
-                    <p class="text-body-sm font-semibold text-white">{{ $featured->author->name }}</p>
-                    <p class="text-caption text-deep-green-200/70">{{ $featured->author->designation?->label() }}{{ $featured->author->school ? ' · '.$featured->author->school : '' }}{{ $featured->author->district ? ' · '.$featured->author->district->name : '' }}</p>
-                  </div>
-                </div>
-                <time class="text-caption text-deep-green-200/70 ml-auto" datetime="{{ $featured->published_at->format('Y-m-d') }}">{{ $featured->published_at->format('j F Y') }}</time>
-              </div>
-            </div>
-          </a>
-        </article>
-      </div>
-      @endif
-    </div>
-  </section>
-
-  {{-- ================================================================
-       LATEST OPINIONS
-       ================================================================ --}}
-  <section id="latest" class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('সর্বশেষ মতামত') }}">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
-        <x-section-header
-          title="{{ __('সর্বশেষ মতামত') }}"
-          description="{{ __('সাম্প্রতিক সময়ে প্রকাশিত শিক্ষকদের মতামত') }}"
-        />
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button class="btn btn-secondary btn-sm">{{ __('সবগুলো') }}</button>
-          <button class="btn btn-ghost btn-sm">{{ __('Education Quality') }}</button>
-          <button class="btn btn-ghost btn-sm">{{ __('Lesson Planning') }}</button>
-          <button class="btn btn-ghost btn-sm">{{ __('Technology') }}</button>
-          <button class="btn btn-ghost btn-sm">{{ __('Teacher Training') }}</button>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @forelse($latest as $opinion)
-          @php $initials = preg_match('/^[A-Za-z]/', $opinion->author->name) ? strtoupper(substr($opinion->author->name, 0, 1)) : mb_substr($opinion->author->name, 0, 1); @endphp
-          <article class="group bg-white rounded-radius-2xl border border-border overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5">
-            <div class="h-40 sm:h-44 bg-gradient-to-br from-deep-green-100 via-deep-green-50 to-deep-green-200/50 flex items-center justify-center relative overflow-hidden">
-              @if($opinion->featured_image)
-              <img src="{{ asset('storage/'.$opinion->featured_image) }}" alt="{{ $opinion->title }}" class="w-full h-full object-cover">
-              @else
-              <div class="w-16 h-16 rounded-radius-2xl bg-white/60 backdrop-blur-sm flex items-center justify-center shadow-sm">
-                <svg class="w-8 h-8 text-deep-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-                </svg>
-              </div>
-              @endif
-            </div>
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="badge badge-sm badge-primary">{{ $opinion->category?->name_bn ?? $opinion->category?->name ?? __('Other') }}</span>
-                <span class="text-caption text-text-tertiary">{{ $opinion->reading_time ?? ceil(mb_strlen(strip_tags($opinion->content)) / 600) }} {{ __('মিনিট পড়া') }}</span>
-              </div>
-              <h3 class="text-heading-sm font-bold !font-family-display text-text-primary leading-snug group-hover:text-deep-green-600 transition-colors duration-150">
-                <a href="{{ route('opinions.show', $opinion) }}">
-                  {{ $opinion->title }}
-                </a>
-              </h3>
-              <p class="mt-2 text-body-sm text-text-secondary leading-relaxed line-clamp-2">
-                {{ $opinion->summary ?: Str::limit(strip_tags($opinion->content), 150) }}
-              </p>
-              <div class="flex items-center gap-3 mt-4 pt-4 border-t border-border">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-700 flex items-center justify-center text-xs font-bold font-display shrink-0">
-                  {{ $initials }}
+              {{-- COLLAPSED --}}
+              <div class="flex items-center gap-3 px-5 py-4 cursor-pointer select-none hover:bg-white/[0.03] transition-colors"
+                   @click="if(!expanded) { expanded = true; $nextTick(() => document.getElementById('qt-title')?.focus()) }"
+                   x-show="!expanded">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-deep-green-950 flex items-center justify-center text-sm font-bold shrink-0">
+                  {{ preg_match('/^[A-Za-z]/', auth()->user()->name) ? strtoupper(substr(auth()->user()->name, 0, 1)) : mb_substr(auth()->user()->name, 0, 1) }}
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-body-sm font-medium text-text-primary truncate">
-                    {{ $opinion->author->name }}
-                  </p>
+                  <p class="text-sm text-white/70">আপনার মতামত লিখুন...</p>
                 </div>
-                <time class="text-caption text-text-tertiary shrink-0">{{ $opinion->published_at->format('j F, Y') }}</time>
+                <svg class="w-5 h-5 text-white/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </div>
-            </div>
-          </article>
-        @empty
-          <div class="col-span-full text-center py-12 text-text-tertiary">
-            {{ __('No opinions found') }}
+
+              {{-- EXPANDED --}}
+              <div x-show="expanded" x-cloak
+                   x-transition:enter="transition ease-out duration-200"
+                   x-transition:enter-start="opacity-0"
+                   x-transition:enter-end="opacity-100">
+
+                {{-- User info --}}
+                <div class="flex items-center gap-3 px-5 pt-5 pb-3 border-b border-deep-green-700/30">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-deep-green-950 flex items-center justify-center text-sm font-bold shrink-0">
+                    {{ preg_match('/^[A-Za-z]/', auth()->user()->name) ? strtoupper(substr(auth()->user()->name, 0, 1)) : mb_substr(auth()->user()->name, 0, 1) }}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">{{ auth()->user()->name }}</p>
+                    @if(auth()->user()->designation?->label() || auth()->user()->school)
+                      <p class="text-xs text-white/40 truncate">{{ auth()->user()->designation?->label() ?? '' }}{{ auth()->user()->school ? ' · '.auth()->user()->school : '' }}</p>
+                    @endif
+                  </div>
+                </div>
+
+                {{-- Fields --}}
+                <div class="p-5 space-y-4">
+                  <input type="text" name="title" id="qt-title"
+                         placeholder="শিরোনাম"
+                         maxlength="255" required
+                         class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all">
+
+                  {{-- Category --}}
+                  <div class="relative"
+                       x-data="{ open: false, selected: '', selectedLabel: 'বিষয় নির্বাচন করুন' }">
+                    <button type="button"
+                            @click="open = !open"
+                            @click.away="open = false"
+                            class="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-sm text-left bg-deep-green-800 border border-deep-green-600/40 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all"
+                            :class="selected ? 'text-white' : 'text-white/40'">
+                      <span x-text="selectedLabel"></span>
+                      <svg class="w-4 h-4 shrink-0 transition-transform duration-200" :class="open ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div x-show="open" x-cloak
+                         x-transition:enter="transition ease-out duration-150"
+                         x-transition:enter-start="opacity-0 -translate-y-2"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         class="absolute z-[100] top-full left-0 right-0 mt-1.5 rounded-xl bg-deep-green-800 border border-deep-green-600 shadow-xl max-h-56 overflow-y-auto">
+                      <template x-for="cat in {{ json_encode($allCategories->map(fn($c) => ['id' => $c->id, 'label' => $c->name_bn ?? $c->name])->values()) }}" :key="cat.id">
+                        <button type="button"
+                                @click="selected = cat.id; selectedLabel = cat.label; open = false; $el.closest('.relative').querySelector('input[name=category_id]').value = cat.id"
+                                class="w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition-colors hover:bg-white/[0.08]"
+                                :class="selected === cat.id ? 'text-gold-300 font-medium bg-gold-500/15' : 'text-white/80'">
+                          <span x-text="cat.label"></span>
+                        </button>
+                      </template>
+                    </div>
+                    <input type="hidden" name="category_id" :value="selected" required>
+                  </div>
+
+                  <textarea name="content" rows="4"
+                            placeholder="আপনার মতামত লিখুন... (ন্যূনতম ৫০ অক্ষর)"
+                            minlength="50" required
+                            class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all resize-y min-h-[120px] leading-relaxed"></textarea>
+                </div>
+
+                {{-- Footer --}}
+                <div class="flex items-center justify-between gap-3 px-5 py-4 border-t border-deep-green-700/30">
+                  <div class="flex items-center gap-2 ml-auto">
+                    <button type="button"
+                            @click="expanded = false; $el.closest('form').reset()"
+                            class="text-sm text-white/40 hover:text-white transition-colors px-3 py-1.5">
+                      বাতিল
+                    </button>
+                    <button type="submit"
+                            :disabled="submitting"
+                            :class="{ 'opacity-50 cursor-not-allowed': submitting }"
+                            class="text-sm font-semibold bg-gold-500 hover:bg-gold-400 active:bg-gold-600 text-deep-green-950 px-5 py-2 rounded-xl transition-all">
+                      <span x-show="!submitting">প্রকাশ করুন</span>
+                      <span x-show="submitting">প্রকাশিত হচ্ছে...</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
           </div>
-        @endforelse
-      </div>
-
-      <div class="text-center mt-10">
-        <a href="{{ $latest->hasMorePages() ? $latest->nextPageUrl() : '#' }}" class="btn btn-secondary btn-lg">{{ __('আরও মতামত দেখুন') }}</a>
-      </div>
-    </div>
-  </section>
-
-  {{-- ================================================================
-       POPULAR OPINIONS
-       ================================================================ --}}
-  <section class="py-16 md:py-24" aria-label="{{ __('Popular Opinions') }}">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <x-section-header
-        title="{{ __('Popular Opinions') }}"
-        description="{{ __('সবচেয়ে বেশি পঠিত ও আলোচিত মতামত') }}"
-        align="center"
-      />
-
-      <div class="grid lg:grid-cols-2 gap-5 mt-8">
-        @forelse($popular as $i => $opinion)
-          @php $index = $loop->index; @endphp
-          <div class="group flex gap-5 items-start p-5 rounded-radius-2xl bg-white border border-border hover:shadow-card-hover hover:border-deep-green-200 transition-all duration-200">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br {{ [0 => 'from-deep-green-500 to-deep-green-600', 1 => 'from-gold-500 to-gold-600', 2 => 'from-soft-blue-500 to-soft-blue-600', 3 => 'from-success-500 to-success-600'][$index % 4] }} flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-md">
-              {{ $index + 1 }}
+        @else
+          {{-- Guest state --}}
+          <div class="bg-deep-green-900 border border-deep-green-700/40 rounded-2xl px-8 py-8 text-center">
+            <div class="w-12 h-12 rounded-full bg-deep-green-800 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2 mb-1.5">
-                <span class="badge badge-sm {{ ['badge-primary', 'badge-gold', 'badge-info', 'badge-success'][$index % 4] }}">
-                  {{ $opinion->category?->name_bn ?? $opinion->category?->name ?? __('Other') }}
-                </span>
-              </div>
-              <h3 class="text-heading-sm font-bold !font-family-display text-text-primary leading-snug">
-                <a href="{{ route('opinions.show', $opinion) }}" class="hover:text-deep-green-600 transition-colors">
-                  {{ $opinion->title }}
-                </a>
-              </h3>
-              <div class="flex items-center gap-4 mt-2 text-caption text-text-tertiary">
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  {{ number_format($opinion->view_count) }}
-                </span>
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
-                  {{ $opinion->author->publishedOpinions()->count() }}
-                </span>
-              </div>
-            </div>
-          </div>
-        @empty
-          <div class="col-span-full text-center py-8 text-text-tertiary">
-            {{ __('কোনো জনপ্রিয় মতামত পাওয়া যায়নি') }}
-          </div>
-        @endforelse
-      </div>
-    </div>
-  </section>
-
-  {{-- ================================================================
-       CATEGORIES
-       ================================================================ --}}
-  <section class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('Category') }}">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <x-section-header
-        title="{{ __('বিভাগ অনুযায়ী মতামত') }}"
-        description="{{ __('আপনার আগ্রহের বিষয় নির্বাচন করুন এবং সংশ্লিষ্ট মতামত পড়ুন') }}"
-        align="center"
-      />
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-        @php
-          $catColors = [
-            'bg-deep-green-50 text-deep-green-600', 'bg-soft-blue-50 text-soft-blue-600',
-            'bg-gold-50 text-accent', 'bg-success-50 text-success-600',
-          ];
-          $catGradients = [
-            'from-deep-green-500 to-deep-green-600', 'from-soft-blue-500 to-soft-blue-600',
-            'from-gold-500 to-gold-600', 'from-success-500 to-success-600',
-          ];
-          $catIcons = [
-            '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
-            '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
-            '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
-            '<path d="M12 6V2M8 18l4 4 4-4M8 6l-4 4 4 4"/><circle cx="12" cy="12" r="10"/>',
-          ];
-        @endphp
-        @forelse($categories as $cat)
-          @php $idx = $loop->index % 4; @endphp
-          <a href="{{ route('opinions', ['category_id' => $cat->id]) }}" class="group relative overflow-hidden rounded-radius-2xl bg-white border border-border hover:border-deep-green-200 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5">
-            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                 style="background: linear-gradient(135deg, rgba(11,107,75,0.03) 0%, transparent 50%);"
-                 aria-hidden="true"></div>
-            <div class="relative p-6 text-center">
-              <div class="w-14 h-14 rounded-radius-2xl {{ $catColors[$idx] }} bg-gradient-to-br {{ $catGradients[$idx] }} text-white flex items-center justify-center mx-auto mb-5 shadow-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  {!! $catIcons[$idx] !!}
-                </svg>
-              </div>
-              <h3 class="text-heading font-bold !font-family-display text-text-primary mb-1">{{ $cat->name_bn ?? $cat->name }}</h3>
-              <p class="text-caption text-text-tertiary">{{ number_format($cat->opinions_count) }} টি মতামত</p>
-            </div>
-          </a>
-        @empty
-          <div class="col-span-full text-center py-8 text-text-tertiary">
-            {{ __('কোনো বিভাগ পাওয়া যায়নি') }}
-          </div>
-        @endforelse
-      </div>
-    </div>
-  </section>
-
-  {{-- ================================================================
-       FEATURED AUTHORS
-       ================================================================ --}}
-  <section class="py-16 md:py-24" aria-label="{{ __('বৈশিষ্ট্যযুক্ত লেখক') }}">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <x-section-header
-        tag="{{ __('Authors') }}"
-        title="{{ __('সক্রিয় লেখক') }}"
-        description="{{ __('যারা নিয়মিত শিক্ষার নানা বিষয়ে মতামত শেয়ার করছেন') }}"
-        align="center"
-      />
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-        @php
-          $authorColors = [
-            'from-deep-green-400 to-deep-green-600', 'from-gold-400 to-gold-600',
-            'from-soft-blue-400 to-soft-blue-600', 'from-success-400 to-success-600',
-          ];
-        @endphp
-        @forelse($authors as $author)
-          @php
-            $idx = $loop->index % 4;
-            $initials = preg_match('/^[A-Za-z]/', $author->name) ? strtoupper(substr($author->name, 0, 1)) : mb_substr($author->name, 0, 1);
-          @endphp
-          <div class="group relative overflow-hidden rounded-radius-2xl bg-white border border-border hover:border-deep-green-200 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r {{ $authorColors[$idx] }} opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="p-6 text-center">
-              <div class="w-20 h-20 rounded-full bg-gradient-to-br {{ $authorColors[$idx] }} text-white flex items-center justify-center text-2xl font-bold font-display mx-auto mb-4 shadow-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
-                {{ $initials }}
-              </div>
-              <h3 class="text-heading font-bold !font-family-display text-text-primary">{{ $author->name }}</h3>
-              <p class="text-body-sm text-text-secondary mt-1">{{ $author->designation?->label() }}</p>
-              <p class="text-caption text-text-tertiary mt-0.5">{{ $author->school ?? '' }}{{ $author->school && $author->district ? ', ' : '' }}{{ $author->district?->name ?? '' }}</p>
-              <div class="mt-4 pt-4 border-t border-border">
-                <span class="text-display-sm font-bold !font-family-display bg-gradient-to-r {{ $authorColors[$idx] }} bg-clip-text text-transparent">{{ $author->opinions_count }}</span>
-                <p class="text-caption text-text-tertiary">{{ __('টি মতামত') }}</p>
-              </div>
-              <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-body-sm font-medium text-deep-green-600 hover:text-deep-green-700 transition-colors">
-                {{ __('প্রোফাইল দেখুন') }}
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <h3 class="text-base font-bold text-white">আপনার মতামত শেয়ার করুন</h3>
+            <p class="text-sm text-white/50 mt-1 max-w-xs mx-auto">
+              লগইন করুন এবং নিজের মতামত জানান।
+            </p>
+            <div class="flex items-center justify-center gap-3 mt-5">
+              <a href="{{ route('login') }}" class="text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-deep-green-950 px-4 py-2 rounded-xl transition-all">
+                লগইন
+              </a>
+              <a href="{{ route('register') }}" class="text-sm text-white/70 border border-deep-green-600/50 hover:border-deep-green-500/50 hover:text-white px-4 py-2 rounded-xl transition-all">
+                নিবন্ধন
               </a>
             </div>
           </div>
-        @empty
-          <div class="col-span-full text-center py-8 text-text-tertiary">
-            {{ __('কোনো লেখক পাওয়া যায়নি') }}
-          </div>
-        @endforelse
+        @endauth
       </div>
     </div>
   </section>
 
   {{-- ================================================================
-       NEWSLETTER CTA
+       FEED + SIDEBAR
        ================================================================ --}}
-  <section class="relative overflow-hidden bg-gradient-to-br from-deep-green-900 via-deep-green-800 to-deep-green-950 text-white py-20 md:py-28"
-           aria-label="{{ __('নিউজলেটার') }}">
-    <div class="absolute inset-0 opacity-[0.05]"
-         style="background-image: radial-gradient(circle at 30% 40%, rgba(200,149,46,0.5) 0%, transparent 40%), radial-gradient(circle at 70% 60%, rgba(59,130,246,0.3) 0%, transparent 40%);"
-         aria-hidden="true"></div>
-    <div class="absolute inset-0 opacity-[0.03]"
-         style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2rem, rgba(0,0,0,0.04) 2rem, rgba(0,0,0,0.04) 2.1rem);"
-         aria-hidden="true"></div>
+  <section class="py-12 md:py-16" aria-label="{{ __('মতামত ফিড') }}">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-10">
 
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="badge badge-gold badge-sm mb-5 inline-block">{{ __('Update') }}</span>
-      <h2 class="text-display-lg md:text-display-xl text-white !font-bold !font-family-display leading-tight">
-        {{ __('New Opinion') }}<br>
-        <span class="text-gold-300">{{ __('সরাসরি আপনার ইনবক্সে') }}</span>
-      </h2>
-      <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-xl mx-auto leading-relaxed">
-        {{ __('সপ্তাহে একবার শিক্ষার গুরুত্বপূর্ণ আপডেট, নতুন মতামত ও ইভেন্টের তথ্য পেতে সাবস্ক্রাইব করুন।') }}
-      </p>
-      <form class="mt-10 max-w-md mx-auto flex gap-3" @submit.prevent="">
-        <input type="email" placeholder="{{ __('আপনার ইমেইল') }}" class="form-input form-input-lg flex-1 min-w-0" required>
-        <button type="submit" class="btn btn-gold btn-lg shrink-0">{{ __('সাবস্ক্রাইব') }}</button>
-      </form>
-      <p class="mt-4 text-caption text-deep-green-200/60">{{ __('স্প্যাম নয়, যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন') }}</p>
+        {{-- LEFT — FEED --}}
+        <div class="lg:col-span-2">
+
+          {{-- Category filter pills --}}
+          <div class="flex flex-wrap gap-2 mb-8">
+            <a href="{{ route('opinions') }}"
+               class="px-4 py-2 rounded-radius-xl text-caption font-medium transition-all duration-200 no-underline hover:no-underline
+                      {{ !request('category_id') ? 'bg-deep-green-600 text-white shadow-sm' : 'bg-surface border border-border text-text-secondary hover:bg-surface-secondary hover:text-text-primary' }}">
+              {{ __('সবগুলো') }}
+            </a>
+            @foreach($categories as $cat)
+              <a href="{{ route('opinions', ['category_id' => $cat->id]) }}"
+                 class="px-4 py-2 rounded-radius-xl text-caption font-medium transition-all duration-200 no-underline hover:no-underline
+                        {{ request('category_id') == $cat->id ? 'bg-deep-green-600 text-white shadow-sm' : 'bg-surface border border-border text-text-secondary hover:bg-surface-secondary hover:text-text-primary' }}">
+                {{ $cat->name_bn ?? $cat->name }}
+                <span class="text-micro opacity-60">({{ $cat->opinions_count }})</span>
+              </a>
+            @endforeach
+          </div>
+
+          {{-- Feed cards --}}
+          <div class="space-y-6">
+            @forelse($latest as $opinion)
+              @php
+                $initials = preg_match('/^[A-Za-z]/', $opinion->author->name)
+                  ? strtoupper(substr($opinion->author->name, 0, 1))
+                  : mb_substr($opinion->author->name, 0, 1);
+                $readTime = $opinion->reading_time ?? ceil(mb_strlen(strip_tags($opinion->content)) / 600);
+              @endphp
+              <article class="bg-white rounded-radius-2xl border border-border overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5">
+                <div class="p-5 sm:p-6">
+                  {{-- Author row --}}
+                  <div class="flex items-center gap-3 mb-3">
+                    <a href="#" class="shrink-0 no-underline hover:no-underline">
+                      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-700 flex items-center justify-center text-sm font-bold font-display shadow-sm">
+                        {{ $initials }}
+                      </div>
+                    </a>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-2">
+                        <p class="text-body-sm font-semibold text-text-primary truncate">{{ $opinion->author->name }}</p>
+                        <span class="badge badge-sm badge-primary shrink-0">{{ $opinion->category?->name_bn ?? $opinion->category?->name ?? __('Other') }}</span>
+                      </div>
+                      <p class="text-caption text-text-tertiary">
+                        {{ $opinion->author->designation?->label() ?? '' }}{{ $opinion->author->school ? ' · '.$opinion->author->school : '' }}
+                        <span class="mx-1.5">·</span>
+                        <time>{{ $opinion->published_at->format('j F, Y') }}</time>
+                      </p>
+                    </div>
+                  </div>
+
+                  <h2 class="text-heading font-bold !font-family-display text-text-primary leading-snug">
+                    <a href="{{ route('opinions.show', $opinion) }}" class="hover:text-deep-green-600 transition-colors no-underline hover:no-underline">
+                      {{ $opinion->title }}
+                    </a>
+                  </h2>
+                  <p class="mt-2 text-body-sm text-text-secondary leading-relaxed line-clamp-3">
+                    {{ $opinion->summary ?: Str::limit(strip_tags($opinion->content), 200) }}
+                  </p>
+
+                  <div class="flex items-center gap-4 mt-4 pt-3 border-t border-border text-caption text-text-tertiary">
+                    <span class="inline-flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      {{ number_format($opinion->view_count) }}
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+                      {{ $readTime }} {{ __('মিনিট পড়া') }}
+                    </span>
+                    <a href="{{ route('opinions.show', $opinion) }}" class="ml-auto inline-flex items-center gap-1 text-deep-green-600 hover:text-deep-green-700 font-medium no-underline hover:no-underline">
+                      {{ __('পড়ুন') }}
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            @empty
+              <div class="text-center py-16">
+                <div class="w-16 h-16 mx-auto rounded-radius-2xl bg-surface-secondary flex items-center justify-center text-text-tertiary mb-4">
+                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <p class="text-body text-text-tertiary">{{ __('কোনো মতামত পাওয়া যায়নি') }}</p>
+              </div>
+            @endforelse
+          </div>
+
+          {{-- Pagination --}}
+          @if($latest->hasPages())
+            <div class="mt-10">
+              {{ $latest->onEachSide(1)->links() }}
+            </div>
+          @endif
+        </div>
+
+        {{-- RIGHT — SIDEBAR --}}
+        <aside class="lg:col-span-1 space-y-8">
+
+          {{-- TOP 10 --}}
+          @if($popularOpinions->isNotEmpty())
+            <div>
+              <h3 class="text-heading-sm font-bold !font-family-display text-text-primary mb-4">{{ __('সেরা মতামত') }}</h3>
+              <div class="space-y-1">
+                @foreach($popularOpinions as $i => $opinion)
+                  <a href="{{ route('opinions.show', $opinion) }}"
+                     class="flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors duration-150 no-underline hover:no-underline hover:bg-surface-secondary group">
+                    <span class="text-sm font-bold text-deep-green-600 w-6 shrink-0 pt-0.5 tabular-nums">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="text-sm text-text-secondary group-hover:text-text-primary transition-colors leading-snug line-clamp-2">{{ $opinion->title }}</span>
+                  </a>
+                @endforeach
+              </div>
+            </div>
+          @endif
+
+          {{-- CATEGORIES --}}
+          <div>
+            <h3 class="text-heading-sm font-bold !font-family-display text-text-primary mb-4">{{ __('বিভাগ') }}</h3>
+            <div class="space-y-1">
+              <a href="{{ route('opinions') }}"
+                 class="flex items-center justify-between px-4 py-2.5 rounded-radius-xl transition-colors duration-150 no-underline hover:no-underline
+                        {{ !request('category_id') ? 'bg-deep-green-50 text-deep-green-700 font-semibold' : 'text-text-secondary hover:bg-surface-secondary hover:text-text-primary' }}">
+                <span>{{ __('সবগুলো') }}</span>
+                <span class="text-caption">{{ $stats['totalOpinions'] }}</span>
+              </a>
+              @foreach($categories as $cat)
+                <a href="{{ route('opinions', ['category_id' => $cat->id]) }}"
+                   class="flex items-center justify-between px-4 py-2.5 rounded-radius-xl transition-colors duration-150 no-underline hover:no-underline
+                          {{ request('category_id') == $cat->id ? 'bg-deep-green-50 text-deep-green-700 font-semibold' : 'text-text-secondary hover:bg-surface-secondary hover:text-text-primary' }}">
+                  <span>{{ $cat->name_bn ?? $cat->name }}</span>
+                  <span class="text-caption">{{ $cat->opinions_count }}</span>
+                </a>
+              @endforeach
+            </div>
+          </div>
+
+          {{-- TOP AUTHORS --}}
+          @if($authors->isNotEmpty())
+            <div>
+              <h3 class="text-heading-sm font-bold !font-family-display text-text-primary mb-4">{{ __('সক্রিয় লেখক') }}</h3>
+              <div class="space-y-3">
+                @foreach($authors as $author)
+                  @php
+                    $aInitials = preg_match('/^[A-Za-z]/', $author->name)
+                      ? strtoupper(substr($author->name, 0, 1))
+                      : mb_substr($author->name, 0, 1);
+                  @endphp
+                  <a href="{{ route('opinions', ['author_id' => $author->id]) }}"
+                     class="flex items-center gap-3 p-3 rounded-radius-xl transition-colors duration-150 no-underline hover:no-underline hover:bg-surface-secondary">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-700 flex items-center justify-center text-xs font-bold font-display shrink-0">
+                      {{ $aInitials }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-body-sm font-medium text-text-primary truncate">{{ $author->name }}</p>
+                      <p class="text-caption text-text-tertiary truncate">{{ $author->designation?->label() ?? '' }}</p>
+                    </div>
+                    <span class="text-caption font-semibold text-deep-green-600">{{ $author->opinions_count }}</span>
+                  </a>
+                @endforeach
+              </div>
+            </div>
+          @endif
+
+          {{-- NEWSLETTER --}}
+          <div class="bg-gradient-to-br from-deep-green-50 to-gold-50 rounded-radius-2xl border border-deep-green-100 p-6">
+            <div class="w-10 h-10 rounded-radius-lg bg-deep-green-100 flex items-center justify-center text-deep-green-600 mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <h3 class="text-heading-sm font-bold !font-family-display text-text-primary">{{ __('আপডেট পান') }}</h3>
+            <p class="mt-1 text-body-sm text-text-secondary">{{ __('সপ্তাহে একবার নতুন মতামত ও ইভেন্টের তথ্য।') }}</p>
+            <form class="mt-4 flex gap-2" @submit.prevent="">
+              <input type="email" placeholder="{{ __('ইমেইল') }}" class="form-input form-input-sm flex-1 min-w-0 text-sm" required>
+              <button type="submit" class="btn btn-primary btn-sm shrink-0">{{ __('সাবস্ক্রাইব') }}</button>
+            </form>
+          </div>
+
+        </aside>
+      </div>
     </div>
   </section>
 @endsection

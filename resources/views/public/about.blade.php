@@ -5,110 +5,23 @@
 {{-- ============================================================
      HERO
      ============================================================ --}}
-<section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white"
-         aria-label="{{ __('পেন সম্পর্কে') }}">
-  {{-- Decorative overlays --}}
-  <div class="absolute inset-0 opacity-[0.07]"
-       style="background-image: radial-gradient(circle at 20% 30%, rgba(200,149,46,0.6) 0%, transparent 50%),
-                             radial-gradient(circle at 80% 70%, rgba(59,130,246,0.3) 0%, transparent 40%);"
-       aria-hidden="true"></div>
-  <div class="absolute inset-0 opacity-[0.04]"
-       style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2rem, rgba(0,0,0,0.04) 2rem, rgba(0,0,0,0.04) 2.1rem);"
-       aria-hidden="true"></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      {{-- Text content --}}
-      <div>
-        <span class="badge badge-gold badge-sm mb-4 inline-block">{{ __('Biography') }}</span>
-        <h1 class="text-display-xl text-white !font-bold !font-family-display leading-tight">
-          {{ __('Primary Education Network (PEN)') }}
-        </h1>
-        <p class="mt-4 text-heading-sm text-deep-green-100/80 !font-family-display">
-          {{ __('একসাথে গড়ছি প্রাথমিক শিক্ষার ভবিষ্যৎ') }}
-        </p>
-        <p class="mt-6 text-body-lg text-deep-green-100/70 leading-relaxed max-w-xl">
-          {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক (পেন) একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায় যা বাংলাদেশের প্রাথমিক শিক্ষার মানোন্নয়নে নিবেদিত। আমরা ৮,৫০০+ শিক্ষক, শিক্ষাবিদ ও শিক্ষানুরাগীকে একত্রিত করে একটি জ্ঞান-ভিত্তিক নেটওয়ার্ক গড়ে তুলছি।') }}
-        </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="{{ route('register') }}" class="btn btn-gold btn-lg">
-            {{ __('আমাদের সাথে যোগ দিন') }}
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <a href="#story" class="btn btn-ghost btn-lg text-white border-white/30 hover:bg-white/10 hover:text-white hover:border-white/60">
-            {{ __('আমাদের গল্প') }}
-          </a>
-        </div>
-
-        {{-- Quick stats --}}
-        <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/10">
-          <div>
-            <p class="text-display-sm text-gold-300 !font-bold !font-family-display">৮,৫০০+</p>
-            <p class="text-caption text-deep-green-200/70 mt-1">{{ __('Members') }}</p>
-          </div>
-          <div>
-            <p class="text-display-sm text-gold-300 !font-bold !font-family-display">৬৪</p>
-            <p class="text-caption text-deep-green-200/70 mt-1">{{ __('District') }}</p>
-          </div>
-          <div>
-            <p class="text-display-sm text-gold-300 !font-bold !font-family-display">২৮০+</p>
-            <p class="text-caption text-deep-green-200/70 mt-1">{{ __('Events') }}</p>
-          </div>
-        </div>
-      </div>
-
-      {{-- Visual --}}
-      <div class="hidden lg:block" aria-hidden="true">
-        <div class="relative">
-          {{-- Abstract illustration --}}
-          <div class="rounded-radius-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-8">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-radius-lg bg-gold-500/20 flex items-center justify-center">
-                <svg class="w-5 h-5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <span class="text-body font-medium text-white/60">{{ __('পেন — সংক্ষিপ্ত পরিচিতি') }}</span>
-            </div>
-            <div class="space-y-4">
-              <div class="flex items-start gap-4 p-4 rounded-radius-xl bg-white/5">
-                <div class="w-8 h-8 rounded-radius-lg bg-deep-green-500/30 flex items-center justify-center text-gold-300 flex-shrink-0">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-white/80">{{ __('প্রতিষ্ঠিত') }}</p>
-                  <p class="text-caption text-white/50">{{ __('২০১৮ সালে শিক্ষকদের উদ্যোগে') }}</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-4 p-4 rounded-radius-xl bg-white/5">
-                <div class="w-8 h-8 rounded-radius-lg bg-soft-blue-500/30 flex items-center justify-center text-soft-blue-300 flex-shrink-0">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-white/80">{{ __('পরিচালিত') }}</p>
-                  <p class="text-caption text-white/50">{{ __('শিক্ষকদের দ্বারাই') }}</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-4 p-4 rounded-radius-xl bg-white/5">
-                <div class="w-8 h-8 rounded-radius-lg bg-success-500/30 flex items-center justify-center text-success-300 flex-shrink-0">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-white/80">{{ __('Approved') }}</p>
-                  <p class="text-caption text-white/50">{{ __('যাচাইকৃত শিক্ষক নেটওয়ার্ক') }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          {{-- Floating badge --}}
-          <div class="absolute -bottom-3 -right-3 px-5 py-3 rounded-radius-xl bg-white/10 backdrop-blur-md border border-white/10">
-            <p class="text-sm font-semibold text-white">{{ __('১০০% বিনামূল্যে ও উন্মুক্ত') }}</p>
-          </div>
-        </div>
-      </div>
+<section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
+      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক (PEN)') }}
+    </h1>
+    <p class="mt-4 text-lg text-white/60 max-w-2xl">
+      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায় যা বাংলাদেশের প্রাথমিক শিক্ষার মানোন্নয়নে নিবেদিত।') }}
+    </p>
+    <div class="mt-8">
+      <a href="{{ route('register') }}" class="btn btn-gold btn-lg">
+        {{ __('আমাদের সাথে যোগ দিন') }}
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
     </div>
   </div>
-
-  {{-- Bottom fade --}}
-  <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-surface-secondary to-transparent" aria-hidden="true"></div>
 </section>
 
 

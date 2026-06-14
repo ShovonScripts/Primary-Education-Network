@@ -192,7 +192,7 @@
                   @endif
                 </td>
                 <td class="px-4 py-3.5 text-center hidden lg:table-cell">
-                  <span class="text-sm font-medium text-text-primary">{{ $event->registrations_count ?? $event->registrations->count() }}</span>
+                  <span class="text-sm font-medium text-text-primary">{{ $event->registrations_count ?? 0 }}</span>
                   <br>
                   <span class="text-xs text-text-tertiary">{{ $event->capacity ? __(':cap max', ['cap' => $event->capacity]) : __('Unlimited') }}</span>
                 </td>

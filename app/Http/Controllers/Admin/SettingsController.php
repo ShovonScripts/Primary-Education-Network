@@ -18,6 +18,7 @@ class SettingsController extends Controller
         'seo' => 'SEO',
         'appearance' => 'Appearance',
         'notifications' => 'Notifications',
+        'social' => 'Social Links',
     ];
 
     public function index(): View

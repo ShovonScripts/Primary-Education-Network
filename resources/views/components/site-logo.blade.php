@@ -3,6 +3,7 @@
     'size' => 'md', // sm | md | lg
     'showTagline' => false,
     'dark' => false,
+    'settingKey' => 'logo_path',
 ])
 
 @php
@@ -12,7 +13,7 @@
         'lg' => ['icon' => 'text-3xl', 'text' => 'text-heading-lg', 'tagline' => 'text-body-sm', 'img' => 'h-12'],
     ];
     $s = $sizes[$size] ?? $sizes['md'];
-    $logoPath = \App\Models\Setting::getValue('logo_path');
+    $logoPath = \App\Models\Setting::getValue($settingKey);
 @endphp
 
 <a href="{{ $href }}"

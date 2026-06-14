@@ -44,11 +44,9 @@
       <div class="flex items-center gap-2 flex-wrap">
         <select x-model="filterCategory" @change="filterArticles()" class="form-select form-select-sm">
           <option value="">{{ __('All Categories') }}</option>
-          <option value="শিক্ষার গুণগত মান">{{ __('Education Quality') }}</option>
-          <option value="পাঠ পরিকল্পনা">{{ __('Lesson Planning') }}</option>
-          <option value="শিক্ষার্থী মূল্যায়ন">{{ __('Student Assessment') }}</option>
-          <option value="প্রযুক্তি">{{ __('Technology') }}</option>
-          <option value="শিক্ষক প্রশিক্ষণ">{{ __('Teacher Training') }}</option>
+          @foreach($categories as $cat)
+            <option value="{{ $cat->name_bn ?? $cat->name }}">{{ $cat->name_bn ?? $cat->name }}</option>
+          @endforeach
         </select>
         <select x-model="sortOrder" @change="filterArticles()" class="form-select form-select-sm">
           <option value="newest">{{ __('Newest') }}</option>
@@ -129,6 +127,9 @@
                       <a :href="article.reviewUrl" class="action-btn" aria-label="{{ __('Review') }}">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                       </a>
+                      <a :href="article.editUrl" class="action-btn text-accent-600 hover:bg-accent-50 hover:text-accent-700" aria-label="{{ __('Edit') }}">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </a>
                       <template x-if="article.status === 'pending'">
                         <div class="flex gap-0.5">
                           <button @click="quickAction(article.id, 'approve')" class="action-btn text-success-600 hover:bg-success-50 hover:text-success-700" aria-label="{{ __('Approve') }}">
@@ -139,6 +140,9 @@
                           </button>
                         </div>
                       </template>
+                      <button @click="deleteOpinion(article)" class="action-btn text-error-600 hover:bg-error-50 hover:text-error-700" aria-label="{{ __('Delete') }}">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -226,6 +230,7 @@
           'readingTime' => ($o->reading_time ?? ceil(mb_strlen(strip_tags($o->content)) / 600)) . ' মিনিট',
           'isNew' => $o->created_at->gt(now()->subDays(2)),
           'reviewUrl' => route('admin.opinions.review', $o),
+          'editUrl' => route('admin.opinions.edit', $o),
       ];
   })->values()); ?>
 </script>
@@ -319,6 +324,17 @@
           if (data.success) { alert(`${article.title} — প্রক্রিয়াকৃত হয়েছে`); location.reload(); }
           else { alert(data.message || 'ব্যর্থ হয়েছে'); }
         } catch { alert('সার্ভার ত্রুটি'); }
+      },
+
+      async deleteOpinion(article) {
+        if (!confirm(`"${article.title}" — ${'{{ __('Are you sure you want to delete this opinion?') }}'}`)) return;
+        try {
+          const form = new FormData();
+          form.append('_method', 'DELETE');
+          const res = await fetch('/admin/opinions/' + article.id, { method: 'POST', body: form, headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' } });
+          if (res.ok) { alert('{{ __('Opinion deleted') }}'); location.reload(); }
+          else { alert('{{ __('Delete failed') }}'); }
+        } catch { alert('{{ __('Server error') }}'); }
       },
 
       renderStatus(status) {
