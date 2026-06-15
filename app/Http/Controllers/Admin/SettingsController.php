@@ -19,6 +19,7 @@ class SettingsController extends Controller
         'appearance' => 'Appearance',
         'notifications' => 'Notifications',
         'social' => 'Social Links',
+        'footer' => 'Footer',
     ];
 
     public function index(): View

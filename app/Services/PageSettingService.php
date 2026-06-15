@@ -18,6 +18,9 @@ class PageSettingService
         'login' => 'Login',
         'register' => 'Register',
         'opinions' => 'Opinions',
+        'terms' => 'Terms & Conditions',
+        'privacy' => 'Privacy Policy',
+        'search' => 'Search',
     ];
 
     public function get(string $pageKey): ?PageSetting

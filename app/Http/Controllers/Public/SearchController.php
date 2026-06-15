@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
+use App\Models\Partner;
 use App\Models\Resource;
 use App\Models\User;
+use App\Models\PageSetting;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    public function __invoke(Request $request)
+    public function __invoke(Request $request, ?PageSetting $pageSetting = null)
     {
         $query = $request->validate(['q' => 'required|string|min:2|max:100'])['q'];
 
@@ -62,10 +64,29 @@ class SearchController extends Controller
             ->limit(5)
             ->get();
 
+        $teachers = User::where(function ($q) use ($query) {
+                $q->where('name', 'like', "%{$query}%")
+                  ->orWhere('school', 'like', "%{$query}%")
+                  ->orWhere('designation', 'like', "%{$query}%")
+                  ->orWhere('bio', 'like', "%{$query}%");
+            })
+            ->where('status', 'active')
+            ->limit(5)
+            ->get();
+
+        $partners = Partner::active()
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'like', "%{$query}%")
+                  ->orWhere('url', 'like', "%{$query}%");
+            })
+            ->ordered()
+            ->limit(5)
+            ->get();
+
         if ($request->wantsJson()) {
-            return response()->json(compact('opinions', 'authors', 'categories', 'events', 'resources'));
+            return response()->json(compact('query', 'opinions', 'authors', 'categories', 'events', 'resources', 'teachers', 'partners'));
         }
 
-        return view('public.search', compact('query', 'opinions', 'authors', 'categories', 'events', 'resources'));
+        return view('public.search', compact('query', 'pageSetting', 'opinions', 'authors', 'categories', 'events', 'resources', 'teachers', 'partners'));
     }
 }

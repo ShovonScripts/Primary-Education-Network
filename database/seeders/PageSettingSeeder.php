@@ -96,6 +96,30 @@ class PageSettingSeeder extends Seeder
             'show_breadcrumb' => true,
             'layout' => 'default',
         ],
+        'terms' => [
+            'hero_title' => 'Terms & Conditions',
+            'hero_subtitle' => null,
+            'hero_description' => 'Read our terms and conditions for using the platform.',
+            'show_hero' => true,
+            'show_breadcrumb' => true,
+            'layout' => 'default',
+        ],
+        'privacy' => [
+            'hero_title' => 'Privacy Policy',
+            'hero_subtitle' => null,
+            'hero_description' => 'Learn how we collect, use, and protect your personal data.',
+            'show_hero' => true,
+            'show_breadcrumb' => true,
+            'layout' => 'default',
+        ],
+        'search' => [
+            'hero_title' => 'Search Results',
+            'hero_subtitle' => null,
+            'hero_description' => 'Find opinions, events, resources, teachers, and more across our platform.',
+            'show_hero' => true,
+            'show_breadcrumb' => true,
+            'layout' => 'default',
+        ],
     ];
 
     public function run(): void

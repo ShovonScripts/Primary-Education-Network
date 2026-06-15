@@ -61,6 +61,7 @@ Route::get('/', function () {
     $totalOpinions = \App\Models\Opinion::published()->count();
     $totalEvents = \App\Models\Event::published()->count();
     $totalUpcoming = \App\Models\Event::published()->upcoming()->count();
+    $totalDistricts = \App\Models\District::count();
 
     $featuredOpinions = \App\Models\Opinion::published()
         ->with(['author', 'category', 'author.district'])
@@ -83,16 +84,58 @@ Route::get('/', function () {
         $featuredOpinions = $featuredOpinions->concat($fallback);
     }
 
+    $upcomingEvents = \App\Models\Event::published()->upcoming()
+        ->with('organizer')
+        ->orderBy('start_date')
+        ->limit(3)
+        ->get();
+
     $partners = \App\Models\Partner::active()->ordered()->get();
 
     return view('public.home', compact(
-        'pageSetting', 'totalTeachers', 'totalOpinions', 'totalEvents', 'totalUpcoming', 'featuredOpinions', 'partners'
+        'pageSetting', 'totalTeachers', 'totalOpinions', 'totalEvents', 'totalUpcoming', 'totalDistricts', 'featuredOpinions', 'upcomingEvents', 'partners'
     ));
 })->name('home');
-Route::get('/about', fn () => view('public.about'))->name('about');
-Route::get('/activities', fn () => view('public.activities'))->name('activities');
-Route::get('/committee', fn () => view('public.committee'))->name('committee');
-Route::get('/contact', fn () => view('public.contact'))->name('contact');
+Route::get('/about', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('about');
+    $totalTeachers = \App\Models\User::count();
+    $totalDistricts = \App\Models\District::count();
+    $totalEvents = \App\Models\Event::published()->count();
+    $totalResources = \App\Models\Resource::published()->count();
+    return view('public.about', compact(
+        'pageSetting', 'totalTeachers', 'totalDistricts', 'totalEvents', 'totalResources'
+    ));
+})->name('about');
+Route::get('/activities', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('activities');
+    $totalTeachers = \App\Models\User::count();
+    $totalDistricts = \App\Models\District::count();
+    $totalEvents = \App\Models\Event::published()->count();
+    $totalResources = \App\Models\Resource::published()->count();
+    $recentEvents = \App\Models\Event::published()
+        ->orderBy('start_date', 'desc')
+        ->limit(6)
+        ->get();
+    return view('public.activities', compact(
+        'pageSetting', 'totalTeachers', 'totalDistricts', 'totalEvents', 'totalResources', 'recentEvents'
+    ));
+})->name('activities');
+Route::get('/committee', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('committee');
+    return view('public.committee', compact('pageSetting'));
+})->name('committee');
+Route::get('/terms', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('terms');
+    return view('public.terms', compact('pageSetting'));
+})->name('terms');
+Route::get('/privacy', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('privacy');
+    return view('public.privacy', compact('pageSetting'));
+})->name('privacy');
+Route::get('/contact', function () {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('contact');
+    return view('public.contact', compact('pageSetting'));
+})->name('contact');
 
 Route::get('/events', [PublicEventController::class, 'index'])->name('events');
 Route::get('/events/{event}', [PublicEventController::class, 'show'])->name('events.show');
@@ -101,7 +144,11 @@ Route::get('/resources', [PublicResourceController::class, 'index'])->name('reso
 Route::get('/resources/{resource}', [PublicResourceController::class, 'show'])->name('resources.show');
 Route::post('/resources/{resource}/download', [PublicResourceController::class, 'download'])->name('resources.download');
 
-Route::get('/search', PublicSearchController::class)->name('search');
+Route::get('/search', function (\Illuminate\Http\Request $request) {
+    $pageSetting = app(\App\Services\PageSettingService::class)->get('search');
+    $controller = app(\App\Http\Controllers\Public\SearchController::class);
+    return $controller->__invoke($request, $pageSetting);
+})->name('search');
 Route::get('/opinions', [PublicOpinionController::class, 'index'])->name('opinions');
 Route::get('/opinions/{opinion}', [PublicOpinionController::class, 'show'])->name('opinions.show');
 Route::post('/opinions/quick', [PublicOpinionController::class, 'quickStore'])
@@ -262,14 +309,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/notifications/broadcast', [AdminNotificationController::class, 'broadcast'])->name('notifications.broadcast');
 
     Route::get('/system/status', fn () => view('admin.system.status'))->name('system.status');
-
-    Route::get('/partners', [PartnerController::class, 'index'])->name('partners');
-    Route::get('/partners/create', [PartnerController::class, 'create'])->name('partners.create');
-    Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');
-    Route::get('/partners/{partner}/edit', [PartnerController::class, 'edit'])->name('partners.edit');
-    Route::put('/partners/{partner}', [PartnerController::class, 'update'])->name('partners.update');
-    Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
-    Route::post('/partners/{partner}/toggle-active', [PartnerController::class, 'toggleActive'])->name('partners.toggle-active');
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');

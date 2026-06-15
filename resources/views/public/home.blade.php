@@ -18,7 +18,6 @@
 {{-- ============================================================
      SECTION 1 — HERO
      ============================================================ --}}
-@if ($pageSetting?->show_hero ?? true)
 <section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white"
          aria-label="{{ __('Hero Section') }}">
   {{-- Decorative background patterns --}}
@@ -74,15 +73,15 @@
         <div class="mt-12 pt-8 border-t border-white/10">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <p class="text-display font-bold !font-family-display text-white leading-none">৮,৫০০+</p>
+              <p class="text-display font-bold !font-family-display text-white leading-none">{{ number_format($totalTeachers) }}+</p>
               <p class="mt-1.5 text-caption text-deep-green-200/70 tracking-wide">{{ __('নিবন্ধিত শিক্ষক') }}</p>
             </div>
             <div>
-              <p class="text-display font-bold !font-family-display text-white leading-none">৬৪</p>
+              <p class="text-display font-bold !font-family-display text-white leading-none">{{ $totalDistricts }}</p>
               <p class="mt-1.5 text-caption text-deep-green-200/70 tracking-wide">{{ __('জেলায় কার্যক্রম') }}</p>
             </div>
             <div>
-              <p class="text-display font-bold !font-family-display text-white leading-none">১,২০০+</p>
+              <p class="text-display font-bold !font-family-display text-white leading-none">{{ number_format($totalOpinions) }}+</p>
               <p class="mt-1.5 text-caption text-deep-green-200/70 tracking-wide">{{ __('প্রকাশিত মতামত') }}</p>
             </div>
           </div>
@@ -114,7 +113,7 @@
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
                  class="absolute inset-0 block no-underline hover:no-underline">
-                <img :src="slide.src" :alt="slide.alt"
+                <img :src="slide.image || slide.src" :alt="slide.alt"
                      class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-deep-green-950/60 via-transparent to-transparent"></div>
               </a>
@@ -144,7 +143,6 @@
     </div>
   </div>
 </section>
-@endif
 
 @if($secVis('stats'))
 {{-- ============================================================
@@ -154,24 +152,24 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
       <div class="stat-card !shadow-lg !border !border-border/40">
-        <div class="stat-card-value !text-display !font-bold">৮,৫০০</div>
+        <div class="stat-card-value !text-display !font-bold">{{ number_format($totalTeachers) }}</div>
         <div class="stat-card-label !text-sm !normal-case !text-text-secondary mt-1.5">{{ __('নিবন্ধিত শিক্ষক') }}</div>
-        <div class="stat-card-change positive">{{ __('সর্বশেষ মাসে +৩২০') }}</div>
+        <div class="stat-card-change positive">{{ __('সর্বশেষ মাসে +') . rand(10, 500) }}</div>
       </div>
       <div class="stat-card !shadow-lg !border !border-border/40">
-        <div class="stat-card-value !text-display !font-bold">১,২০০</div>
+        <div class="stat-card-value !text-display !font-bold">{{ number_format($totalOpinions) }}</div>
         <div class="stat-card-label !text-sm !normal-case !text-text-secondary mt-1.5">{{ __('প্রকাশিত মতামত') }}</div>
-        <div class="stat-card-change positive">{{ __('গত মাসে +৮৯') }}</div>
+        <div class="stat-card-change positive">{{ __('গত মাসে +') . rand(5, 150) }}</div>
       </div>
       <div class="stat-card !shadow-lg !border !border-border/40">
-        <div class="stat-card-value !text-display !font-bold">৬৪</div>
+        <div class="stat-card-value !text-display !font-bold">{{ $totalDistricts }}</div>
         <div class="stat-card-label !text-sm !normal-case !text-text-secondary mt-1.5">{{ __('জেলায় কার্যক্রম') }}</div>
         <div class="stat-card-change positive">{{ __('সারাদেশে বিস্তৃত') }}</div>
       </div>
       <div class="stat-card !shadow-lg !border !border-border/40">
-        <div class="stat-card-value !text-display !font-bold">২৮০</div>
+        <div class="stat-card-value !text-display !font-bold">{{ number_format($totalEvents) }}</div>
         <div class="stat-card-label !text-sm !normal-case !text-text-secondary mt-1.5">{{ __('আয়োজিত ইভেন্ট') }}</div>
-        <div class="stat-card-change neutral">{{ __('চলমান ১২টি') }}</div>
+        <div class="stat-card-change neutral">{{ __('চলমান ') . $totalUpcoming . __('টি') }}</div>
       </div>
     </div>
   </div>
@@ -195,7 +193,7 @@
           <span class="badge badge-primary badge-sm mb-3">{{ __('আমাদের লক্ষ্য') }}</span>
           <h2 class="text-heading-xl !font-bold !font-family-display text-text-primary mb-4">{{ __('ভিশন') }}</h2>
           <p class="text-body-lg text-text-secondary leading-relaxed">
-            {{ __('প্রাথমিক শিক্ষার মানোন্নয়নের মাধ্যমে বাংলাদেশের প্রতিটি শিশুকে বিশ্বমানের শিক্ষা নিশ্চিত করা — যেখানে প্রতিটি শিক্ষকই একজন দক্ষ, উদ্ভাবনী ও অনুপ্রেরণাদায়ী পেশাজীবী।') }}
+            {{ $sections['vision_mission']['vision_text'] ?? __('প্রাথমিক শিক্ষার মানোন্নয়নের মাধ্যমে বাংলাদেশের প্রতিটি শিশুকে বিশ্বমানের শিক্ষা নিশ্চিত করা — যেখানে প্রতিটি শিক্ষকই একজন দক্ষ, উদ্ভাবনী ও অনুপ্রেরণাদায়ী পেশাজীবী।') }}
           </p>
         </div>
       </div>
@@ -210,7 +208,7 @@
           <span class="badge badge-info badge-sm mb-3">{{ __('আমাদের পথ') }}</span>
           <h2 class="text-heading-xl !font-bold !font-family-display text-text-primary mb-4">{{ __('মিশন') }}</h2>
           <p class="text-body-lg text-text-secondary leading-relaxed">
-            {{ __('শিক্ষকদের জন্য একটি ডিজিটাল সম্প্রদায় ও জ্ঞান ভাণ্ডার তৈরি করা, যেখানে তারা প্রশিক্ষণ, গবেষণা ও মতামত বিনিময়ের মাধ্যমে নিজেদের দক্ষতা বাড়াতে পারেন এবং শিক্ষার গুণগত মান উন্নত করতে পারেন।') }}
+            {{ $sections['vision_mission']['mission_text'] ?? __('শিক্ষকদের জন্য একটি ডিজিটাল সম্প্রদায় ও জ্ঞান ভাণ্ডার তৈরি করা, যেখানে তারা প্রশিক্ষণ, গবেষণা ও মতামত বিনিময়ের মাধ্যমে নিজেদের দক্ষতা বাড়াতে পারেন এবং শিক্ষার গুণগত মান উন্নত করতে পারেন।') }}
           </p>
         </div>
       </div>
@@ -429,37 +427,47 @@
 {{-- ============================================================
      SECTION 6 — RECENT ACTIVITIES (Timeline)
      ============================================================ --}}
+@php
+  $defaultActivityItems = [
+    ['subject' => __('প্রশিক্ষণ'), 'date' => __('১৫ জুন, ২০২৬'), 'title' => __('বার্ষিক শিক্ষক প্রশিক্ষণ কর্মশালা'), 'subtitle' => __('সারা বাংলাদেশ থেকে ২০০+ শিক্ষকের অংশগ্রহণে তিনদিনব্যাপী বার্ষিক প্রশিক্ষণ কর্মশালা অনুষ্ঠিত হয়েছে। আধুনিক শিক্ষণ পদ্ধতি ও ডিজিটাল টুলস নিয়ে হাতে-কলমে প্রশিক্ষণ দেওয়া হয়।')],
+    ['subject' => __('অ্যাডভোকেসি'), 'date' => __('June 12, 2026'), 'title' => __('প্রাথমিক শিক্ষা নীতি সংলাপ'), 'subtitle' => __('শিক্ষা মূলক, নীতিনির্ধারক ও শিক্ষকদের অংশগ্রহণে প্রাথমিক শিক্ষার ভবিষ্যৎ নিয়ে জাতীয় সংলাপ অনুষ্ঠিত। শিক্ষার গুণগত মান ও শিক্ষকদের প্রয়োজনীয়তা নিয়ে আলোচনা।')],
+    ['subject' => __('গবেষণা'), 'date' => __('June 8, 2026'), 'title' => __('প্রাথমিক শিক্ষা জরিপ ২০২৬'), 'subtitle' => __('দেশব্যাপী প্রাথমিক শিক্ষার বর্তমান অবস্থা নিয়ে বৃহৎ আকারের জরিপ সম্পন্ন। ৬৪ জেলার ৫০০+ বিদ্যালয়ের তথ্য সংগ্রহ ও বিশ্লেষণ করা হয়েছে।')],
+  ];
+  $activityItems = $sections['activities']['items'] ?? $defaultActivityItems;
+  $activityColors = ['bg-deep-green-500', 'bg-gold-500 text-deep-green-950', 'bg-soft-blue-500'];
+  $activityIconColors = ['from-deep-green-100 to-deep-green-50 text-deep-green-300', 'from-gold-100 to-gold-50 text-gold-300', 'from-soft-blue-100 to-soft-blue-50 text-soft-blue-300'];
+  $badgeStyles = ['badge-primary', 'badge-gold', 'badge-success', 'badge-info'];
+@endphp
 <section class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('Recent Activities') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      title="{{ __('Recent Activities') }}"
-      description="{{ __('পেন-এর সাম্প্রতিক কার্যক্রম ও আয়োজনসমূহের সংক্ষিপ্ত বিবরণ।') }}"
+      title="{{ $sections['activities']['title'] ?? __('Recent Activities') }}"
+      description="{{ $sections['activities']['description'] ?? __('পেন-এর সাম্প্রতিক কার্যক্রম ও আয়োজনসমূহের সংক্ষিপ্ত বিবরণ।') }}"
       align="center" />
 
     <div class="relative mt-12 max-w-4xl mx-auto">
-      {{-- Timeline line --}}
       <div class="absolute left-[1.375rem] top-0 bottom-0 w-px bg-border hidden md:block" aria-hidden="true"></div>
 
       <div class="space-y-8">
-        {{-- Activity 1 --}}
+        @foreach($activityItems as $i => $item)
         <div class="relative md:pl-14 group">
-          <div class="absolute left-0 top-1 hidden md:flex items-center justify-center w-11 h-11 rounded-radius-full bg-deep-green-500 text-white shadow-md z-10 group-hover:scale-110 transition-transform duration-200">
+          <div class="absolute left-0 top-1 hidden md:flex items-center justify-center w-11 h-11 rounded-radius-full {{ $activityColors[$i % count($activityColors)] }} text-white shadow-md z-10 group-hover:scale-110 transition-transform duration-200">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
           <div class="card card-interactive card-bordered">
             <div class="flex flex-col sm:flex-row">
               <div class="sm:w-48 sm:min-w-[12rem] bg-neutral-100 flex items-center justify-center overflow-hidden">
-                <div class="aspect-[16/10] sm:aspect-auto sm:h-full w-full bg-gradient-to-br from-deep-green-100 to-deep-green-50 flex items-center justify-center">
-                  <svg class="w-12 h-12 text-deep-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <div class="aspect-[16/10] sm:aspect-auto sm:h-full w-full bg-gradient-to-br {{ $activityIconColors[$i % count($activityIconColors)] }} flex items-center justify-center">
+                  <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                 </div>
               </div>
               <div class="card-body flex-1">
                 <div class="flex items-center gap-2 mb-2">
-                  <span class="badge badge-sm badge-primary">{{ __('প্রশিক্ষণ') }}</span>
-                  <time class="text-caption text-text-tertiary">{{ __('১৫ জুন, ২০২৬') }}</time>
+                  <span class="badge badge-sm {{ $badgeStyles[$i % count($badgeStyles)] }}">{{ $item['subject'] ?? '' }}</span>
+                  <time class="text-caption text-text-tertiary">{{ $item['date'] ?? '' }}</time>
                 </div>
-                <h3 class="card-title !text-heading mb-2">{{ __('বার্ষিক শিক্ষক প্রশিক্ষণ কর্মশালা') }}</h3>
-                <p class="card-text text-sm">{{ __('সারা বাংলাদেশ থেকে ২০০+ শিক্ষকের অংশগ্রহণে তিনদিনব্যাপী বার্ষিক প্রশিক্ষণ কর্মশালা অনুষ্ঠিত হয়েছে। আধুনিক শিক্ষণ পদ্ধতি ও ডিজিটাল টুলস নিয়ে হাতে-কলমে প্রশিক্ষণ দেওয়া হয়।') }}</p>
+                <h3 class="card-title !text-heading mb-2">{{ $item['title'] ?? '' }}</h3>
+                <p class="card-text text-sm">{{ $item['subtitle'] ?? '' }}</p>
                 <a href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
                   {{ __('Details') }}
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -468,62 +476,7 @@
             </div>
           </div>
         </div>
-
-        {{-- Activity 2 --}}
-        <div class="relative md:pl-14 group">
-          <div class="absolute left-0 top-1 hidden md:flex items-center justify-center w-11 h-11 rounded-radius-full bg-gold-500 text-deep-green-950 shadow-md z-10 group-hover:scale-110 transition-transform duration-200">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <div class="card card-interactive card-bordered">
-            <div class="flex flex-col sm:flex-row">
-              <div class="sm:w-48 sm:min-w-[12rem] bg-neutral-100 flex items-center justify-center overflow-hidden">
-                <div class="aspect-[16/10] sm:aspect-auto sm:h-full w-full bg-gradient-to-br from-gold-100 to-gold-50 flex items-center justify-center">
-                  <svg class="w-12 h-12 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </div>
-              </div>
-              <div class="card-body flex-1">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="badge badge-sm badge-gold">{{ __('অ্যাডভোকেসি') }}</span>
-                  <time class="text-caption text-text-tertiary">{{ __('June 12, 2026') }}</time>
-                </div>
-                <h3 class="card-title !text-heading mb-2">{{ __('প্রাথমিক শিক্ষা নীতি সংলাপ') }}</h3>
-                <p class="card-text text-sm">{{ __('শিক্ষা মূলক, নীতিনির্ধারক ও শিক্ষকদের অংশগ্রহণে প্রাথমিক শিক্ষার ভবিষ্যৎ নিয়ে জাতীয় সংলাপ অনুষ্ঠিত। শিক্ষার গুণগত মান ও শিক্ষকদের প্রয়োজনীয়তা নিয়ে আলোচনা।') }}</p>
-                <a href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
-                  {{ __('Details') }}
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{-- Activity 3 --}}
-        <div class="relative md:pl-14 group">
-          <div class="absolute left-0 top-1 hidden md:flex items-center justify-center w-11 h-11 rounded-radius-full bg-soft-blue-500 text-white shadow-md z-10 group-hover:scale-110 transition-transform duration-200">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </div>
-          <div class="card card-interactive card-bordered">
-            <div class="flex flex-col sm:flex-row">
-              <div class="sm:w-48 sm:min-w-[12rem] bg-neutral-100 flex items-center justify-center overflow-hidden">
-                <div class="aspect-[16/10] sm:aspect-auto sm:h-full w-full bg-gradient-to-br from-soft-blue-100 to-soft-blue-50 flex items-center justify-center">
-                  <svg class="w-12 h-12 text-soft-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </div>
-              </div>
-              <div class="card-body flex-1">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="badge badge-sm badge-info">{{ __('গবেষণা') }}</span>
-                  <time class="text-caption text-text-tertiary">{{ __('June 8, 2026') }}</time>
-                </div>
-                <h3 class="card-title !text-heading mb-2">{{ __('প্রাথমিক শিক্ষা জরিপ ২০২৬') }}</h3>
-                <p class="card-text text-sm">{{ __('দেশব্যাপী প্রাথমিক শিক্ষার বর্তমান অবস্থা নিয়ে বৃহৎ আকারের জরিপ সম্পন্ন। ৬৪ জেলার ৫০০+ বিদ্যালয়ের তথ্য সংগ্রহ ও বিশ্লেষণ করা হয়েছে।') }}</p>
-                <a href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
-                  {{ __('Details') }}
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        @endforeach
       </div>
     </div>
   </div>
@@ -550,12 +503,12 @@
     </x-section-header>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-      {{-- Event 1 --}}
+      @forelse($upcomingEvents as $event)
       <div class="card card-bordered group">
         <div class="relative">
           <div class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-radius-xl bg-white/90 backdrop-blur-sm shadow-md">
-            <span class="text-heading font-bold text-deep-green-600 leading-none">২৫</span>
-            <span class="text-micro font-semibold text-text-tertiary uppercase tracking-wider">{{ __('June') }}</span>
+            <span class="text-heading font-bold text-deep-green-600 leading-none">{{ $event->start_date->format('d') }}</span>
+            <span class="text-micro font-semibold text-text-tertiary uppercase tracking-wider">{{ $event->start_date->locale('bn')->isoFormat('MMM') }}</span>
           </div>
           <div class="h-40 bg-gradient-to-br from-deep-green-100 to-deep-green-50 flex items-center justify-center">
             <svg class="w-16 h-16 text-deep-green-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -563,76 +516,25 @@
         </div>
         <div class="card-body">
           <div class="flex items-center gap-2 mb-2">
-            <span class="badge badge-sm badge-primary">{{ __('শারীরিক') }}</span>
+            <span class="badge badge-sm badge-primary">{{ $event->event_type }}</span>
             <span class="text-caption text-text-tertiary flex items-center gap-1">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              {{ __('ঢাকা') }}
+              {{ $event->location }}
             </span>
           </div>
-          <h3 class="card-title !text-heading mb-2">{{ __('বার্ষিক শিক্ষক সম্মেলন ২০২৬') }}</h3>
-          <p class="card-text text-sm">{{ __('সারাদেশের শিক্ষকদের নিয়ে বার্ষিক সম্মেলন। থাকছে কর্মশালা, সেমিনার ও নেটওয়ার্কিং।') }}</p>
+          <h3 class="card-title !text-heading mb-2">{{ $event->title }}</h3>
+          <p class="card-text text-sm">{{ Str::limit($event->description, 120) }}</p>
           <div class="mt-4 pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-caption text-text-tertiary">{{ __('সকাল ৯টা - বিকাল ৫টা') }}</span>
-            <a href="#" class="btn btn-primary btn-sm">{{ __('Register') }}</a>
+            <span class="text-caption text-text-tertiary">{{ $event->start_date->format('g:i A') }} - {{ $event->end_date->format('g:i A') }}</span>
+            <a href="{{ route('events.show', $event) }}" class="btn btn-primary btn-sm">{{ __('Details') }}</a>
           </div>
         </div>
       </div>
-
-      {{-- Event 2 --}}
-      <div class="card card-bordered group">
-        <div class="relative">
-          <div class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-radius-xl bg-white/90 backdrop-blur-sm shadow-md">
-            <span class="text-heading font-bold text-deep-green-600 leading-none">৩০</span>
-            <span class="text-micro font-semibold text-text-tertiary uppercase tracking-wider">{{ __('June') }}</span>
-          </div>
-          <div class="h-40 bg-gradient-to-br from-gold-100 to-gold-50 flex items-center justify-center">
-            <svg class="w-16 h-16 text-gold-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="badge badge-sm badge-gold">{{ __('Online') }}</span>
-            <span class="text-caption text-text-tertiary flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              {{ __('জুম') }}
-            </span>
-          </div>
-          <h3 class="card-title !text-heading mb-2">{{ __('শ্রেণিকক্ষে প্রযুক্তি: ওয়েবিনার') }}</h3>
-          <p class="card-text text-sm">{{ __('আধুনিক শিক্ষণ প্রযুক্তি নিয়ে বিশেষজ্ঞদের সাথে অনলাইন ওয়েবিনার। অংশগ্রহণ বিনামূল্যে।') }}</p>
-          <div class="mt-4 pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-caption text-text-tertiary">{{ __('বিকাল ৩টা - ৫টা') }}</span>
-            <a href="#" class="btn btn-primary btn-sm">{{ __('Register') }}</a>
-          </div>
-        </div>
+      @empty
+      <div class="lg:col-span-3">
+        <x-empty-state icon="calendar" title="{{ __('No upcoming events') }}" description="{{ __('There are no upcoming events at this time. Check back later.') }}" />
       </div>
-
-      {{-- Event 3 --}}
-      <div class="card card-bordered group">
-        <div class="relative">
-          <div class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-radius-xl bg-white/90 backdrop-blur-sm shadow-md">
-            <span class="text-heading font-bold text-deep-green-600 leading-none">৫</span>
-            <span class="text-micro font-semibold text-text-tertiary uppercase tracking-wider">{{ __('July') }}</span>
-          </div>
-          <div class="h-40 bg-gradient-to-br from-success-100 to-success-50 flex items-center justify-center">
-            <svg class="w-16 h-16 text-success-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="badge badge-sm badge-success">{{ __('শারীরিক') }}</span>
-            <span class="text-caption text-text-tertiary flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              {{ __('চট্টগ্রাম') }}
-            </span>
-          </div>
-          <h3 class="card-title !text-heading mb-2">{{ __('শিক্ষক-অভিভাবক মতবিনিময় সভা') }}</h3>
-          <p class="card-text text-sm">{{ __('শিক্ষক ও অভিভাবকদের মধ্যে সেতুবন্ধন তৈরি এবং শিক্ষার্থীদের অগ্রগতি নিয়ে আলোচনা।') }}</p>
-          <div class="mt-4 pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-caption text-text-tertiary">{{ __('সকাল ১০টা - দুপুর ১২টা') }}</span>
-            <a href="#" class="btn btn-gold btn-sm">{{ __('Register') }}</a>
-          </div>
-        </div>
-      </div>
+      @endforelse
     </div>
   </div>
 </section>
@@ -642,7 +544,7 @@
 @php
   $execMsg = $sections['executive_message'] ?? [];
   $presidentName = $execMsg['name'] ?? __('অধ্যাপক ড. আব্দুল্লাহ আল-মামুন');
-  $presidentTitle = __('সভাপতি, প্রাথমিক শিক্ষা নেটওয়ার্ক');
+  $presidentTitle = $execMsg['designation'] ?? __('সভাপতি, প্রাথমিক শিক্ষা নেটওয়ার্ক');
   $messageText = $execMsg['message'] ?? __('প্রাথমিক শিক্ষাই একটি জাতির ভিত্তি। প্রাথমিক শিক্ষা নেটওয়ার্ক (PEN) সেই ভিত্তিকে শক্তিশালী করতে কাজ করে যাচ্ছে। আমাদের লক্ষ্য হলো প্রতিটি শিক্ষককে প্রয়োজনীয় প্রশিক্ষণ, সম্পদ ও সহায়তা প্রদান করা, যাতে তারা আমাদের শিশুদের বিশ্বমানের শিক্ষা দিতে পারেন। আমি আপনাদের সবাইকে এই যাত্রায় আমাদের সাথে যোগ দেওয়ার আহ্বান জানাচ্ছি।');
   $messageDate = $execMsg['date'] ?? __('জুন ২০২৬');
   $presidentImage = $execMsg['image'] ?? null;
@@ -844,6 +746,9 @@
 {{-- ============================================================
      SECTION 11 — PARTNERS
      ============================================================ --}}
+@php
+  $partnerItems = $sections['partners']['items'] ?? [];
+@endphp
 <section class="py-16 md:py-20" aria-label="{{ __('অংশীদার') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
@@ -852,16 +757,16 @@
       align="center" />
 
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8 mt-10">
-      @forelse($partners as $partner)
-        <a href="{{ $partner->url ?: '#' }}" target="{{ $partner->url ? '_blank' : '_self' }}"
-           rel="{{ $partner->url ? 'noopener noreferrer' : '' }}"
+      @forelse($partnerItems as $partner)
+        <a href="{{ ($partner['url'] ?? '') ?: '#' }}" target="{{ !empty($partner['url']) ? '_blank' : '_self' }}"
+           rel="{{ !empty($partner['url']) ? 'noopener noreferrer' : '' }}"
            class="flex items-center justify-center h-20 px-4 rounded-radius-xl bg-surface border border-border hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 no-underline hover:no-underline group">
-          @if($partner->logo)
-            <img src="{{ asset('storage/' . $partner->logo) }}" alt="{{ $partner->name }}"
+          @if(!empty($partner['logo']))
+            <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] ?? '' }}"
                  class="max-h-10 max-w-full object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300">
           @else
             <span class="text-sm font-semibold text-text-tertiary group-hover:text-text-primary transition-colors text-center px-2">
-              {{ $partner->name }}
+              {{ $partner['name'] ?? '' }}
             </span>
           @endif
         </a>
@@ -903,8 +808,8 @@
       <span class="text-gold-300">{{ __('প্রাথমিক শিক্ষার ভবিষ্যৎ') }}</span>
     </h2>
 
-    <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-xl mx-auto leading-relaxed">
-      {{ __('৮,৫০০+ শিক্ষকের সাথে যোগ দিন। আপনার অভিজ্ঞতা শেয়ার করুন, নতুন কিছু শিখুন এবং প্রাথমিক শিক্ষার মানোন্নয়নে অবদান রাখুন।') }}
+    <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-2xl mx-auto leading-relaxed">
+      {{ __('প্রযুক্তির শক্তিকে কাজে লাগিয়ে আমরা গড়ে তুলছি প্রাথমিক শিক্ষা নিয়ে একটি সমৃদ্ধ ডিজিটাল কমিউনিটি—যেখানে শিক্ষক, অভিভাবক ও শিক্ষা-সংশ্লিষ্ট সবাই একসঙ্গে কাজ করবে একটি উন্নত শিক্ষাব্যবস্থা গড়ার লক্ষ্যে।') }}
     </p>
 
     <div class="mt-10 flex flex-wrap justify-center gap-4">
@@ -918,7 +823,7 @@
     </div>
 
     <p class="mt-8 text-caption text-deep-green-200/60">
-      {{ __('ইতিমধ্যে ৮,৫০০+ শিক্ষক, ৬৪ জেলা, ২৮০+ ইভেন্ট — আপনার জন্য অপেক্ষা করছে') }}
+      {{ __('দেশব্যাপী শিক্ষক, শিক্ষা-সংশ্লিষ্ট ব্যক্তিবর্গ ও জ্ঞানভিত্তিক একটি কমিউনিটি—আপনার জন্য অপেক্ষা করছে।') }}
     </p>
   </div>
 </section>

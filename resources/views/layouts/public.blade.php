@@ -31,6 +31,15 @@
     $twitterUrl = \App\Models\Setting::getValue('twitter_url', '#');
     $linkedinUrl = \App\Models\Setting::getValue('linkedin_url', '#');
     $youtubeUrl = \App\Models\Setting::getValue('youtube_url', '#');
+
+    $footerAboutText = \App\Models\Setting::getValue('footer_about_text', 'Primary Education Network (PEN) is a digital platform dedicated to improving primary education in Bangladesh.');
+    $footerEmail = \App\Models\Setting::getValue('footer_email', 'info@pen.edu.bd');
+    $footerPhone = \App\Models\Setting::getValue('footer_phone', '+৮৮০ ১২৩৪ ৫৬৭৮৯০');
+    $footerAddress = \App\Models\Setting::getValue('footer_address', 'Dhaka, Bangladesh');
+    $footerCopyrightText = \App\Models\Setting::getValue('footer_copyright_text', '');
+    $footerPrivacyUrl = \App\Models\Setting::getValue('footer_privacy_url', '#');
+    $footerTermsUrl = \App\Models\Setting::getValue('footer_terms_url', '#');
+    $footerAccessibilityUrl = \App\Models\Setting::getValue('footer_accessibility_url', '#');
 @endphp
 
 @section('meta_description', $seo['meta_description'] ?? '')
@@ -316,7 +325,7 @@
         <div class="sm:col-span-2 lg:col-span-1">
           <x-site-logo dark size="sm" settingKey="footer_logo_path" />
           <p class="mt-4 text-sm text-deep-green-200 leading-relaxed max-w-sm">
-            Primary Education Network (PEN) is a digital platform dedicated to improving primary education in Bangladesh.
+            {{ $footerAboutText }}
           </p>
           <div class="flex items-center gap-3 mt-5">
             <a href="{{ $facebookUrl }}" class="w-9 h-9 rounded-radius-full bg-white flex items-center justify-center hover:shadow-lg transition-all hover:scale-110" aria-label="Facebook">
@@ -343,22 +352,22 @@
             <li><a href="{{ route('about') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('About Us') }}</a></li>
             <li><a href="{{ route('activities') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Activities') }}</a></li>
             <li><a href="{{ route('events') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Events') }}</a></li>
-            <li><a href="{{ route('resources') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Resources') }}</a></li>
+            <li><a href="{{ route('committee') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Committee') }}</a></li>
             <li><a href="{{ route('contact') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Contact') }}</a></li>
           </ul>
         </div>
 
-        {{-- Column 3: Resources --}}
+        {{-- Column 3: About PEN --}}
         <div>
           <h4 class="text-sm font-semibold text-deep-green-200 uppercase tracking-wider mb-4">
-            {{ __('Resources') }}
+            {{ __('About PEN') }}
           </h4>
           <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Lesson Planning') }}</a></li>
-            <li><a href="#" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Teacher Guides') }}</a></li>
-            <li><a href="#" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Research & Reports') }}</a></li>
-            <li><a href="#" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Policies') }}</a></li>
-            <li><a href="#" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Training Modules') }}</a></li>
+            <li><a href="{{ route('committee') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Executive Committee') }}</a></li>
+            <li><a href="{{ route('terms') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Terms & Conditions') }}</a></li>
+            <li><a href="{{ route('privacy') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Privacy Policy') }}</a></li>
+            <li><a href="{{ route('opinions') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Teacher Opinions') }}</a></li>
+            <li><a href="{{ route('search') }}" class="text-sm text-deep-green-100 hover:text-white transition-colors no-underline hover:no-underline">{{ __('Search') }}</a></li>
           </ul>
         </div>
 
@@ -370,15 +379,15 @@
           <ul class="space-y-3 text-sm text-deep-green-100">
             <li class="flex items-start gap-2.5">
               <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>{{ __('Dhaka, Bangladesh') }}</span>
+              <span>{{ $footerAddress }}</span>
             </li>
             <li class="flex items-start gap-2.5">
               <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:info@pen.edu.bd" class="hover:text-white transition-colors no-underline hover:no-underline">info@pen.edu.bd</a>
+              <a href="mailto:{{ $footerEmail }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ $footerEmail }}</a>
             </li>
             <li class="flex items-start gap-2.5">
               <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>+৮৮০ ১২৩৪ ৫৬৭৮৯০</span>
+              <span>{{ $footerPhone }}</span>
             </li>
           </ul>
         </div>
@@ -389,13 +398,13 @@
     <div class="border-t border-deep-green-700">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p class="text-xs text-deep-green-300">
-          &copy; {{ date('Y') }} {{ config('app.name', 'Primary Education Network (PEN)') }}.
+          &copy; {{ date('Y') }} {{ $footerCopyrightText ?: config('app.name', 'Primary Education Network (PEN)') }}.
           {{ __('All rights reserved.') }}
         </p>
         <div class="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap text-xs text-deep-green-300">
-          <a href="#" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Privacy Policy') }}</a>
-          <a href="#" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Terms of Service') }}</a>
-          <a href="#" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Accessibility') }}</a>
+          <a href="{{ route('privacy') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Privacy Policy') }}</a>
+          <a href="{{ route('terms') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Terms of Service') }}</a>
+          <a href="{{ route('committee') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Committee') }}</a>
         </div>
       </div>
     </div>

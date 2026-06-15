@@ -234,7 +234,7 @@
         <div class="sm:col-span-2 lg:col-span-1">
           <x-site-logo dark size="sm" settingKey="footer_logo_path" />
           <p class="mt-4 text-sm text-deep-green-200 leading-relaxed max-w-sm">
-            {{ __('Primary Education Network (PEN) is a digital platform dedicated to improving primary education in Bangladesh.') }}
+            {{ \App\Models\Setting::getValue('footer_about_text', 'Primary Education Network (PEN) is a digital platform dedicated to improving primary education in Bangladesh.') }}
           </p>
           <div class="flex items-center gap-3 mt-5">
             @php
@@ -280,7 +280,8 @@
           <ul class="space-y-3 text-sm text-deep-green-100">
             <li class="flex items-start gap-2.5">
               <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:info@pen.edu.bd" class="hover:text-white transition-colors no-underline hover:no-underline">info@pen.edu.bd</a>
+              @php $footerEmail = \App\Models\Setting::getValue('footer_email', 'info@pen.edu.bd'); @endphp
+              <a href="mailto:{{ $footerEmail }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ $footerEmail }}</a>
             </li>
           </ul>
         </div>

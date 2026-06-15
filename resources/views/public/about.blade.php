@@ -1,21 +1,33 @@
 @extends('layouts.public')
 
 @section('content')
+@php
+  $sections = $pageSetting?->sections ?? [];
+  $secVis = fn($key) => $sections[$key]['visible'] ?? true;
+  $secTitle = fn($key, $default) => $sections[$key]['title'] ?? $default;
+  $bn = fn($n) => str_replace(range(0,9), ['০','১','২','৩','৪','৫','৬','৭','৮','৯'], (string)$n);
+@endphp
 
+@if($secVis('hero'))
 {{-- ============================================================
      HERO
      ============================================================ --}}
 <section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
-      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক (PEN)') }}
+      {{ $pageSetting?->hero_title ?? __('প্রাথমিক শিক্ষা নেটওয়ার্ক (PEN)') }}
     </h1>
+    @if($pageSetting?->hero_subtitle)
+    <p class="mt-3 text-xl md:text-2xl text-gold-300 font-semibold max-w-3xl">
+      {{ $pageSetting->hero_subtitle }}
+    </p>
+    @endif
     <p class="mt-4 text-lg text-white/60 max-w-2xl">
-      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায় যা বাংলাদেশের প্রাথমিক শিক্ষার মানোন্নয়নে নিবেদিত।') }}
+      {{ $pageSetting?->hero_description ?? __('প্রাথমিক শিক্ষা নেটওয়ার্ক একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায় যা বাংলাদেশের প্রাথমিক শিক্ষার মানোন্নয়নে নিবেদিত।') }}
     </p>
     <div class="mt-8">
       <a href="{{ route('register') }}" class="btn btn-gold btn-lg">
-        {{ __('আমাদের সাথে যোগ দিন') }}
+        {{ $sections['hero']['cta'] ?? __('আমাদের সাথে যোগ দিন') }}
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <polyline points="9 18 15 12 9 6" />
         </svg>
@@ -23,17 +35,19 @@
     </div>
   </div>
 </section>
+@endif
 
 
+@if($secVis('story'))
 {{-- ============================================================
      OUR STORY — TIMELINE
      ============================================================ --}}
 <section id="story" class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('আমাদের গল্প') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('আমাদের গল্প') }}"
-      title="{{ __('পেনের যাত্রা') }}"
-      description="{{ __('২০১৮ সালে কয়েকজন প্রাথমিক শিক্ষকের হাত ধরে যাত্রা শুরু। আজ আমরা দেশের বৃহত্তম প্রাথমিক শিক্ষক নেটওয়ার্ক — আর যাত্রা থেমে নেই।') }}" />
+      tag="{{ $secTitle('story', __('আমাদের গল্প')) }}"
+      title="{{ $sections['story']['title'] ?? __('পেনের যাত্রা') }}"
+      description="{{ $sections['story']['description'] ?? __('২০১৮ সালে কয়েকজন প্রাথমিক শিক্ষকের হাত ধরে যাত্রা শুরু। আজ আমরা দেশের বৃহত্তম প্রাথমিক শিক্ষক নেটওয়ার্ক — আর যাত্রা থেমে নেই।') }}" />
 
     {{-- Timeline --}}
     <div class="relative mt-12">
@@ -41,7 +55,7 @@
       <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-deep-green-200 md:-translate-x-px" aria-hidden="true"></div>
 
       @php
-        $milestones = [
+        $milestones = $sections['story']['items'] ?? [
           [
             'year' => '২০১৮',
             'title' => __('যাত্রা শুরু'),
@@ -112,17 +126,18 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('vision_mission'))
 {{-- ============================================================
      VISION & MISSION
      ============================================================ --}}
 <section class="py-16 md:py-24" aria-label="{{ __('দৃষ্টি ও লক্ষ্য') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('আমাদের লক্ষ্য') }}"
-      title="{{ __('দৃষ্টি ও অভিযান') }}"
-      description="{{ __('পেনের কার্যক্রম পরিচালিত হয় একটি সুস্পষ্ট দৃষ্টিভঙ্গি ও নির্দিষ্ট লক্ষ্যের ভিত্তিতে।') }}"
+      tag="{{ $secTitle('vision_mission', __('আমাদের লক্ষ্য')) }}"
+      title="{{ $sections['vision_mission']['title'] ?? __('দৃষ্টি ও অভিযান') }}"
+      description="{{ $sections['vision_mission']['description'] ?? __('পেনের কার্যক্রম পরিচালিত হয় একটি সুস্পষ্ট দৃষ্টিভঙ্গি ও নির্দিষ্ট লক্ষ্যের ভিত্তিতে।') }}"
       align="center" />
 
     <div class="grid md:grid-cols-2 gap-8 mt-10">
@@ -182,17 +197,18 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('core_values'))
 {{-- ============================================================
      CORE VALUES
      ============================================================ --}}
 <section class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('মূল্যবোধ') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('আমাদের মূল্যবোধ') }}"
-      title="{{ __('পেনের ভিত্তি') }}"
-      description="{{ __('পাঁচটি মূল মূল্যবোধ পেনের প্রতিটি কার্যক্রমকে পরিচালিত করে — শিক্ষক, শিক্ষা ও সমাজের প্রতি আমাদের দায়বদ্ধতা।') }}" />
+      tag="{{ $secTitle('core_values', __('আমাদের মূল্যবোধ')) }}"
+      title="{{ $sections['core_values']['title'] ?? __('পেনের ভিত্তি') }}"
+      description="{{ $sections['core_values']['description'] ?? __('পাঁচটি মূল মূল্যবোধ পেনের প্রতিটি কার্যক্রমকে পরিচালিত করে — শিক্ষক, শিক্ষা ও সমাজের প্রতি আমাদের দায়বদ্ধতা।') }}" />
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
       @php
@@ -254,25 +270,26 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('impact'))
 {{-- ============================================================
      ORGANIZATIONAL IMPACT
      ============================================================ --}}
 <section class="py-16 md:py-24" aria-label="{{ __('প্রভাব') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('আমাদের প্রভাব') }}"
-      title="{{ __('পেনের অর্জন ও পরিসংখ্যান') }}"
-      description="{{ __('সংখ্যায় পেনের কার্যক্রম — প্রতিটি সংখ্যার পেছনে রয়েছে শিক্ষক ও শিক্ষার্থীদের জীবন পরিবর্তনের গল্প।') }}" />
+      tag="{{ $secTitle('impact', __('আমাদের প্রভাব')) }}"
+      title="{{ $sections['impact']['title'] ?? __('পেনের অর্জন ও পরিসংখ্যান') }}"
+      description="{{ $sections['impact']['description'] ?? __('সংখ্যায় পেনের কার্যক্রম — প্রতিটি সংখ্যার পেছনে রয়েছে শিক্ষক ও শিক্ষার্থীদের জীবন পরিবর্তনের গল্প।') }}" />
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
       @php
         $stats = [
-          ['value' => '৮,৫০০+', 'label' => __('নিবন্ধিত শিক্ষক'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>', 'color' => 'text-deep-green-600'],
-          ['value' => '৬৪', 'label' => __('জেলায় কার্যক্রম'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>', 'color' => 'text-gold-600'],
-          ['value' => '২৮০+', 'label' => __('শিক্ষা ইভেন্ট'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>', 'color' => 'text-soft-blue-600'],
-          ['value' => '৫০০+', 'label' => __('রিসোর্স ও মডিউল'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', 'color' => 'text-success-600'],
+          ['value' => $bn($totalTeachers) . '+', 'label' => __('নিবন্ধিত শিক্ষক'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>', 'color' => 'text-deep-green-600'],
+          ['value' => $bn($totalDistricts), 'label' => __('জেলায় কার্যক্রম'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>', 'color' => 'text-gold-600'],
+          ['value' => $bn($totalEvents) . '+', 'label' => __('শিক্ষা ইভেন্ট'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>', 'color' => 'text-soft-blue-600'],
+          ['value' => $bn($totalResources) . '+', 'label' => __('রিসোর্স ও মডিউল'), 'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', 'color' => 'text-success-600'],
         ];
       @endphp
 
@@ -303,17 +320,18 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('why_pen'))
 {{-- ============================================================
      WHY PEN EXISTS
      ============================================================ --}}
 <section class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('কেন পেন') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('প্রয়োজনীয়তা') }}"
-      title="{{ __('কেন পেনের অস্তিত্ব') }}"
-      description="{{ __('বাংলাদেশের প্রাথমিক শিক্ষা খাতের চ্যালেঞ্জ মোকাবিলায় পেন একটি প্রয়োজনীয় উদ্যোগ।') }}" />
+      tag="{{ $secTitle('why_pen', __('প্রয়োজনীয়তা')) }}"
+      title="{{ $sections['why_pen']['title'] ?? __('কেন পেনের অস্তিত্ব') }}"
+      description="{{ $sections['why_pen']['description'] ?? __('বাংলাদেশের প্রাথমিক শিক্ষা খাতের চ্যালেঞ্জ মোকাবিলায় পেন একটি প্রয়োজনীয় উদ্যোগ।') }}" />
 
     <div class="grid md:grid-cols-2 gap-8 mt-10">
       @php
@@ -359,50 +377,55 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('roadmap'))
 {{-- ============================================================
      FUTURE ROADMAP
      ============================================================ --}}
 <section class="py-16 md:py-24" aria-label="{{ __('ভবিষ্যৎ পরিকল্পনা') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('পরিকল্পনা') }}"
-      title="{{ __('পেনের ভবিষ্যৎ পথপরিক্রমা') }}"
-      description="{{ __('২০২৬-২০২৮ — পেনের জন্য রয়েছে বড় পরিকল্পনা। আমরা প্রাথমিক শিক্ষার মানোন্নয়নে আরও বড় ভূমিকা রাখতে প্রস্তুত।') }}" />
+      tag="{{ $secTitle('roadmap', __('পরিকল্পনা')) }}"
+      title="{{ $sections['roadmap']['title'] ?? __('পেনের ভবিষ্যৎ পথপরিক্রমা') }}"
+      description="{{ $sections['roadmap']['description'] ?? __('২০২৬-২০২৮ — পেনের জন্য রয়েছে বড় পরিকল্পনা। আমরা প্রাথমিক শিক্ষার মানোন্নয়নে আরও বড় ভূমিকা রাখতে প্রস্তুত।') }}" />
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
       @php
-        $roadmap = [
+        $colorCycle = ['bg-deep-green-500', 'bg-soft-blue-500', 'bg-gold-500', 'bg-success-500'];
+        $iconCycle = [
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        ];
+        $roadmap = $sections['roadmap']['items'] ?? [
           [
             'year' => '২০২৬',
             'title' => __('স্থানীয় অধ্যায়'),
             'description' => __('প্রতি জেলায় পেনের স্থানীয় অধ্যায় গঠন, আঞ্চলিক সমন্বয়কের মাধ্যমে কার্যক্রম সম্প্রসারণ।'),
-            'color' => 'bg-deep-green-500',
-            'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
           ],
           [
             'year' => '২০২৭',
             'title' => __('ডিজিটাল ক্যাম্পাস'),
             'description' => __('পূর্ণাঙ্গ অনলাইন লার্নিং প্ল্যাটফর্ম — শিক্ষক প্রশিক্ষণ, কোর্স, সার্টিফিকেশন।'),
-            'color' => 'bg-soft-blue-500',
-            'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
           ],
           [
             'year' => '২০২৮',
             'title' => __('গবেষণা ও প্রকাশনা'),
             'description' => __('প্রাথমিক শিক্ষা বিষয়ক নিয়মিত গবেষণা জার্নাল, নীতি সুপারিশমালা ও প্রকাশনা।'),
-            'color' => 'bg-gold-500',
-            'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
           ],
           [
             'year' => '২০২৮+',
             'title' => __('আন্তর্জাতিক সংযোগ'),
             'description' => __('দক্ষিণ এশিয়া ও বৈশ্বিক প্রাথমিক শিক্ষা নেটওয়ার্কের সাথে সংযোগ ও জ্ঞান বিনিময়।'),
-            'color' => 'bg-success-500',
-            'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
           ],
         ];
+        foreach ($roadmap as $i => &$item) {
+          $item['color'] ??= $colorCycle[$i % count($colorCycle)];
+          $item['icon'] ??= $iconCycle[$i % count($iconCycle)];
+        }
+        unset($item);
       @endphp
 
       @foreach($roadmap as $item)
@@ -418,8 +441,9 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('final_cta'))
 {{-- ============================================================
      JOIN THE MOVEMENT — FINAL CTA
      ============================================================ --}}
@@ -434,14 +458,14 @@
        aria-hidden="true"></div>
 
   <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="badge badge-gold badge-sm mb-5 inline-block">{{ __('Join') }}</span>
+    <span class="badge badge-gold badge-sm mb-5 inline-block">{{ $secTitle('final_cta', __('Join')) }}</span>
 
     <h2 class="text-display-lg md:text-display-xl text-white !font-bold !font-family-display leading-tight">
-      {{ __('এই আন্দোলনের অংশ হোন') }}
+      {{ $sections['final_cta']['title'] ?? __('এই আন্দোলনের অংশ হোন') }}
     </h2>
 
     <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-2xl mx-auto leading-relaxed">
-      {{ __('পেন কেবল একটি নেটওয়ার্ক নয় — এটি প্রাথমিক শিক্ষার জন্য একটি আন্দোলন। আজই যোগ দিন এবং আপনার জ্ঞান, অভিজ্ঞতা ও সময় দিয়ে প্রাথমিক শিক্ষার ভবিষ্যৎ গড়তে সাহায্য করুন।') }}
+      {{ $sections['final_cta']['description'] ?? __('পেন কেবল একটি নেটওয়ার্ক নয় — এটি প্রাথমিক শিক্ষার জন্য একটি আন্দোলন। আজই যোগ দিন এবং আপনার জ্ঞান, অভিজ্ঞতা ও সময় দিয়ে প্রাথমিক শিক্ষার ভবিষ্যৎ গড়তে সাহায্য করুন।') }}
     </p>
 
     <div class="mt-10 flex flex-wrap justify-center gap-4">
@@ -455,15 +479,16 @@
     </div>
 
     <div class="mt-10 flex flex-wrap justify-center gap-8 text-caption text-deep-green-200/60">
-      <span>{{ __('৮,৫০০+ সদস্য') }}</span>
+      <span>{{ $bn($totalTeachers) . __('+ সদস্য') }}</span>
       <span class="w-px h-4 bg-white/10" aria-hidden="true"></span>
-      <span>{{ __('৬৪ জেলা') }}</span>
+      <span>{{ $bn($totalDistricts) . __(' জেলা') }}</span>
       <span class="w-px h-4 bg-white/10" aria-hidden="true"></span>
-      <span>{{ __('২৮০+ ইভেন্ট') }}</span>
+      <span>{{ $bn($totalEvents) . __('+ ইভেন্ট') }}</span>
       <span class="w-px h-4 bg-white/10" aria-hidden="true"></span>
       <span>{{ __('১০০% বিনামূল্যে') }}</span>
     </div>
   </div>
 </section>
+@endif
 
 @endsection

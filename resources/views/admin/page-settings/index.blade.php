@@ -41,6 +41,25 @@
       </div>
     </div>
 
+    {{-- Footer Settings --}}
+    <div class="card card-bordered overflow-hidden mb-6">
+      <div class="px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-deep-green-100 to-deep-green-200 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5 text-deep-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M2 20h20M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M8 20v-4h8v4M10 4V2h4v2M6 8h.01M10 8h.01M14 8h.01M18 8h.01"/></svg>
+          </span>
+          <div>
+            <h3 class="text-sm font-bold text-text-primary">{{ __('Footer Settings') }}</h3>
+            <p class="text-xs text-text-tertiary">{{ __('Manage footer content, links, and contact information') }}</p>
+          </div>
+        </div>
+        <a href="{{ route('admin.settings', ['defaultTab' => 'footer']) }}" class="btn btn-primary btn-sm">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span>{{ __('Edit Footer') }}</span>
+        </a>
+      </div>
+    </div>
+
     {{-- Table --}}
     <div class="card card-bordered overflow-hidden">
       <div class="overflow-x-auto">
@@ -49,8 +68,6 @@
             <tr class="border-b border-border bg-neutral-50/50">
               <th class="text-left px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider">{{ __('Page') }}</th>
               <th class="text-left px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider hidden md:table-cell">{{ __('Hero Title') }}</th>
-              <th class="text-center px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider hidden lg:table-cell">{{ __('Layout') }}</th>
-              <th class="text-center px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider">{{ __('Hero') }}</th>
               <th class="text-center px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider">{{ __('Status') }}</th>
               <th class="text-right px-5 py-3.5 text-xs font-bold text-text-tertiary uppercase tracking-wider">{{ __('Actions') }}</th>
             </tr>
@@ -76,12 +93,6 @@
                     {{ $entry->hero_title ?: '—' }}
                   </p>
                 </td>
-                <td class="px-5 py-3.5 text-center hidden lg:table-cell">
-                  <code class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-text-secondary font-mono">{{ $entry->layout }}</code>
-                </td>
-                <td class="px-5 py-3.5 text-center">
-                  <x-status-badge :status="$entry->show_hero ? 'published' : 'draft'" :label="$entry->show_hero ? 'On' : 'Off'" size="sm" />
-                </td>
                 <td class="px-5 py-3.5 text-center">
                   <x-status-badge :status="$entry->is_active ? 'published' : 'draft'" size="sm" />
                 </td>
@@ -95,7 +106,7 @@
               </tr>
             @empty
               <tr>
-                <td colspan="6" class="px-5 py-12">
+                <td colspan="5" class="px-5 py-12">
                   <x-empty-state icon="settings" title="{{ __('No page settings') }}" description="{{ __('Run the seeder to populate default page settings.') }}" />
                 </td>
               </tr>

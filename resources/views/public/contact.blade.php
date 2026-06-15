@@ -4,91 +4,82 @@
 @section('meta_description', 'প্রাথমিক শিক্ষা নেটওয়ার্ক (PEN) — আমাদের সাথে যোগাযোগ করুন। ঠিকানা, ফোন, ইমেইল ও যোগাযোগ ফর্ম।')
 
 @section('content')
+@php
+  $pageSetting = $pageSetting ?? null;
+  $sections = $pageSetting?->sections ?? [];
+  $secVis = fn($key) => ($sections[$key]['visible'] ?? true);
+  $secTitle = fn($key, $default) => $sections[$key]['title'] ?? $default;
+@endphp
 
+@if($secVis('hero'))
 {{-- ============================================================
      HERO
      ============================================================ --}}
 <section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
-      {{ __('যোগাযোগ করুন') }}
+      {{ $pageSetting?->hero_title ?? __('যোগাযোগ করুন') }}
     </h1>
     <p class="mt-4 text-lg text-white/60 max-w-2xl">
-      {{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক সম্পর্কে জানতে, অংশ নিতে বা সহযোগিতা করতে আজই আমাদের সাথে যোগাযোগ করুন।') }}
+      {{ $pageSetting?->hero_description ?? __('প্রাথমিক শিক্ষা নেটওয়ার্ক সম্পর্কে জানতে, অংশ নিতে বা সহযোগিতা করতে আজই আমাদের সাথে যোগাযোগ করুন।') }}
     </p>
     <div class="mt-8">
       <a href="#form" class="btn btn-gold btn-lg">
-        {{ __('মেসেজ পাঠান') }}
+        {{ $sections['hero']['cta'] ?? __('মেসেজ পাঠান') }}
       </a>
     </div>
   </div>
 </section>
+@endif
 
 
+@if($secVis('info'))
 {{-- ============================================================
      SECTION 2 — CONTACT CARDS
      ============================================================ --}}
 <section class="py-16 md:py-24" aria-label="{{ __('যোগাযোগের তথ্য') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('Contact') }}"
-      title="{{ __('আমাদের ঠিকানা') }}"
-      description="{{ __('আপনার প্রশ্ন, মতামত ও পরামর্শ আমাদের জানাতে নিচের যেকোনো মাধ্যমে যোগাযোগ করতে পারেন।') }}" />
+      tag="{{ $secTitle('info', __('Contact')) }}"
+      title="{{ $sections['info']['heading'] ?? __('আমাদের ঠিকানা') }}"
+      description="{{ $sections['info']['description'] ?? __('আপনার প্রশ্ন, মতামত ও পরামর্শ আমাদের জানাতে নিচের যেকোনো মাধ্যমে যোগাযোগ করতে পারেন।') }}" />
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
       @php
-        $contacts = [
-          [
-            'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-            'title' => __('ঠিকানা'),
-            'detail' => __('বাড়ি #১২৩, রোড #৪৫'),
-            'detail2' => __('গুলশান-২, ঢাকা-১২১২'),
-            'detail3' => __('বাংলাদেশ'),
-            'color' => 'bg-deep-green-50 text-deep-green-600',
-          ],
-          [
-            'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-            'title' => __('ফোন'),
-            'detail' => __('+৮৮০ ১২৩৪ ৫৬৭৮৯০'),
-            'detail2' => __('+৮৮০ ১৯৮৭ ৬৫৪৩২১'),
-            'detail3' => __('সকাল ৯টা - বিকাল ৫টা'),
-            'color' => 'bg-soft-blue-50 text-soft-blue-600',
-          ],
-          [
-            'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
-            'title' => __('Email'),
-            'detail' => __('info@pen.edu.bd'),
-            'detail2' => __('support@pen.edu.bd'),
-            'detail3' => __('২৪ ঘণ্টার মধ্যে উত্তর'),
-            'color' => 'bg-gold-50 text-gold-600',
-          ],
-          [
-            'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-            'title' => __('অফিস সময়'),
-            'detail' => __('রবি - বৃহস্পতি: সকাল ৯টা - বিকাল ৫টা'),
-            'detail2' => __('শুক্রবার: বন্ধ'),
-            'detail3' => __('শনিবার: সকাল ১০টা - বিকাল ৩টা'),
-            'color' => 'bg-success-50 text-success-600',
-          ],
+        $contactCards = $sections['info']['items'] ?? [];
+        $contactDefaults = [
+          ['icon' => 'map', 'title' => __('ঠিকানা'), 'detail' => __('বাড়ি #১২৩, রোড #৪৫'), 'detail2' => __('গুলশান-২, ঢাকা-১২১২'), 'detail3' => __('বাংলাদেশ'), 'color' => 'bg-deep-green-50 text-deep-green-600'],
+          ['icon' => 'phone', 'title' => __('ফোন'), 'detail' => __('+৮৮০ ১২৩৪ ৫৬৭৮৯০'), 'detail2' => __('+৮৮০ ১৯৮৭ ৬৫৪৩২১'), 'detail3' => __('সকাল ৯টা - বিকাল ৫টা'), 'color' => 'bg-soft-blue-50 text-soft-blue-600'],
+          ['icon' => 'email', 'title' => __('Email'), 'detail' => __('info@pen.edu.bd'), 'detail2' => __('support@pen.edu.bd'), 'detail3' => __('২৪ ঘণ্টার মধ্যে উত্তর'), 'color' => 'bg-gold-50 text-gold-600'],
+          ['icon' => 'clock', 'title' => __('অফিস সময়'), 'detail' => __('রবি - বৃহস্পতি: সকাল ৯টা - বিকাল ৫টা'), 'detail2' => __('শুক্রবার: বন্ধ'), 'detail3' => __('শনিবার: সকাল ১০টা - বিকাল ৩টা'), 'color' => 'bg-success-50 text-success-600'],
+        ];
+        $cardIcons = [
+          'map' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+          'phone' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+          'email' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+          'clock' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
         ];
       @endphp
 
-      @foreach($contacts as $contact)
+      @foreach($contactDefaults as $i => $default)
+        @php $card = $contactCards[$i] ?? []; @endphp
         <div class="card card-bordered p-6 hover:shadow-sm transition-all duration-200">
-          <div class="w-12 h-12 rounded-radius-lg {{ $contact['color'] }} flex items-center justify-center mb-4">
-            {!! $contact['icon'] !!}
+          <div class="w-12 h-12 rounded-radius-lg {{ $default['color'] }} flex items-center justify-center mb-4">
+            {!! $cardIcons[$default['icon']] !!}
           </div>
-          <h3 class="text-heading-sm text-text-primary font-bold !font-family-display">{{ $contact['title'] }}</h3>
-          <p class="mt-2 text-body text-text-secondary">{{ $contact['detail'] }}</p>
-          <p class="text-body text-text-secondary">{{ $contact['detail2'] }}</p>
-          <p class="mt-1 text-caption text-text-tertiary">{{ $contact['detail3'] }}</p>
+          <h3 class="text-heading-sm text-text-primary font-bold !font-family-display">{{ $card['title'] ?? $default['title'] }}</h3>
+          <p class="mt-2 text-body text-text-secondary">{{ $card['detail'] ?? $default['detail'] }}</p>
+          <p class="text-body text-text-secondary">{{ $card['detail2'] ?? $default['detail2'] }}</p>
+          <p class="mt-1 text-caption text-text-tertiary">{{ $card['detail3'] ?? $default['detail3'] }}</p>
         </div>
       @endforeach
     </div>
   </div>
 </section>
+@endif
 
 
+@if($secVis('form'))
 {{-- ============================================================
      SECTION 3 — CONTACT FORM + MAP
      ============================================================ --}}
@@ -98,9 +89,9 @@
       {{-- Form --}}
       <div class="lg:col-span-3">
         <x-section-header
-          tag="{{ __('ফর্ম') }}"
-          title="{{ __('আমাদের একটি বার্তা দিন') }}"
-          description="{{ __('নিচের ফর্মটি পূরণ করে আমাদের জানান আপনার প্রয়োজন, প্রশ্ন বা মতামত। আমরা尽快 উত্তর দেব।') }}" />
+          tag="{{ $secTitle('form', __('ফর্ম')) }}"
+          title="{{ $sections['form']['heading'] ?? __('আমাদের একটি বার্তা দিন') }}"
+          description="{{ $sections['form']['description'] ?? __('নিচের ফর্মটি পূরণ করে আমাদের জানান আপনার প্রয়োজন, প্রশ্ন বা মতামত। আমরা দ্রুত উত্তর দেব।') }}" />
 
         <form action="#" method="POST" class="mt-8 space-y-5">
           @csrf
@@ -155,8 +146,12 @@
 
       {{-- Map / Sidebar --}}
       <div class="lg:col-span-2 flex flex-col gap-6 mt-6 lg:mt-0">
-        {{-- Map placeholder --}}
+        {{-- Map --}}
+        @php $mapLink = $sections['form']['map_link'] ?? ''; @endphp
         <div class="rounded-radius-2xl overflow-hidden bg-gradient-to-br from-deep-green-100 to-deep-green-50 border border-border min-h-[16rem] lg:min-h-[20rem] flex items-center justify-center group relative">
+          @if(str_contains($mapLink, 'embed'))
+            <iframe src="{{ $mapLink }}" class="absolute inset-0 w-full h-full border-0" allowfullscreen loading="lazy"></iframe>
+          @else
           <div class="text-center p-8">
             <svg class="w-16 h-16 mx-auto text-deep-green-300/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -165,8 +160,9 @@
             <p class="mt-3 text-body-sm font-medium text-deep-green-600">{{ __('গুলশান-২, ঢাকা') }}</p>
             <p class="text-caption text-text-tertiary mt-1">{{ __('Google Maps placeholder') }}</p>
           </div>
+          @endif
           <div class="absolute inset-0 bg-deep-green-900/0 group-hover:bg-deep-green-900/10 transition-colors duration-300 flex items-center justify-center">
-            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <a href="{{ $mapLink ?: 'https://maps.google.com' }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               {{ __('Google Maps-এ খুলুন') }}
             </a>
           </div>
@@ -197,148 +193,93 @@
     </div>
   </div>
 </section>
+@endif
 
 
+@if($secVis('district'))
 {{-- ============================================================
-     SECTION 4 — REGIONAL CONTACT
+     SECTION 4 — DISTRICT COORDINATION
      ============================================================ --}}
-<section class="py-16 md:py-24" aria-label="{{ __('আঞ্চলিক যোগাযোগ') }}">
+<section class="py-16 md:py-24" aria-label="{{ __('জেলা সমন্বয়') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('আঞ্চলিক') }}"
-      title="{{ __('আঞ্চলিক যোগাযোগ') }}"
-      description="{{ __('পেনের জাতীয়, বিভাগীয় ও জেলা পর্যায়ের যোগাযোগের ঠিকানা। আপনার নিকটতম অফিসে যোগাযোগ করুন।') }}" />
+      tag="{{ $secTitle('district', __('জেলা')) }}"
+      title="{{ $sections['district']['heading'] ?? __('জেলা সমন্বয়ক') }}"
+      description="{{ $sections['district']['description'] ?? __('পেনের জেলা পর্যায়ের সমন্বয়কদের তালিকা। আপনার জেলার সমন্বয়কের সাথে যোগাযোগ করুন।') }}" />
 
-    <div class="grid lg:grid-cols-3 gap-8 mt-10">
-      {{-- National Office --}}
-      <div class="card card-elevated p-8 relative overflow-hidden">
-        <div class="absolute -top-8 -right-8 w-32 h-32 bg-deep-green-50 rounded-radius-full opacity-50" aria-hidden="true"></div>
-        <div class="relative">
-          <div class="w-14 h-14 rounded-radius-xl bg-deep-green-500 flex items-center justify-center text-white mb-5">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    @php $people = $sections['district']['people'] ?? []; @endphp
+    @if(count($people))
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+      @foreach($people as $p)
+      <div class="card card-elevated p-6">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-radius-full bg-deep-green-500 flex items-center justify-center text-white font-bold text-lg !font-family-display flex-shrink-0">
+            {{ mb_substr($p['name'] ?? '?', 0, 1) }}
           </div>
-          <h3 class="text-heading-lg text-text-primary font-bold !font-family-display">{{ __('জাতীয় অফিস') }}</h3>
-          <p class="mt-1 text-caption text-text-tertiary">{{ __('প্রধান কার্যালয়') }}</p>
-          <div class="mt-5 space-y-3 text-body-sm text-text-secondary">
-            <div class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>{{ __('বাড়ি #১২৩, রোড #৪৫, গুলশান-২, ঢাকা-১২১২') }}</span>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>+৮৮০ ১২৩৪ ৫৬৭৮৯০</span>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-deep-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>info@pen.edu.bd</span>
-            </div>
+          <div>
+            <h3 class="text-heading-sm text-text-primary font-bold !font-family-display">{{ $p['name'] ?? '' }}</h3>
+            <p class="text-caption text-text-tertiary">{{ $p['district'] ?? '' }}</p>
           </div>
         </div>
-      </div>
-
-      {{-- Division Contacts --}}
-      <div class="card card-elevated p-8 relative overflow-hidden">
-        <div class="absolute -top-8 -right-8 w-32 h-32 bg-soft-blue-50 rounded-radius-full opacity-50" aria-hidden="true"></div>
-        <div class="relative">
-          <div class="w-14 h-14 rounded-radius-xl bg-soft-blue-500 flex items-center justify-center text-white mb-5">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        @if(!empty($p['school']))
+        <p class="text-body-sm text-text-secondary mb-3">
+          <svg class="w-4 h-4 inline-block mr-1 text-deep-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          {{ $p['school'] }}
+        </p>
+        @endif
+        <div class="space-y-2 text-body-sm text-text-secondary">
+          @if(!empty($p['phone']))
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-deep-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>{{ $p['phone'] }}</span>
           </div>
-          <h3 class="text-heading-lg text-text-primary font-bold !font-family-display">{{ __('বিভাগীয় অফিস') }}</h3>
-          <p class="mt-1 text-caption text-text-tertiary">{{ __('৮ বিভাগে সমন্বয়ক') }}</p>
-          <div class="mt-5 space-y-3">
-            @php
-              $divisions = [
-                ['name' => __('ঢাকা'), 'coordinator' => __('মো. করিম')],
-                ['name' => __('চট্টগ্রাম'), 'coordinator' => __('ফাতেমা বেগম')],
-                ['name' => __('রাজশাহী'), 'coordinator' => __('নাসরিন আক্তার')],
-                ['name' => __('খুলনা'), 'coordinator' => __('হারুন অর রশিদ')],
-              ];
-            @endphp
-            @foreach($divisions as $div)
-              <div class="flex items-center justify-between py-2 border-b border-border last:border-b-0">
-                <span class="text-body-sm font-medium text-text-primary">{{ $div['name'] }}</span>
-                <span class="text-caption text-text-tertiary">{{ $div['coordinator'] }}</span>
-              </div>
-            @endforeach
+          @endif
+          @if(!empty($p['email']))
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-deep-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>{{ $p['email'] }}</span>
           </div>
-          <a href="#" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-soft-blue-600 hover:text-soft-blue-700 no-underline hover:no-underline">
-            {{ __('সব বিভাগ দেখুন') }}
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
+          @endif
         </div>
       </div>
-
-      {{-- District Coordination --}}
-      <div class="card card-elevated p-8 relative overflow-hidden">
-        <div class="absolute -top-8 -right-8 w-32 h-32 bg-gold-50 rounded-radius-full opacity-50" aria-hidden="true"></div>
-        <div class="relative">
-          <div class="w-14 h-14 rounded-radius-xl bg-gold-500 flex items-center justify-center text-deep-green-950 mb-5">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-          </div>
-          <h3 class="text-heading-lg text-text-primary font-bold !font-family-display">{{ __('জেলা সমন্বয়') }}</h3>
-          <p class="mt-1 text-caption text-text-tertiary">{{ __('৬৪ জেলায় প্রতিনিধি') }}</p>
-          <p class="mt-4 text-body text-text-secondary leading-relaxed">
-            {{ __('পেনের ৬৪ জেলায় জেলা সমন্বয়ক রয়েছেন। আপনি আপনার জেলার সমন্বয়কের মাধ্যমে স্থানীয় কার্যক্রম সম্পর্কে জানতে ও অংশ নিতে পারেন।') }}
-          </p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            @foreach(['ঢাকা', 'চট্টগ্রাম', 'রাজশাহী', 'খুলনা', 'সিলেট', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ'] as $d)
-              <span class="badge badge-sm badge-primary">{{ $d }}</span>
-            @endforeach
-          </div>
-          <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
-            {{ __('জেলা সমন্বয়ক খুঁজুন') }}
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-        </div>
-      </div>
+      @endforeach
     </div>
+    @else
+    <div class="mt-10 text-center py-16">
+      <x-empty-state icon="users" title="{{ __('কোনো সমন্বয়ক যুক্ত নেই') }}" description="{{ __('শীঘ্রই জেলা সমন্বয়কদের তালিকা যোগ করা হবে।') }}" />
+    </div>
+    @endif
   </div>
 </section>
+@endif
 
-
+@if($secVis('faq'))
 {{-- ============================================================
      SECTION 5 — FAQ
      ============================================================ --}}
 <section id="faq" class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('সাধারণ জিজ্ঞাসা') }}">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('FAQ') }}"
-      title="{{ __('সাধারণ জিজ্ঞাসা') }}"
-      description="{{ __('পেন সম্পর্কে প্রায়শই জিজ্ঞাসিত প্রশ্ন ও উত্তর।') }}"
+      tag="{{ $secTitle('faq', __('FAQ')) }}"
+      title="{{ $sections['faq']['heading'] ?? __('সাধারণ জিজ্ঞাসা') }}"
+      description="{{ $sections['faq']['description'] ?? __('পেন সম্পর্কে প্রায়শই জিজ্ঞাসিত প্রশ্ন ও উত্তর।') }}"
       align="center" />
 
     <div class="mt-10 space-y-3"
          x-data="{ active: null }">
       @php
-        $faqs = [
-          [
-            'q' => __('পেন কী এবং এটি কীভাবে কাজ করে?'),
-            'a' => __('প্রাথমিক শিক্ষা নেটওয়ার্ক (পেন) একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায়। এটি প্রাথমিক শিক্ষকদের জন্য একটি ডিজিটাল প্ল্যাটফর্ম যেখানে তারা প্রশিক্ষণ, জ্ঞান বিনিময়, মতামত প্রকাশ ও পেশাগত উন্নয়নের সুযোগ পান। নিবন্ধন সম্পূর্ণ বিনামূল্যে।'),
-          ],
-          [
-            'q' => __('কে পেনের সদস্য হতে পারেন?'),
-            'a' => __('বাংলাদেশের যেকোনো প্রাথমিক শিক্ষক, সহকারী শিক্ষক, প্রধান শিক্ষক, শিক্ষা প্রশাসক ও শিক্ষার্থী — সকলে পেনের সদস্য হতে পারেন। এছাড়াও শিক্ষা গবেষক, নীতি নির্ধারক ও শিক্ষানুরাগীরাও অংশ নিতে পারেন।'),
-          ],
-          [
-            'q' => __('পেনের সদস্য হতে কী খরচ হয়?'),
-            'a' => __('পেনের সদস্যতা সম্পূর্ণ বিনামূল্যে। নিবন্ধন, প্রশিক্ষণ, রিসোর্স ডাউনলোড — সবকিছুই ফ্রি। পেন একটি অলাভজনক উদ্যোগ এবং এটি চালানোর জন্য কোনো সদস্য ফি নেই।'),
-          ],
-          [
-            'q' => __('আমি কীভাবে পেনের প্রশিক্ষণে অংশ নিতে পারি?'),
-            'a' => __('প্রশিক্ষণে অংশ নিতে প্রথমে পেনের সদস্য হতে হবে। সদস্য হওয়ার পর ওয়েবসাইটের ইভেন্ট পেজ থেকে আগ্রহী প্রশিক্ষণে নিবন্ধন করতে পারেন। অনলাইন ও শারীরিক উভয় ধরনের প্রশিক্ষণের সুযোগ রয়েছে।'),
-          ],
-          [
-            'q' => __('পেনের আঞ্চলিক কার্যক্রমে কীভাবে যুক্ত হব?'),
-            'a' => __('আপনার জেলা বা উপজেলায় পেনের কার্যক্রম সম্পর্কে জানতে যোগাযোগ করুন জাতীয় অফিসে। আমরা আপনাকে নিকটস্থ জেলা সমন্বয়কের সাথে সংযুক্ত করব। আঞ্চলিক কার্যক্রমে অংশ নিতে আপনি সরাসরি জেলা সমন্বয়কের সাথেও যোগাযোগ করতে পারেন।'),
-          ],
-          [
-            'q' => __('আমি কীভাবে পেনের সাথে অংশীদার হতে পারি?'),
-            'a' => __('প্রাতিষ্ঠানিক অংশীদারিত্বের জন্য আমাদের ইমেইলে যোগাযোগ করুন। আমরা শিক্ষা প্রতিষ্ঠান, এনজিও, কর্পোরেট ও সরকারি সংস্থার সাথে সহযোগিতায় আগ্রহী।'),
-          ],
+        $faqDefaults = [
+          ['q' => __('পেন কী এবং এটি কীভাবে কাজ করে?'), 'a' => __('প্রাথমিক শিক্ষা নেটওয়ার্ক (পেন) একটি অরাজনৈতিক, অলাভজনক শিক্ষক সম্প্রদায়। এটি প্রাথমিক শিক্ষকদের জন্য একটি ডিজিটাল প্ল্যাটফর্ম যেখানে তারা প্রশিক্ষণ, জ্ঞান বিনিময়, মতামত প্রকাশ ও পেশাগত উন্নয়নের সুযোগ পান। নিবন্ধন সম্পূর্ণ বিনামূল্যে।')],
+          ['q' => __('কে পেনের সদস্য হতে পারেন?'), 'a' => __('বাংলাদেশের যেকোনো প্রাথমিক শিক্ষক, সহকারী শিক্ষক, প্রধান শিক্ষক, শিক্ষা প্রশাসক ও শিক্ষার্থী — সকলে পেনের সদস্য হতে পারেন। এছাড়াও শিক্ষা গবেষক, নীতি নির্ধারক ও শিক্ষানুরাগীরাও অংশ নিতে পারেন।')],
+          ['q' => __('পেনের সদস্য হতে কী খরচ হয়?'), 'a' => __('পেনের সদস্যতা সম্পূর্ণ বিনামূল্যে। নিবন্ধন, প্রশিক্ষণ, রিসোর্স ডাউনলোড — সবকিছুই ফ্রি। পেন একটি অলাভজনক উদ্যোগ এবং এটি চালানোর জন্য কোনো সদস্য ফি নেই।')],
+          ['q' => __('আমি কীভাবে পেনের প্রশিক্ষণে অংশ নিতে পারি?'), 'a' => __('প্রশিক্ষণে অংশ নিতে প্রথমে পেনের সদস্য হতে হবে। সদস্য হওয়ার পর ওয়েবসাইটের ইভেন্ট পেজ থেকে আগ্রহী প্রশিক্ষণে নিবন্ধন করতে পারেন। অনলাইন ও শারীরিক উভয় ধরনের প্রশিক্ষণের সুযোগ রয়েছে।')],
+          ['q' => __('পেনের আঞ্চলিক কার্যক্রমে কীভাবে যুক্ত হব?'), 'a' => __('আপনার জেলা বা উপজেলায় পেনের কার্যক্রম সম্পর্কে জানতে যোগাযোগ করুন জাতীয় অফিসে। আমরা আপনাকে নিকটস্থ জেলা সমন্বয়কের সাথে সংযুক্ত করব। আঞ্চলিক কার্যক্রমে অংশ নিতে আপনি সরাসরি জেলা সমন্বয়কের সাথেও যোগাযোগ করতে পারেন।')],
+          ['q' => __('আমি কীভাবে পেনের সাথে অংশীদার হতে পারি?'), 'a' => __('প্রাতিষ্ঠানিক অংশীদারিত্বের জন্য আমাদের ইমেইলে যোগাযোগ করুন। আমরা শিক্ষা প্রতিষ্ঠান, এনজিও, কর্পোরেট ও সরকারি সংস্থার সাথে সহযোগিতায় আগ্রহী।')],
         ];
+        $faqItems = $sections['faq']['items'] ?? [];
       @endphp
 
-      @foreach($faqs as $index => $faq)
+      @foreach(($faqItems ?: $faqDefaults) as $index => $faq)
         <div class="card card-bordered overflow-hidden"
              x-data="{ open: false }"
              :class="open ? 'shadow-sm' : ''">
@@ -368,17 +309,18 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('social'))
 {{-- ============================================================
      SECTION 6 — SOCIAL LINKS
      ============================================================ --}}
 <section class="py-16 md:py-24" aria-label="{{ __('সামাজিক যোগাযোগ') }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <x-section-header
-      tag="{{ __('সামাজিক') }}"
-      title="{{ __('সামাজিক মাধ্যমে আমাদের অনুসরণ করুন') }}"
-      description="{{ __('পেনের সর্বশেষ কার্যক্রম, সংবাদ ও ঘোষণা পেতে আমাদের সোশ্যাল মিডিয়া চ্যানেলগুলো ফলো করুন।') }}"
+      tag="{{ $secTitle('social', __('সামাজিক')) }}"
+      title="{{ $sections['social']['heading'] ?? __('সামাজিক মাধ্যমে আমাদের অনুসরণ করুন') }}"
+      description="{{ $sections['social']['description'] ?? __('পেনের সর্বশেষ কার্যক্রম, সংবাদ ও ঘোষণা পেতে আমাদের সোশ্যাল মিডিয়া চ্যানেলগুলো ফলো করুন।') }}"
       align="center" />
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10 max-w-4xl mx-auto">
@@ -428,8 +370,9 @@
     </div>
   </div>
 </section>
+@endif
 
-
+@if($secVis('cta'))
 {{-- ============================================================
      SECTION 7 — FINAL CTA
      ============================================================ --}}
@@ -443,14 +386,14 @@
        aria-hidden="true"></div>
 
   <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="badge badge-gold badge-sm mb-5 inline-block">{{ __('Join') }}</span>
+    <span class="badge badge-gold badge-sm mb-5 inline-block">{{ $secTitle('cta', __('Join')) }}</span>
 
     <h2 class="text-display-lg md:text-display-xl text-white !font-bold !font-family-display leading-tight">
-      {{ __('পেন পরিবারের অংশ হোন') }}
+      {{ $sections['cta']['heading'] ?? __('পেন পরিবারের অংশ হোন') }}
     </h2>
 
     <p class="mt-6 text-body-lg text-deep-green-100/80 max-w-2xl mx-auto leading-relaxed">
-      {{ __('প্রাথমিক শিক্ষার মানোন্নয়নে আমাদের সাথে যুক্ত হন। বিনামূল্যে নিবন্ধন করুন এবং ৮,৫০০+ শিক্ষকের নেটওয়ার্কের অংশ হয়ে শিক্ষার ভবিষ্যৎ গড়তে সাহায্য করুন।') }}
+      {{ $sections['cta']['description'] ?? __('প্রাথমিক শিক্ষার মানোন্নয়নে আমাদের সাথে যুক্ত হন। বিনামূল্যে নিবন্ধন করুন এবং ৮,৫০০+ শিক্ষকের নেটওয়ার্কের অংশ হয়ে শিক্ষার ভবিষ্যৎ গড়তে সাহায্য করুন।') }}
     </p>
 
     <div class="mt-10 flex flex-wrap justify-center gap-4">
@@ -474,5 +417,6 @@
     </div>
   </div>
 </section>
+@endif
 
 @endsection

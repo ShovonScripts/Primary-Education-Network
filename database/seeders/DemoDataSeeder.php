@@ -6,6 +6,7 @@ use App\Enums\Designation;
 use App\Enums\Gender;
 use App\Enums\OpinionStatus;
 use App\Models\Division;
+use App\Models\Event;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
 use App\Models\Role;
@@ -18,6 +19,18 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call([
+            DivisionSeeder::class,
+            DistrictSeeder::class,
+            UpazilaSeeder::class,
+            RolePermissionSeeder::class,
+            OpinionCategorySeeder::class,
+            ResourceCategorySeeder::class,
+            PageSettingSeeder::class,
+            SettingsSeeder::class,
+            SeoMetadataSeeder::class,
+        ]);
+
         $adminRole = Role::where('name', 'admin')->first();
         $memberRole = Role::where('name', 'member')->first();
         $dhaka = Division::where('slug', 'dhaka')->first();
@@ -124,6 +137,30 @@ class DemoDataSeeder extends Seeder
                 'status' => $status->value,
                 'submitted_at' => in_array($status, [OpinionStatus::Pending, OpinionStatus::Approved, OpinionStatus::Published, OpinionStatus::Rejected]) ? now()->subDays(rand(1, 30)) : null,
                 'published_at' => $status === OpinionStatus::Published ? now()->subDays(rand(0, 15)) : null,
+            ]);
+        }
+
+        // Demo events
+        $organizers = User::where('email', '!=', 'admin@pen.gov.bd')->get();
+        $events = [
+            ['title' => 'বার্ষিক শিক্ষক সম্মেলন ২০২৬', 'location' => 'ঢাকা', 'type' => 'conference', 'category' => 'academic', 'desc' => 'সারাদেশের শিক্ষকদের নিয়ে বার্ষিক সম্মেলন। থাকছে কর্মশালা, সেমিনার ও নেটওয়ার্কিং।'],
+            ['title' => 'শ্রেণিকক্ষে প্রযুক্তি: ওয়েবিনার', 'location' => 'জুম অনলাইন', 'type' => 'seminar', 'category' => 'academic', 'desc' => 'আধুনিক শিক্ষণ প্রযুক্তি নিয়ে বিশেষজ্ঞদের সাথে অনলাইন ওয়েবিনার। অংশগ্রহণ বিনামূল্যে।'],
+            ['title' => 'শিক্ষক-অভিভাবক মতবিনিময় সভা', 'location' => 'চট্টগ্রাম', 'type' => 'meeting', 'category' => 'administrative', 'desc' => 'শিক্ষক ও অভিভাবকদের মধ্যে সেতুবন্ধন তৈরি এবং শিক্ষার্থীদের অগ্রগতি নিয়ে আলোচনা।'],
+            ['title' => 'প্রাথমিক শিক্ষা কর্মশালা', 'location' => 'রাজশাহী', 'type' => 'workshop', 'category' => 'academic', 'desc' => 'প্রাথমিক শিক্ষার মানোন্নয়নে ব্যবহারিক কর্মশালা। অংশগ্রহণকারীরা হাতে-কলমে প্রশিক্ষণ পাবেন।'],
+            ['title' => 'ক্রীড়া ও সাংস্কৃতিক প্রতিযোগিতা', 'location' => 'খুলনা', 'type' => 'training', 'category' => 'sports', 'desc' => 'শিক্ষার্থীদের জন্য ক্রীড়া ও সাংস্কৃতিক প্রতিযোগিতার আয়োজন। অংশগ্রহণের জন্য রেজিস্ট্রেশন আবশ্যক।'],
+        ];
+
+        foreach ($events as $i => $data) {
+            $start = now()->addDays(rand(3, 45))->setTime(rand(9, 16), 0, 0);
+            Event::factory()->published()->create([
+                'user_id' => $organizers->random()->id,
+                'title' => $data['title'],
+                'description' => $data['desc'],
+                'location' => $data['location'],
+                'event_type' => $data['type'],
+                'event_category' => $data['category'],
+                'start_date' => $start,
+                'end_date' => (clone $start)->addHours(rand(2, 6)),
             ]);
         }
     }
