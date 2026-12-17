@@ -200,4 +200,16 @@ class SearchControllerTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_search_suggest_returns_matching_published_items(): void
+    {
+        Opinion::factory()->published()->create(['title' => 'Primary Literacy Guide']);
+        Opinion::factory()->draft()->create(['title' => 'Primary Draft Hidden']);
+
+        $response = $this->getJson(route('search.suggest', ['q' => 'Primary']));
+
+        $response->assertStatus(200)
+            ->assertJsonFragment(['title' => 'Primary Literacy Guide'])
+            ->assertJsonMissing(['title' => 'Primary Draft Hidden']);
+    }
 }

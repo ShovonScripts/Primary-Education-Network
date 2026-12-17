@@ -172,6 +172,9 @@ Route::get('/search', function (Request $request) {
 
     return $controller->__invoke($request, $pageSetting);
 })->middleware('throttle:60,1')->name('search');
+Route::get('/search/suggest', [SearchController::class, 'suggest'])
+    ->middleware('throttle:60,1')
+    ->name('search.suggest');
 Route::get('/opinions', [PublicOpinionController::class, 'index'])->name('opinions');
 Route::get('/opinions/{opinion}', [PublicOpinionController::class, 'show'])->name('opinions.show');
 Route::post('/opinions/quick', [PublicOpinionController::class, 'quickStore'])

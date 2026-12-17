@@ -177,8 +177,45 @@
        HEADER
        =============================== --}}
   <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-border/50"
-          x-data="{ searchOpen: false }"
+          x-data="{
+            searchOpen: false,
+            searchQuery: '',
+            searchResults: [],
+            searchLoading: false,
+            searchTimer: null,
+            openSearch() {
+              this.searchOpen = true;
+              this.$nextTick(() => this.$refs.searchModalInput?.focus());
+            },
+            fetchSuggestions() {
+              clearTimeout(this.searchTimer);
+              const q = this.searchQuery.trim();
+              if (q.length < 2) {
+                this.searchResults = [];
+                this.searchLoading = false;
+                return;
+              }
+              this.searchLoading = true;
+              this.searchTimer = setTimeout(async () => {
+                try {
+                  const res = await fetch('{{ route('search.suggest') }}?q=' + encodeURIComponent(q), {
+                    headers: { 'Accept': 'application/json' }
+                  });
+                  if (res.ok) {
+                    const data = await res.json();
+                    this.searchResults = data.results || [];
+                  }
+                } catch (e) {
+                  this.searchResults = [];
+                } finally {
+                  this.searchLoading = false;
+                }
+              }, 220);
+            }
+          }"
           @keydown.escape.window="$store.mobile.open = false; searchOpen = false"
+          @keydown.window.ctrl.k.prevent="openSearch()"
+          @keydown.window.meta.k.prevent="openSearch()"
           role="banner">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -225,13 +262,14 @@
 
           {{-- Search trigger --}}
             <button type="button"
-                    @click="searchOpen = true"
-                    class="btn btn-ghost btn-sm btn-icon"
+                    @click="openSearch()"
+                    class="btn btn-ghost btn-sm inline-flex items-center gap-2"
                     aria-label="{{ __('Search') }}">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
+            <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium text-text-tertiary bg-neutral-100 border border-border rounded">Ctrl K</kbd>
           </button>
 
           {{-- Desktop auth buttons --}}
@@ -321,9 +359,12 @@
           </svg>
           <input type="search"
                  name="q"
+                 x-ref="searchModalInput"
+                 x-model="searchQuery"
+                 @input="fetchSuggestions()"
                  class="form-input form-input-lg !pl-12 !pr-12 !rounded-radius-xl !border-0 !shadow-xl !text-body-lg"
                  placeholder="{{ __('Search...') }}"
-                 autofocus
+                 autocomplete="off"
                  aria-label="{{ __('Site Search') }}">
           <button type="button"
                   @click="searchOpen = false"
@@ -336,6 +377,33 @@
           </button>
         </div>
       </form>
+
+      {{-- Live Suggestions --}}
+      <div x-show="searchQuery.trim().length >= 2"
+           x-cloak
+           class="mt-2 bg-surface rounded-radius-xl shadow-xl border border-border overflow-hidden">
+        <template x-if="searchLoading">
+          <div class="px-4 py-3 text-body-sm text-text-tertiary">{{ __('খোঁজা হচ্ছে...') }}</div>
+        </template>
+        <template x-if="!searchLoading && searchResults.length === 0">
+          <div class="px-4 py-3 text-body-sm text-text-tertiary">{{ __('কোনো ফলাফল পাওয়া যায়নি') }}</div>
+        </template>
+        <template x-if="!searchLoading && searchResults.length > 0">
+          <div class="divide-y divide-border">
+            <template x-for="(item, idx) in searchResults" :key="idx">
+              <a :href="item.url"
+                 class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-surface-secondary transition-colors no-underline hover:no-underline">
+                <span class="text-body-sm font-medium text-text-primary truncate" x-text="item.title"></span>
+                <span class="badge badge-sm badge-neutral shrink-0" x-text="item.type"></span>
+              </a>
+            </template>
+            <a :href="'{{ route('search') }}?q=' + encodeURIComponent(searchQuery.trim())"
+               class="block px-4 py-2.5 text-center text-caption font-semibold text-deep-green-600 bg-surface-secondary hover:bg-neutral-100 no-underline hover:no-underline">
+              {{ __('সব ফলাফল দেখুন') }} →
+            </a>
+          </div>
+        </template>
+      </div>
     </div>
   </div>
 

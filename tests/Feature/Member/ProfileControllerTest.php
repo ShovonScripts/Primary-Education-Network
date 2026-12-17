@@ -91,7 +91,31 @@ class ProfileControllerTest extends TestCase
 
     public function test_member_can_upload_photo(): void
     {
-        $this->markTestSkipped('Photo upload integration test requires multipart request setup that is inconsistent across test runs');
+        Storage::fake('public');
+
+        $member = $this->loginAsMember();
+        $division = Division::first();
+        $district = District::where('division_id', $division->id)->first();
+        $upazila = Upazila::where('district_id', $district->id)->first();
+        $photo = UploadedFile::fake()->image('avatar.jpg', 200, 200);
+
+        $response = $this->post(route('member.profile.update'), [
+            'name' => $member->name,
+            'mobile' => $member->mobile,
+            'dob' => '1990-01-15',
+            'gender' => 'male',
+            'school' => 'Test School',
+            'designation' => 'assistant_teacher',
+            'division_id' => $division->id,
+            'district_id' => $district->id,
+            'upazila_id' => $upazila->id,
+            'photo' => $photo,
+        ]);
+
+        $response->assertRedirect(route('member.profile'));
+        $member->refresh();
+        $this->assertNotNull($member->photo);
+        Storage::disk('public')->assertExists($member->photo);
     }
 
     public function test_member_can_update_photo_replacing_old(): void
@@ -267,6 +291,30 @@ class ProfileControllerTest extends TestCase
 
     public function test_update_with_bio_null_is_valid(): void
     {
-        $this->markTestSkipped('Null bio POST handling depends on request internals; profile update test already validates form submission');
+        $member = $this->loginAsMember();
+        $division = Division::first();
+        $district = District::where('division_id', $division->id)->first();
+        $upazila = Upazila::where('district_id', $district->id)->first();
+
+        $response = $this->post(route('member.profile.update'), [
+            'name' => 'Updated Name',
+            'mobile' => $member->mobile,
+            'dob' => '1990-01-15',
+            'gender' => 'male',
+            'school' => 'Test School',
+            'designation' => 'assistant_teacher',
+            'division_id' => $division->id,
+            'district_id' => $district->id,
+            'upazila_id' => $upazila->id,
+            'bio' => null,
+        ]);
+
+        $response->assertRedirect(route('member.profile'));
+        $response->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('users', [
+            'id' => $member->id,
+            'name' => 'Updated Name',
+            'bio' => null,
+        ]);
     }
 }

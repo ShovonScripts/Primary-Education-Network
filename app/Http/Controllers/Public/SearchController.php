@@ -10,6 +10,7 @@ use App\Models\PageSetting;
 use App\Models\Partner;
 use App\Models\Resource;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
@@ -88,5 +89,56 @@ class SearchController extends Controller
         }
 
         return view('public.search', compact('query', 'pageSetting', 'opinions', 'authors', 'categories', 'events', 'resources', 'teachers', 'partners'));
+    }
+
+    public function suggest(Request $request): JsonResponse
+    {
+        $query = trim((string) $request->query('q', ''));
+        if (mb_strlen($query) < 2 || mb_strlen($query) > 100) {
+            return response()->json(['results' => []]);
+        }
+
+        $opinions = Opinion::published()
+            ->where(function ($q) use ($query) {
+                $q->where('title', 'like', "%{$query}%")
+                    ->orWhere('summary', 'like', "%{$query}%");
+            })
+            ->orderByDesc('published_at')
+            ->limit(4)
+            ->get(['id', 'title', 'slug'])
+            ->map(fn (Opinion $o) => [
+                'type' => __('মতামত'),
+                'title' => $o->title,
+                'url' => route('opinions.show', $o->slug ?: $o->id),
+            ]);
+
+        $events = Event::published()
+            ->where(function ($q) use ($query) {
+                $q->where('title', 'like', "%{$query}%")
+                    ->orWhere('location', 'like', "%{$query}%");
+            })
+            ->orderByDesc('start_date')
+            ->limit(3)
+            ->get(['id', 'title', 'slug'])
+            ->map(fn (Event $e) => [
+                'type' => __('ইভেন্ট'),
+                'title' => $e->title,
+                'url' => route('events.show', $e->slug ?: $e->id),
+            ]);
+
+        $resources = Resource::published()
+            ->where('title', 'like', "%{$query}%")
+            ->orderByDesc('created_at')
+            ->limit(3)
+            ->get(['id', 'title', 'slug'])
+            ->map(fn (Resource $r) => [
+                'type' => __('রিসোর্স'),
+                'title' => $r->title,
+                'url' => route('resources.show', $r->slug ?: $r->id),
+            ]);
+
+        return response()->json([
+            'results' => $opinions->concat($events)->concat($resources)->values(),
+        ]);
     }
 }

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Notifications\TestNotification;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class NotificationControllerTest extends TestCase
@@ -51,7 +53,23 @@ class NotificationControllerTest extends TestCase
     // Read all notifications tests - skip due to complex notification model setup
     public function test_admin_can_mark_all_notifications_as_read(): void
     {
-        $this->markTestSkipped('Skipped - requires notification model integration');
+        $admin = $this->loginAsAdmin();
+
+        $admin->notifications()->create([
+            'id' => Str::uuid()->toString(),
+            'type' => TestNotification::class,
+            'data' => ['title' => 'Test 1'],
+        ]);
+        $admin->notifications()->create([
+            'id' => Str::uuid()->toString(),
+            'type' => TestNotification::class,
+            'data' => ['title' => 'Test 2'],
+        ]);
+
+        $response = $this->post(route('admin.notifications.read-all'));
+
+        $response->assertRedirect();
+        $this->assertEquals(0, $admin->fresh()->unreadNotifications()->count());
     }
 
     // Broadcast tests - skip due to controller bug (undefined user_ids key)
