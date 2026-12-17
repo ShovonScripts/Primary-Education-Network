@@ -260,6 +260,9 @@
               </svg>
             </button>
 
+            {{-- Live Notifications --}}
+            <livewire:notification-bell index-route="admin.notifications" />
+
             {{-- User menu --}}
             <div class="relative" x-data="{ open: false }">
               <button type="button"

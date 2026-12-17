@@ -46,6 +46,7 @@
 
   {{-- Vite --}}
   @vite(['resources/css/design-system.css', 'resources/js/app.js'])
+  @livewireStyles
 
   {{-- Additional head content --}}
   @stack('head')
@@ -94,6 +95,7 @@
   </script>
 
   {{-- Scripts --}}
+  @livewireScripts
   @stack('scripts')
   @yield('scripts')
 </body>

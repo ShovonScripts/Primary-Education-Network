@@ -93,6 +93,9 @@
             </svg>
           </button>
 
+          {{-- Live Notifications --}}
+          <livewire:notification-bell index-route="member.notifications" />
+
           {{-- User dropdown --}}
           <x-user-dropdown :user="auth()->user()" align="right" :items="$memberDropdownItems" />
 

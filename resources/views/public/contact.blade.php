@@ -93,69 +93,7 @@
           title="{{ $sections['form']['heading'] ?? __('আমাদের একটি বার্তা দিন') }}"
           description="{{ $sections['form']['description'] ?? __('নিচের ফর্মটি পূরণ করে আমাদের জানান আপনার প্রয়োজন, প্রশ্ন বা মতামত। আমরা দ্রুত উত্তর দেব।') }}" />
 
-        @if(session('success'))
-          <div class="mt-6 rounded-radius-xl bg-success-50 border border-success-200 text-success-800 px-5 py-4 text-body-sm font-medium" role="status">
-            {{ session('success') }}
-          </div>
-        @endif
-
-        <form action="{{ route('contact.store') }}" method="POST" class="mt-8 space-y-5">
-          @csrf
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="name" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('আপনার নাম') }} <span class="text-error-500">*</span></label>
-              <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-input @error('name') border-error-500 @enderror" placeholder="{{ __('আপনার পুরো নাম') }}" required>
-              @error('name')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-            </div>
-            <div>
-              <label for="email" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Email Address') }} <span class="text-error-500">*</span></label>
-              <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-input @error('email') border-error-500 @enderror" placeholder="{{ __('you@example.com') }}" required>
-              @error('email')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="mobile" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Mobile Number') }}</label>
-              <input type="tel" id="mobile" name="mobile" value="{{ old('mobile') }}" class="form-input @error('mobile') border-error-500 @enderror" placeholder="{{ __('+৮৮০ ১XXX XXX XXX') }}">
-              @error('mobile')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-            </div>
-            <div>
-              <label for="subject" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('বিষয়') }} <span class="text-error-500">*</span></label>
-              <select id="subject" name="subject" class="form-input @error('subject') border-error-500 @enderror" required>
-                <option value="">{{ __('বিষয় নির্বাচন করুন') }}</option>
-                <option value="membership" @selected(old('subject') === 'membership')>{{ __('সদস্যতা সম্পর্কে') }}</option>
-                <option value="training" @selected(old('subject') === 'training')>{{ __('প্রশিক্ষণ সম্পর্কে') }}</option>
-                <option value="partnership" @selected(old('subject') === 'partnership')>{{ __('অংশীদারিত্ব') }}</option>
-                <option value="volunteer" @selected(old('subject') === 'volunteer')>{{ __('স্বেচ্ছাসেবক') }}</option>
-                <option value="feedback" @selected(old('subject') === 'feedback')>{{ __('মতামত ও পরামর্শ') }}</option>
-                <option value="other" @selected(old('subject') === 'other')>{{ __('Other') }}</option>
-              </select>
-              @error('subject')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-            </div>
-          </div>
-
-          <div>
-            <label for="message" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Messages') }} <span class="text-error-500">*</span></label>
-            <textarea id="message" name="message" rows="5" class="form-input @error('message') border-error-500 @enderror" placeholder="{{ __('আপনার বার্তা লিখুন...') }}" required>{{ old('message') }}</textarea>
-            @error('message')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-          </div>
-
-          <div>
-            <div class="flex items-start gap-3">
-              <input type="checkbox" id="agree" name="agree" value="1" @checked(old('agree')) class="form-checkbox mt-0.5" required>
-              <label for="agree" class="text-body-sm text-text-secondary">
-                {{ __('আমি পেনের') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-deep-green-600 hover:underline">{{ __('Privacy Policy') }}</a> {{ __('পড়েছি এবং মেনে নিচ্ছি।') }}
-              </label>
-            </div>
-            @error('agree')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg">
-            {{ __('বার্তা পাঠান') }}
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </form>
+        <livewire:public.contact-form />
       </div>
 
       {{-- Map / Sidebar --}}
