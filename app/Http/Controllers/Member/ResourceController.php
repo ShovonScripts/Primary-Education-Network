@@ -42,6 +42,10 @@ class ResourceController extends Controller
         );
 
         if ($resource->resource_type === \App\Enums\ResourceType::Video) {
+            if (!$resource->file_url) {
+                abort(404, __('File not found'));
+            }
+
             return redirect()->away($resource->file_url);
         }
 
