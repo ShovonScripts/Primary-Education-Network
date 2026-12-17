@@ -41,10 +41,12 @@ class OpinionControllerTest extends TestCase
     // Create tests
     public function test_authenticated_member_can_access_opinions_create(): void
     {
-        // Note: This test is skipped because the view has a bug where it calls
-        // route('member.opinions.preview', '') without an opinion parameter.
-        // This is a pre-existing view bug, not a test issue.
-        $this->markTestSkipped('View has a bug calling member.opinions.preview without opinion parameter');
+        $this->loginAsMember();
+
+        $response = $this->get(route('member.opinions.create'));
+
+        $response->assertStatus(200);
+        $response->assertViewIs('member.opinions.create');
     }
 
     public function test_guest_is_redirected_to_login_for_create(): void
@@ -128,7 +130,13 @@ class OpinionControllerTest extends TestCase
     // Edit tests
     public function test_member_can_access_edit_own_opinion(): void
     {
-        $this->markTestSkipped('View member.opinions.edit contains buggy route() call without opinion parameter');
+        $member = $this->loginAsMember();
+        $opinion = Opinion::factory()->draft()->create(['user_id' => $member->id]);
+
+        $response = $this->get(route('member.opinions.edit', $opinion));
+
+        $response->assertStatus(200);
+        $response->assertViewIs('member.opinions.edit');
     }
 
     public function test_member_cannot_edit_other_members_opinion(): void
@@ -212,7 +220,13 @@ class OpinionControllerTest extends TestCase
 
     public function test_member_cannot_preview_other_members_opinion(): void
     {
-        $this->markTestSkipped('View member.opinions.preview may trigger route() bug');
+        $this->loginAsMember();
+        $otherUser = User::factory()->create();
+        $opinion = Opinion::factory()->draft()->create(['user_id' => $otherUser->id]);
+
+        $response = $this->get(route('member.opinions.preview', $opinion));
+
+        $response->assertStatus(403);
     }
 
     public function test_member_can_preview_published_opinion(): void

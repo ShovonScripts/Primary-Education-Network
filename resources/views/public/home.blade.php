@@ -16,10 +16,16 @@
 @endphp
 
 {{-- ============================================================
-     SECTION 1 — HERO
+     HERO
      ============================================================ --}}
-<section class="relative overflow-hidden bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white"
+<section class="relative overflow-hidden bg-gradient-to-br from-black via-deep-green-800 to-deep-green-900 text-white"
          aria-label="{{ __('Hero Section') }}">
+  {{-- Mobile background image --}}
+  <div class="absolute inset-0 lg:hidden opacity-[0.08]"
+       style="background-image: url('https://images.unsplash.com/photo-1577896851231-70c1883b42e3?w=600&h=450&fit=crop'); background-size: cover; background-position: center;"
+       aria-hidden="true"></div>
+  <div class="absolute inset-0 lg:hidden bg-gradient-to-t from-deep-green-950 via-deep-green-950/60 to-deep-green-950/40"
+       aria-hidden="true"></div>
   {{-- Decorative background patterns --}}
   <div class="absolute inset-0 opacity-[0.07] bg-hero-pattern"
        aria-hidden="true"></div>
@@ -41,11 +47,11 @@
 
         {{-- Headline --}}
         @if ($pageSetting?->hero_title)
-          <h1 class="text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
+          <h1 class="text-display-sm md:text-display-lg lg:text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
             {{ $pageSetting->hero_title }}
           </h1>
         @else
-          <h1 class="text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
+          <h1 class="text-display-sm md:text-display-lg lg:text-display-xl text-white !font-bold !font-family-display leading-[1.08] tracking-tight">
             {{ __('প্রাথমিক শিক্ষকদের') }}<br>
             <span class="text-gold-300">{{ __('জাতীয় নেটওয়ার্ক') }}</span>
           </h1>
@@ -435,7 +441,7 @@
   ];
   $activityItems = $sections['activities']['items'] ?? $defaultActivityItems;
   $activityColors = ['bg-deep-green-500', 'bg-gold-500 text-deep-green-950', 'bg-soft-blue-500'];
-  $activityIconColors = ['from-deep-green-100 to-deep-green-50 text-deep-green-300', 'from-gold-100 to-gold-50 text-gold-300', 'from-soft-blue-100 to-soft-blue-50 text-soft-blue-300'];
+  $activityIconColors = ['from-neutral-950 to-deep-green-800 text-deep-green-300', 'from-gold-100 to-gold-50 text-gold-300', 'from-soft-blue-100 to-soft-blue-50 text-soft-blue-300'];
   $badgeStyles = ['badge-primary', 'badge-gold', 'badge-success', 'badge-info'];
 @endphp
 <section class="py-16 md:py-24 bg-surface-secondary" aria-label="{{ __('Recent Activities') }}">
@@ -510,7 +516,7 @@
             <span class="text-heading font-bold text-deep-green-600 leading-none">{{ $event->start_date->format('d') }}</span>
             <span class="text-micro font-semibold text-text-tertiary uppercase tracking-wider">{{ $event->start_date->locale('bn')->isoFormat('MMM') }}</span>
           </div>
-          <div class="h-40 bg-gradient-to-br from-deep-green-100 to-deep-green-50 flex items-center justify-center">
+           <div class="h-40 bg-gradient-to-br from-neutral-950 to-deep-green-900 flex items-center justify-center">
             <svg class="w-16 h-16 text-deep-green-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
         </div>

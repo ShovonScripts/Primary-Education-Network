@@ -68,73 +68,107 @@
 
   {{-- Mobile menu --}}
   <x-mobile-menu id="public-mobile-menu">
-    <nav aria-label="{{ __('Mobile Navigation') }}">
-      <x-nav-link href="{{ route('home') }}"
-                  :active="request()->routeIs('home')">
-        {{ __('Home') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('about') }}"
-                  :active="request()->routeIs('about*')">
-        {{ __('About Us') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('activities') }}"
-                  :active="request()->routeIs('activities*')">
-        {{ __('Activities') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('opinions') }}"
-                  :active="request()->routeIs('opinions*')">
-        {{ __('Opinion') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('events') }}"
-                  :active="request()->routeIs('events*')">
-        {{ __('Events') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('resources') }}"
-                  :active="request()->routeIs('resources*')">
-        {{ __('Resources') }}
-      </x-nav-link>
-      <x-nav-link href="{{ route('contact') }}"
-                  :active="request()->routeIs('contact*')">
-        {{ __('Contact') }}
-      </x-nav-link>
-    </nav>
+    <x-slot:top>
+      <form action="{{ route('search') }}" method="GET" role="search" class="relative">
+        <div class="relative">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" name="q"
+                 class="w-full h-10 pl-10 pr-4 text-sm bg-neutral-100 border-0 rounded-radius-xl
+                        placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-deep-green-500/30 focus:bg-white
+                        transition-all duration-150"
+                 placeholder="{{ __('Search...') }}"
+                 aria-label="{{ __('Search') }}">
+        </div>
+      </form>
+    </x-slot:top>
+    <x-nav-link href="{{ route('home') }}"
+                :active="request()->routeIs('home')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'/></svg>">
+      {{ __('Home') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('about') }}"
+                :active="request()->routeIs('about*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='12' y1='16' x2='12' y2='12'/><line x1='12' y1='8' x2='12.01' y2='8'/></svg>">
+      {{ __('About Us') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('activities') }}"
+                :active="request()->routeIs('activities*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/></svg>">
+      {{ __('Activities') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('opinions') }}"
+                :active="request()->routeIs('opinions*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z'/></svg>">
+      {{ __('Opinion') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('events') }}"
+                :active="request()->routeIs('events*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>">
+      {{ __('Events') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('resources') }}"
+                :active="request()->routeIs('resources*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5A2.5 2.5 0 016.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z'/></svg>">
+      {{ __('Resources') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('contact') }}"
+                :active="request()->routeIs('contact*')"
+                variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>">
+      {{ __('Contact') }}
+    </x-nav-link>
     <x-slot:footer>
       @guest
-        <a href="{{ route('login') }}"
-           class="btn btn-secondary btn-md btn-block">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-            <polyline points="10 17 15 12 10 7" />
-            <line x1="15" y1="12" x2="3" y2="12" />
-          </svg>
-          {{ __('Member Login') }}
-        </a>
-        <a href="{{ route('login') }}"
-           class="btn btn-primary btn-md btn-block">
-          {{ __('Join') }}
-        </a>
-      @else
-        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('member.dashboard') }}"
-           class="btn btn-primary btn-md btn-block">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-          </svg>
-          {{ __('Dashboard') }}
-        </a>
-        <form method="POST" action="{{ route('logout') }}" class="block">
-          @csrf
-          <button type="submit" class="btn btn-secondary btn-md btn-block">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" y1="12" x2="9" y2="12" />
+        <div class="space-y-2.5">
+          <a href="{{ route('login') }}"
+             class="btn btn-primary btn-md btn-block">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
             </svg>
-            {{ __('Logout') }}
-          </button>
-        </form>
+            {{ __('Member Login') }}
+          </a>
+          <p class="text-xs text-text-tertiary text-center">
+            {{ __("Don't have an account?") }}
+            <a href="{{ route('login') }}" class="text-deep-green-600 font-medium hover:text-deep-green-700 no-underline hover:no-underline">
+              {{ __('Join') }}
+            </a>
+          </p>
+        </div>
+      @else
+        <div class="space-y-2.5">
+          <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('member.dashboard') }}"
+             class="btn btn-primary btn-md btn-block">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            {{ __('Dashboard') }}
+          </a>
+          <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-ghost btn-md btn-block text-error-600 hover:bg-error-50 hover:text-error-700">
+              <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              {{ __('Logout') }}
+            </button>
+          </form>
+        </div>
       @endguest
     </x-slot:footer>
   </x-mobile-menu>
@@ -143,9 +177,8 @@
        HEADER
        =============================== --}}
   <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-border/50"
-          x-data="{ mobileOpen: false, searchOpen: false }"
-          x-init="$watch('mobileOpen', val => { const el = document.getElementById('public-mobile-menu'); if (el?.__x) el.__x.$data.open = val })"
-          @keydown.escape.window="mobileOpen = false; searchOpen = false"
+          x-data="{ searchOpen: false }"
+          @keydown.escape.window="$store.mobile.open = false; searchOpen = false"
           role="banner">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -191,10 +224,10 @@
         <div class="flex items-center gap-2">
 
           {{-- Search trigger --}}
-          <button type="button"
-                  @click="searchOpen = true"
-                  class="btn btn-ghost btn-sm btn-icon hidden sm:flex"
-                  aria-label="{{ __('Search') }}">
+            <button type="button"
+                    @click="searchOpen = true"
+                    class="btn btn-ghost btn-sm btn-icon"
+                    aria-label="{{ __('Search') }}">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -241,18 +274,18 @@
 
           {{-- Mobile hamburger --}}
           <button type="button"
-                  @click="mobileOpen = !mobileOpen"
+                  @click="$store.mobile.open = !$store.mobile.open"
                   class="btn btn-ghost btn-sm btn-icon lg:!hidden"
-                  :aria-label="mobileOpen ? '{{ __('Close menu') }}' : '{{ __('Open menu') }}'"
-                  :aria-expanded="mobileOpen">
+                  :aria-label="$store.mobile.open ? '{{ __('Close menu') }}' : '{{ __('Open menu') }}'"
+                  :aria-expanded="$store.mobile.open">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 x-show="!mobileOpen">
+                 x-show="!$store.mobile.open">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 x-show="mobileOpen" x-cloak>
+                 x-show="$store.mobile.open" x-cloak>
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>

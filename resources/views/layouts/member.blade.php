@@ -24,9 +24,8 @@
        PUBLIC HEADER (same as frontend)
        =============================== --}}
   <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-border/50"
-          x-data="{ mobileOpen: false, searchOpen: false }"
-          x-init="$watch('mobileOpen', val => { const el = document.getElementById('member-mobile-menu'); if (el?.__x) el.__x.$data.open = val })"
-          @keydown.escape.window="mobileOpen = false; searchOpen = false"
+          x-data="{ searchOpen: false }"
+          @keydown.escape.window="$store.mobile.open = false; searchOpen = false"
           role="banner">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -99,18 +98,18 @@
 
           {{-- Mobile hamburger --}}
           <button type="button"
-                  @click="mobileOpen = !mobileOpen"
+                  @click="$store.mobile.open = !$store.mobile.open"
                   class="btn btn-ghost btn-sm btn-icon lg:!hidden"
-                  :aria-label="mobileOpen ? '{{ __('Close menu') }}' : '{{ __('Open menu') }}'"
-                  :aria-expanded="mobileOpen">
+                  :aria-label="$store.mobile.open ? '{{ __('Close menu') }}' : '{{ __('Open menu') }}'"
+                  :aria-expanded="$store.mobile.open">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 x-show="!mobileOpen">
+                 x-show="!$store.mobile.open">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 x-show="mobileOpen" x-cloak>
+                 x-show="$store.mobile.open" x-cloak>
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -122,32 +121,87 @@
 
   {{-- Mobile menu --}}
   <x-mobile-menu id="member-mobile-menu">
-    <nav aria-label="{{ __('Mobile Navigation') }}">
-      <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('home')">{{ __('Home') }}</x-nav-link>
-      <x-nav-link href="{{ route('about') }}" :active="request()->routeIs('about*')">{{ __('About Us') }}</x-nav-link>
-      <x-nav-link href="{{ route('activities') }}" :active="request()->routeIs('activities*')">{{ __('Activities') }}</x-nav-link>
-      <x-nav-link href="{{ route('opinions') }}" :active="request()->routeIs('opinions*')">{{ __('Opinion') }}</x-nav-link>
-      <x-nav-link href="{{ route('events') }}" :active="request()->routeIs('events*')">{{ __('Events') }}</x-nav-link>
-      <x-nav-link href="{{ route('resources') }}" :active="request()->routeIs('resources*')">{{ __('Resources') }}</x-nav-link>
-      <x-nav-link href="{{ route('contact') }}" :active="request()->routeIs('contact*')">{{ __('Contact') }}</x-nav-link>
-    </nav>
-    <x-slot:footer>
-      <div class="border-t border-border pt-3 mt-3">
-        <p class="text-xs font-semibold text-text-tertiary uppercase tracking-wider px-3 mb-2">{{ __('Member Area') }}</p>
-        <a href="{{ route('member.dashboard') }}" class="btn btn-primary btn-md btn-block">{{ __('Dashboard') }}</a>
-        <a href="{{ route('member.profile') }}" class="btn btn-ghost btn-md btn-block">{{ __('My Profile') }}</a>
-        <a href="{{ route('member.opinions') }}" class="btn btn-ghost btn-md btn-block">{{ __('My Opinions') }}</a>
-        <a href="{{ route('member.events') }}" class="btn btn-ghost btn-md btn-block">{{ __('My Events') }}</a>
-        <a href="{{ route('member.resources') }}" class="btn btn-ghost btn-md btn-block">{{ __('Resources') }}</a>
-        <a href="{{ route('member.settings') }}" class="btn btn-ghost btn-md btn-block">{{ __('Settings') }}</a>
-        <form method="POST" action="{{ route('logout') }}" class="mt-2">
-          @csrf
-          <button type="submit" class="btn btn-secondary btn-md btn-block">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            {{ __('Logout') }}
-          </button>
-        </form>
+    <x-slot:top>
+      <div class="flex items-center gap-3 px-1">
+        <div class="w-11 h-11 rounded-radius-full bg-gradient-to-br from-deep-green-500 to-deep-green-700 flex items-center justify-center text-white font-bold text-sm flex-shrink-0 shadow-sm" style="font-family:var(--font-family-display)">
+          {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold text-text-primary truncate">{{ auth()->user()->name }}</p>
+          <p class="text-xs text-text-tertiary truncate">{{ auth()->user()->email }}</p>
+        </div>
       </div>
+    </x-slot:top>
+    <div class="px-3 pb-1">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-tertiary/50 px-3 pt-2 pb-1 select-none">{{ __('Main') }}</p>
+    </div>
+    <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('home')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'/></svg>">
+      {{ __('Home') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('about') }}" :active="request()->routeIs('about*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='12' y1='16' x2='12' y2='12'/><line x1='12' y1='8' x2='12.01' y2='8'/></svg>">
+      {{ __('About Us') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('activities') }}" :active="request()->routeIs('activities*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/></svg>">
+      {{ __('Activities') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('opinions') }}" :active="request()->routeIs('opinions*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z'/></svg>">
+      {{ __('Opinion') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('events') }}" :active="request()->routeIs('events*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>">
+      {{ __('Events') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('resources') }}" :active="request()->routeIs('resources*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5A2.5 2.5 0 016.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z'/></svg>">
+      {{ __('Resources') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('contact') }}" :active="request()->routeIs('contact*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>">
+      {{ __('Contact') }}
+    </x-nav-link>
+    <div class="px-3 pt-4 pb-1">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-tertiary/50 px-3 pt-2 pb-1 select-none">{{ __('Member') }}</p>
+    </div>
+    <x-nav-link href="{{ route('member.dashboard') }}" :active="request()->routeIs('member.dashboard*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/></svg>">
+      {{ __('Dashboard') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('member.profile') }}" :active="request()->routeIs('member.profile*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>">
+      {{ __('My Profile') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('member.opinions') }}" :active="request()->routeIs('member.opinions*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z'/></svg>">
+      {{ __('My Opinions') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('member.events') }}" :active="request()->routeIs('member.events*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>">
+      {{ __('My Events') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('member.resources') }}" :active="request()->routeIs('member.resources*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5A2.5 2.5 0 016.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z'/></svg>">
+      {{ __('Resources') }}
+    </x-nav-link>
+    <x-nav-link href="{{ route('member.settings') }}" :active="request()->routeIs('member.settings*')" variant="sidebar"
+                icon="<svg class='w-5 h-5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z'/></svg>">
+      {{ __('Settings') }}
+    </x-nav-link>
+    <x-slot:footer>
+      <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="btn btn-ghost btn-md btn-block text-error-600 hover:bg-error-50 hover:text-error-700">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          {{ __('Logout') }}
+        </button>
+      </form>
     </x-slot:footer>
   </x-mobile-menu>
 

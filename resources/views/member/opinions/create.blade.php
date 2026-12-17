@@ -234,7 +234,7 @@
       },
 
       get previewUrl() {
-        return this.articleId ? '{{ route('member.opinions.preview', '') }}/' + this.articleId : '';
+        return this.articleId ? '{{ route('member.opinions.preview', '__OPINION_ID__') }}'.replace('__OPINION_ID__', this.articleId) : '';
       },
 
       onChange() {
@@ -315,7 +315,7 @@
         fd.append('_method', 'PUT');
         fd.append('_token', '{{ csrf_token() }}');
         try {
-          const res = await fetch('{{ route('member.opinions.update', '') }}/' + this.articleId, {
+          const res = await fetch('{{ route('member.opinions.update', '__OPINION_ID__') }}'.replace('__OPINION_ID__', this.articleId), {
             method: 'POST',
             headers: { 'Accept': 'application/json' },
             body: fd,
@@ -346,7 +346,7 @@
         const fd = new FormData();
         fd.append('_token', '{{ csrf_token() }}');
         try {
-          const res = await fetch('{{ route('member.opinions.submit', '') }}/' + this.articleId, {
+          const res = await fetch('{{ route('member.opinions.submit', '__OPINION_ID__') }}'.replace('__OPINION_ID__', this.articleId), {
             method: 'POST',
             headers: { 'Accept': 'application/json' },
             body: fd,

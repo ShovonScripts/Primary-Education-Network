@@ -86,6 +86,13 @@
   {{-- Main content area --}}
   @yield('body')
 
+  {{-- Alpine store initialization --}}
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.store('mobile', { open: false });
+    });
+  </script>
+
   {{-- Scripts --}}
   @stack('scripts')
   @yield('scripts')

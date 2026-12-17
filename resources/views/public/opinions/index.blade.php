@@ -8,7 +8,7 @@
   {{-- ================================================================
        HERO
        ================================================================ --}}
-  <section class="bg-gradient-to-br from-deep-green-950 via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
+  <section class="bg-gradient-to-br from-black via-deep-green-800 to-deep-green-900 text-white py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight">
         শিক্ষকদের কণ্ঠস্বর

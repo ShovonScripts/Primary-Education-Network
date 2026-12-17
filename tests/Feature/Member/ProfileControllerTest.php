@@ -16,8 +16,12 @@ class ProfileControllerTest extends TestCase
     // Edit tests
     public function test_authenticated_member_can_access_profile_edit(): void
     {
-        // View [member.profile] not found - skipping this test
-        $this->markTestSkipped('View member.profile does not exist');
+        $this->loginAsMember();
+
+        $response = $this->get(route('member.profile'));
+
+        $response->assertStatus(200);
+        $response->assertViewIs('member.profile');
     }
 
     public function test_guest_is_redirected_to_login_for_edit(): void
@@ -34,14 +38,23 @@ class ProfileControllerTest extends TestCase
 
     public function test_profile_edit_shows_divisions(): void
     {
-        // View [member.profile] not found - skipping this test
-        $this->markTestSkipped('View member.profile does not exist');
+        $this->loginAsMember();
+
+        $response = $this->get(route('member.profile'));
+
+        $response->assertStatus(200);
+        $response->assertViewHas('divisions');
     }
 
     public function test_profile_edit_shows_user_data(): void
     {
-        // View [member.profile] not found - skipping this test
-        $this->markTestSkipped('View member.profile does not exist');
+        $member = $this->loginAsMember();
+
+        $response = $this->get(route('member.profile'));
+
+        $response->assertStatus(200);
+        $response->assertViewHas('user', fn ($user) => $user->id === $member->id);
+        $response->assertSee($member->name);
     }
 
     // Update tests
