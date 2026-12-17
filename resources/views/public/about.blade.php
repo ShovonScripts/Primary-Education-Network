@@ -453,8 +453,8 @@
        style="background-image: radial-gradient(circle at 30% 30%, rgba(200,149,46,0.5) 0%, transparent 40%),
                              radial-gradient(circle at 70% 70%, rgba(59,130,246,0.3) 0%, transparent 40%);"
        aria-hidden="true"></div>
-  <div class="absolute inset-0 opacity-[0.03]"
-       style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2rem, rgba(0,0,0,0.04) 2rem, rgba(0,0,0,0.04) 2.1rem);"
+  <div class="absolute inset-0 pointer-events-none"
+       style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2rem, rgba(255,255,255,0.03) 2rem, rgba(255,255,255,0.03) calc(2rem + 1px));"
        aria-hidden="true"></div>
 
   <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
