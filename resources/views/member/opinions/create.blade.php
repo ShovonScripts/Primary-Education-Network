@@ -88,16 +88,9 @@
           aria-label="{{ __('Title') }}"
         >
 
-        {{-- Content --}}
-        <div class="relative">
-          <textarea
-            x-model="content"
-            @input="onChange()"
-            rows="18"
-            class="w-full text-body-lg text-text-primary bg-transparent border-none outline-none focus:outline-none focus:ring-0 p-0 resize-none leading-relaxed placeholder-text-tertiary"
-            placeholder="{{ __('Write your opinion... Share your thoughts, experiences and suggestions here.') }}"
-            aria-label="{{ __('Opinion Details') }}"
-          ></textarea>
+        {{-- Content (Rich-Text Editor) --}}
+        <div class="rounded-radius-xl border border-border bg-surface overflow-hidden">
+          <div x-ref="quillEditor" class="min-h-[360px] text-body-lg text-text-primary"></div>
         </div>
 
         {{-- Character count (mobile) --}}
@@ -213,14 +206,42 @@
             setTimeout(() => { this.saveStatus = ''; }, 3000);
           } catch (e) {}
         }
+
+        this.$nextTick(() => {
+          if (window.Quill && this.$refs.quillEditor) {
+            const quill = new window.Quill(this.$refs.quillEditor, {
+              theme: 'snow',
+              placeholder: '{{ __('Write your opinion... Share your thoughts, experiences and suggestions here.') }}',
+              modules: {
+                toolbar: [
+                  [{ header: [2, 3, false] }],
+                  ['bold', 'italic', 'underline', 'blockquote'],
+                  [{ list: 'ordered' }, { list: 'bullet' }],
+                  ['link', 'clean'],
+                ],
+              },
+            });
+            if (this.content) {
+              quill.clipboard.dangerouslyPasteHTML(this.content);
+            }
+            quill.on('text-change', () => {
+              this.content = quill.getText().trim() ? quill.root.innerHTML : '';
+              this.onChange();
+            });
+          }
+        });
+      },
+
+      get plainContent() {
+        return (this.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
       },
 
       get charCount() {
-        return (this.title + this.content).length;
+        return (this.title + this.plainContent).length;
       },
 
       get readingTime() {
-        const words = this.content.length / 5;
+        const words = this.plainContent.length / 5;
         const minutes = Math.max(1, Math.ceil(words / 200));
         return `~${minutes} ${minutes === 1 ? 'মিনিট' : 'মিনিট'} পড়া`;
       },
@@ -230,7 +251,7 @@
       },
 
       get seoDescription() {
-        return this.summary || (this.content ? this.content.substring(0, 120) + '...' : 'শিক্ষা নিয়ে আপনার চিন্তাভাবনা...');
+        return this.summary || (this.plainContent ? this.plainContent.substring(0, 120) + '...' : 'শিক্ষা নিয়ে আপনার চিন্তাভাবনা...');
       },
 
       get previewUrl() {
