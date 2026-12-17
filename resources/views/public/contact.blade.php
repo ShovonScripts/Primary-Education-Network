@@ -133,7 +133,7 @@
           <div class="flex items-start gap-3">
             <input type="checkbox" id="agree" name="agree" class="form-checkbox mt-0.5" required>
             <label for="agree" class="text-body-sm text-text-secondary">
-              {{ __('আমি পেনের') }} <a href="#" class="text-deep-green-600 hover:underline">{{ __('Privacy Policy') }}</a> {{ __('পড়েছি এবং মেনে নিচ্ছি।') }}
+              {{ __('আমি পেনের') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-deep-green-600 hover:underline">{{ __('Privacy Policy') }}</a> {{ __('পড়েছি এবং মেনে নিচ্ছি।') }}
             </label>
           </div>
 

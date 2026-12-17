@@ -167,7 +167,7 @@
           <div class="mt-10 pt-6 border-t border-border">
             <div class="flex flex-wrap gap-2">
               @foreach($opinion->tags as $tag)
-              <a href="#" class="badge badge-neutral hover:bg-neutral-200 transition-colors">{{ $tag }}</a>
+              <a href="{{ route('search', ['q' => $tag]) }}" class="badge badge-neutral hover:bg-neutral-200 transition-colors">{{ $tag }}</a>
               @endforeach
             </div>
           </div>

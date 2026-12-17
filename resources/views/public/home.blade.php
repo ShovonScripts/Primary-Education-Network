@@ -22,7 +22,7 @@
          aria-label="{{ __('Hero Section') }}">
   {{-- Mobile background image --}}
   <div class="absolute inset-0 lg:hidden opacity-[0.08]"
-       style="background-image: url('https://images.unsplash.com/photo-1577896851231-70c1883b42e3?w=600&h=450&fit=crop'); background-size: cover; background-position: center;"
+       style="background-image: url('https://images.unsplash.com/photo-1577896851231-70c1883b42e3?w=1200&h=900&fit=crop'); background-size: cover; background-position: center;"
        aria-hidden="true"></div>
   <div class="absolute inset-0 lg:hidden bg-gradient-to-t from-deep-green-950 via-deep-green-950/60 to-deep-green-950/40"
        aria-hidden="true"></div>
@@ -41,7 +41,7 @@
       <div class="lg:col-span-7 xl:col-span-6">
         {{-- Badge --}}
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-radius-full bg-white/10 backdrop-blur-sm border border-white/10 text-gold-300 text-caption font-semibold tracking-wider mb-6">
-          <span class="w-1.5 h-1.5 rounded-radius-full bg-gold-400 animate-pulse" aria-hidden="true"></span>
+          <span class="w-1.5 h-1.5 rounded-radius-full bg-gold-400" aria-hidden="true"></span>
           {{ $pageSetting?->hero_subtitle ?? __('জাতীয় শিক্ষক প্ল্যাটফর্ম') }}
         </div>
 
@@ -94,47 +94,24 @@
         </div>
       </div>
 
-      {{-- Image Slider --}}
+      {{-- Hero Visual --}}
+      @php
+        $heroSlide = $pageSetting?->hero_slides[0] ?? null;
+        $heroImg = $heroSlide['image'] ?? $heroSlide['src'] ?? 'https://images.unsplash.com/photo-1577896851231-70c1883b42e3?w=1200&h=900&fit=crop';
+        $heroAlt = $heroSlide['alt'] ?? __('প্রাথমিক বিদ্যালয়ের শ্রেণিকক্ষে পাঠদান');
+        $heroLink = $heroSlide['link'] ?? route('about');
+      @endphp
       <div class="lg:col-span-5 xl:col-span-6 hidden lg:block">
-        <div class="relative"
-             x-data="{
-               slides: @js($pageSetting?->hero_slides ?: [
-                 ['src' => 'https://images.unsplash.com/photo-1577896851231-70c1883b42e3?w=600&h=450&fit=crop', 'link' => route('about'), 'alt' => 'Students in classroom'],
-                 ['src' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=450&fit=crop', 'link' => route('events'), 'alt' => 'Teacher teaching'],
-                 ['src' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=450&fit=crop', 'link' => route('resources'), 'alt' => 'Educational resources'],
-               ]),
-               current: 0,
-               autoplay() { setInterval(() => { this.current = (this.current + 1) % this.slides.length }, 4000) }
-             }"
-             x-init="autoplay()">
-          {{-- Slide container --}}
-          <div class="relative rounded-radius-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-            <template x-for="(slide, i) in slides" :key="i">
-              <a :href="slide.link"
-                 x-show="current === i"
-                 x-transition:enter="transition ease-out duration-500"
-                 x-transition:enter-start="opacity-0 scale-95"
-                 x-transition:enter-end="opacity-100 scale-100"
-                 x-transition:leave="transition ease-in duration-300"
-                 x-transition:leave-start="opacity-100 scale-100"
-                 x-transition:leave-end="opacity-0 scale-95"
-                 class="absolute inset-0 block no-underline hover:no-underline">
-                <img :src="slide.image || slide.src" :alt="slide.alt"
-                     class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-deep-green-950/60 via-transparent to-transparent"></div>
-              </a>
-            </template>
-
-            {{-- Dots --}}
-            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-              <template x-for="(slide, i) in slides" :key="i">
-                <button @click="current = i"
-                        :class="current === i ? 'bg-gold-500 w-6' : 'bg-white/40 w-2'"
-                        class="h-2 rounded-full transition-all duration-300"
-                        :aria-label="'{{ __('Slide') }} ' + (i + 1)"></button>
-              </template>
-            </div>
-          </div>
+        <div class="relative">
+          <a href="{{ $heroLink }}"
+             class="group relative block rounded-radius-2xl overflow-hidden shadow-2xl aspect-[4/3] no-underline hover:no-underline">
+            <img src="{{ $heroImg }}"
+                 alt="{{ $heroAlt }}"
+                 width="1200"
+                 height="900"
+                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-green-950/60 via-transparent to-transparent"></div>
+          </a>
 
           {{-- Floating badges --}}
           <div class="absolute -top-4 -right-4 w-20 h-20 rounded-radius-2xl bg-gold-500 shadow-lg flex flex-col items-center justify-center text-deep-green-950 z-20">
@@ -474,7 +451,7 @@
                 </div>
                 <h3 class="card-title !text-heading mb-2">{{ $item['title'] ?? '' }}</h3>
                 <p class="card-text text-sm">{{ $item['subtitle'] ?? '' }}</p>
-                <a href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
+                <a href="{{ $item['url'] ?? route('activities') }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
                   {{ __('Details') }}
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>

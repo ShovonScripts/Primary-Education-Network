@@ -430,7 +430,7 @@
         <label class="form-checkbox-group mt-6">
           <input type="checkbox" x-model="form.agree" class="form-checkbox" :class="{ 'error': errors.agree }">
           <span class="form-checkbox-label text-sm">
-            আমি নিশ্চিত করছি যে উপরের তথ্যগুলো সঠিক এবং আমি <a href="#" class="text-primary underline hover:text-primary-hover">নিবন্ধন শর্তাবলী</a> ও <a href="#" class="text-primary underline hover:text-primary-hover">গোপনীয়তা নীতি</a> মেনে নিচ্ছি।
+            আমি নিশ্চিত করছি যে উপরের তথ্যগুলো সঠিক এবং আমি <a href="{{ route('terms') }}" target="_blank" rel="noopener" class="text-primary underline hover:text-primary-hover">নিবন্ধন শর্তাবলী</a> ও <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-primary underline hover:text-primary-hover">গোপনীয়তা নীতি</a> মেনে নিচ্ছি।
           </span>
         </label>
         <p x-show="errors.agree" x-text="errors.agree" class="form-error-text mt-2"></p>

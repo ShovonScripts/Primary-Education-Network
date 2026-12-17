@@ -379,7 +379,7 @@
           </div>
           <h3 class="text-heading-sm text-text-primary font-bold !font-family-display">{{ $item['title'] }}</h3>
           <p class="mt-2 text-body-sm text-text-secondary leading-relaxed flex-1">{{ $item['description'] }}</p>
-          <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
+          <a href="{{ $item['url'] ?? route('contact') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-deep-green-600 hover:text-deep-green-700 no-underline hover:no-underline">
             {{ $item['action'] }}
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
           </a>

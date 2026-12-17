@@ -252,7 +252,7 @@
       description="{{ __('পেনের সর্বশেষ আয়োজন ও উদ্যোগ — সময়মতো জানুন এবং অংশ নিন।') }}"
       align="center">
       <x-slot:action>
-        <a href="#" class="btn btn-ghost btn-md">
+        <a href="{{ route('events') }}" class="btn btn-ghost btn-md">
           {{ __('সব কার্যক্রম দেখুন') }}
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
