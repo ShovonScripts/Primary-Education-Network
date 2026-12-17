@@ -67,7 +67,7 @@
         </div>
         <div class="px-6 py-5">
           <div class="prose prose-sm max-w-none text-text-primary leading-relaxed">
-            {!! $event->description !!}
+            {!! \App\Services\HtmlSanitizer::clean($event->description) !!}
           </div>
         </div>
       </div>

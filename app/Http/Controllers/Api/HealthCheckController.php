@@ -40,7 +40,7 @@ class HealthCheckController extends Controller
             DB::select('SELECT 1');
             return ['healthy' => true, 'message' => 'Database connection is OK'];
         } catch (\Exception $e) {
-            return ['healthy' => false, 'message' => $e->getMessage()];
+            return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Database check failed'];
         }
     }
 
@@ -51,7 +51,7 @@ class HealthCheckController extends Controller
             $result = Cache::store(config('cache.default'))->get('health_check');
             return ['healthy' => $result === true, 'message' => 'Cache is ' . ($result ? 'OK' : 'unreachable')];
         } catch (\Exception $e) {
-            return ['healthy' => false, 'message' => $e->getMessage()];
+            return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Cache check failed'];
         }
     }
 
@@ -64,7 +64,7 @@ class HealthCheckController extends Controller
             $disk->delete('health_check.txt');
             return ['healthy' => $exists, 'message' => 'Storage is ' . ($exists ? 'writable' : 'unreachable')];
         } catch (\Exception $e) {
-            return ['healthy' => false, 'message' => $e->getMessage()];
+            return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Storage check failed'];
         }
     }
 
@@ -80,7 +80,7 @@ class HealthCheckController extends Controller
                 'failed_jobs' => $failed,
             ];
         } catch (\Exception $e) {
-            return ['healthy' => false, 'message' => $e->getMessage()];
+            return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Queue check failed'];
         }
     }
 

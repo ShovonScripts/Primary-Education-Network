@@ -4,16 +4,21 @@ use App\Http\Controllers\Api\HealthCheckController;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\Upazila;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Health Check (no auth)
+| Health Check
 |--------------------------------------------------------------------------
 */
 
-Route::get('/health', HealthCheckController::class)->name('api.health');
-Route::get('/health/storage', [HealthCheckController::class, 'storageDetails'])->name('api.health.storage');
+Route::get('/health', HealthCheckController::class)
+    ->middleware('throttle:30,1')
+    ->name('api.health');
+Route::get('/health/storage', [HealthCheckController::class, 'storageDetails'])
+    ->middleware(['auth:sanctum', 'throttle:30,1'])
+    ->name('api.health.storage');
 
 /*
 |--------------------------------------------------------------------------
@@ -21,9 +26,23 @@ Route::get('/health/storage', [HealthCheckController::class, 'storageDetails'])-
 |--------------------------------------------------------------------------
 */
 
-Route::get('/divisions', fn () => Division::select('id', 'name_bn as name', 'slug')->orderBy('name_bn')->get());
-Route::get('/divisions/{division}/districts', fn (Division $division) => $division->districts()->select('id', 'name_bn as name')->orderBy('name_bn')->get());
-Route::get('/districts/{district}/upazilas', fn (District $district) => $district->upazilas()->select('id', 'name_bn as name')->orderBy('name_bn')->get());
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/divisions', fn () => Cache::remember(
+        'geo:divisions',
+        now()->addDay(),
+        fn () => Division::select('id', 'name_bn as name', 'slug')->orderBy('name_bn')->get()
+    ));
+    Route::get('/divisions/{division}/districts', fn (Division $division) => Cache::remember(
+        "geo:division:{$division->id}:districts",
+        now()->addDay(),
+        fn () => $division->districts()->select('id', 'name_bn as name')->orderBy('name_bn')->get()
+    ));
+    Route::get('/districts/{district}/upazilas', fn (District $district) => Cache::remember(
+        "geo:district:{$district->id}:upazilas",
+        now()->addDay(),
+        fn () => $district->upazilas()->select('id', 'name_bn as name')->orderBy('name_bn')->get()
+    ));
+});
 
 /*
 |--------------------------------------------------------------------------

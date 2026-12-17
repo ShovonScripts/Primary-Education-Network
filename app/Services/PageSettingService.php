@@ -3,9 +3,12 @@
 namespace App\Services;
 
 use App\Models\PageSetting;
+use Illuminate\Support\Facades\Cache;
 
 class PageSettingService
 {
+    /** @var array<string, PageSetting|null> */
+    private array $memo = [];
     public static array $pageKeys = [
         'home' => 'Home',
         'about' => 'About',
@@ -25,7 +28,21 @@ class PageSettingService
 
     public function get(string $pageKey): ?PageSetting
     {
-        return PageSetting::active()->forPage($pageKey)->first();
+        if (array_key_exists($pageKey, $this->memo)) {
+            return $this->memo[$pageKey];
+        }
+
+        return $this->memo[$pageKey] = Cache::remember(
+            "page_settings:{$pageKey}",
+            3600,
+            fn () => PageSetting::active()->forPage($pageKey)->first()
+        );
+    }
+
+    public function clearCache(string $pageKey): void
+    {
+        unset($this->memo[$pageKey]);
+        Cache::forget("page_settings:{$pageKey}");
     }
 
     public function heroTitle(string $pageKey, ?string $default = null): ?string

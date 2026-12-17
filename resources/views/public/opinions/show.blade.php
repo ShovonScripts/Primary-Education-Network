@@ -140,7 +140,7 @@
 
           {{-- Article body --}}
           <div class="article-body text-body-lg text-text-secondary leading-[1.8]" style="font-size: 1.125rem; line-height: 1.85;">
-            {!! $opinion->content !!}
+            {!! \App\Services\HtmlSanitizer::clean($opinion->content) !!}
           </div>
 
           {{-- Tags --}}

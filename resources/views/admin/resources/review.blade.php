@@ -76,7 +76,7 @@
         </div>
         <div class="px-6 py-5">
           <div class="prose prose-sm max-w-none text-text-primary leading-relaxed">
-            {!! $resource->description ?? __('No description') !!}
+            {!! $resource->description ? \App\Services\HtmlSanitizer::clean($resource->description) : __('No description') !!}
           </div>
         </div>
       </div>

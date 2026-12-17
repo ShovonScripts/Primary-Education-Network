@@ -90,7 +90,7 @@
 
             {{-- Content --}}
             <div class="mt-6 text-body-lg text-text-secondary leading-relaxed space-y-5">
-              {!! $opinion->content !!}
+              {!! \App\Services\HtmlSanitizer::clean($opinion->content) !!}
             </div>
 
             {{-- Tags --}}

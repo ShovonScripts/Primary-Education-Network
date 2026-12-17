@@ -49,7 +49,7 @@
 
             @if ($resource->description)
                 <div class="prose prose-lg max-w-none text--text-primary mb-8">
-                    {!! $resource->description !!}
+                    {!! \App\Services\HtmlSanitizer::clean($resource->description) !!}
                 </div>
             @endif
 

@@ -142,13 +142,15 @@ Route::get('/events/{event}', [PublicEventController::class, 'show'])->name('eve
 
 Route::get('/resources', [PublicResourceController::class, 'index'])->name('resources');
 Route::get('/resources/{resource}', [PublicResourceController::class, 'show'])->name('resources.show');
-Route::post('/resources/{resource}/download', [PublicResourceController::class, 'download'])->name('resources.download');
+Route::post('/resources/{resource}/download', [PublicResourceController::class, 'download'])
+    ->middleware('throttle:30,1')
+    ->name('resources.download');
 
 Route::get('/search', function (\Illuminate\Http\Request $request) {
     $pageSetting = app(\App\Services\PageSettingService::class)->get('search');
     $controller = app(\App\Http\Controllers\Public\SearchController::class);
     return $controller->__invoke($request, $pageSetting);
-})->name('search');
+})->middleware('throttle:60,1')->name('search');
 Route::get('/opinions', [PublicOpinionController::class, 'index'])->name('opinions');
 Route::get('/opinions/{opinion}', [PublicOpinionController::class, 'show'])->name('opinions.show');
 Route::post('/opinions/quick', [PublicOpinionController::class, 'quickStore'])
@@ -309,6 +311,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/notifications/broadcast', [AdminNotificationController::class, 'broadcast'])->name('notifications.broadcast');
 
     Route::get('/system/status', fn () => view('admin.system.status'))->name('system.status');
+    Route::get('/system/storage', [\App\Http\Controllers\Api\HealthCheckController::class, 'storageDetails'])->name('system.storage');
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');

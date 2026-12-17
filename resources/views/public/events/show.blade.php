@@ -90,7 +90,7 @@
             </div>
 
             <div class="prose prose-lg max-w-none text--text-primary mb-8">
-                {!! $event->description !!}
+                {!! \App\Services\HtmlSanitizer::clean($event->description) !!}
             </div>
 
             @if ($event->allow_registration)

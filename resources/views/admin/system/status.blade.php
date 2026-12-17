@@ -363,7 +363,7 @@
 
           async fetchStorageDetails() {
             try {
-              const res = await fetch('/api/health/storage', { headers: { 'Accept': 'application/json' } });
+              const res = await fetch('{{ route('admin.system.storage') }}', { headers: { 'Accept': 'application/json' } });
               const data = await res.json();
               this.storagePublic = data.public?.used ?? '—';
               this.storagePublicPct = data.public?.percent ?? 0;
