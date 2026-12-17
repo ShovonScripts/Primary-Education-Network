@@ -443,14 +443,6 @@
     </div>
   </footer>
 
-  {{-- Alpine.js (for interactivity) --}}
-  @once
-    @push('scripts')
-      <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"
-              crossorigin="anonymous"></script>
-    @endpush
-  @endonce
-
   {{-- Public page scripts --}}
   @stack('public-scripts')
 @endsection

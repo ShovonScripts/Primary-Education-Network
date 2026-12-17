@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   {{-- Vite --}}
-  @vite('resources/css/design-system.css')
+  @vite(['resources/css/design-system.css', 'resources/js/app.js'])
 
   {{-- Additional head content --}}
   @stack('head')

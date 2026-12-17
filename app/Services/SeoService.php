@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\SeoMetadata;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class SeoService
@@ -33,7 +34,11 @@ class SeoService
 
     public function forPage(string $pageKey): ?SeoMetadata
     {
-        return SeoMetadata::active()->forPage($pageKey)->first();
+        return Cache::remember(
+            "seo:page:{$pageKey}",
+            3600,
+            fn () => SeoMetadata::active()->forPage($pageKey)->first()
+        );
     }
 
     public function forRoute(string $routeName, ?string $title = null, ?string $description = null, ?string $image = null): array
@@ -100,7 +105,10 @@ class SeoService
         }
 
         if ($seo['json_ld']) {
-            $tags .= '<script type="application/ld+json">' . e($seo['json_ld']) . '</script>' . "\n";
+            $decoded = json_decode($seo['json_ld'], true);
+            if (is_array($decoded)) {
+                $tags .= '<script type="application/ld+json">' . json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+            }
         }
 
         return $tags;

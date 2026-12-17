@@ -4,11 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
     use HasFactory;
     protected $fillable = ['key', 'value', 'group', 'type', 'label'];
+
+    protected static function booted(): void
+    {
+        $clear = static fn () => Cache::forget('settings:all');
+        static::saved($clear);
+        static::deleted($clear);
+    }
 
     protected function casts(): array
     {
@@ -19,7 +27,8 @@ class Setting extends Model
 
     public static function getValue(string $key, mixed $default = null): mixed
     {
-        $setting = static::where('key', $key)->first();
+        $settings = Cache::remember('settings:all', 3600, fn () => static::all()->keyBy('key'));
+        $setting = $settings->get($key);
         if (!$setting) {
             return $default;
         }

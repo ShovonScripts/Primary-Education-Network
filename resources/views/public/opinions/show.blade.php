@@ -20,6 +20,20 @@
   <meta name="twitter:title" content="{{ $opinion->title }}">
   <meta name="twitter:description" content="{{ $opinion->summary ?: Str::limit(strip_tags($opinion->content), 160) }}">
   <meta name="twitter:image" content="{{ $ogImage }}">
+  <script type="application/ld+json">
+    {!! json_encode(array_filter([
+      '@context' => 'https://schema.org',
+      '@type' => 'Article',
+      'headline' => $opinion->title,
+      'description' => $opinion->summary ?: Str::limit(strip_tags($opinion->content ?? ''), 160),
+      'image' => $ogImage,
+      'datePublished' => $opinion->published_at?->toIso8601String(),
+      'dateModified' => $opinion->updated_at?->toIso8601String(),
+      'author' => $opinion->author ? ['@type' => 'Person', 'name' => $opinion->author->name] : null,
+      'publisher' => ['@type' => 'Organization', 'name' => config('app.name')],
+      'mainEntityOfPage' => request()->url(),
+    ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+  </script>
 @endpush
 
 @push('styles')
@@ -137,6 +151,11 @@
             </button>
             <span class="text-caption text-text-tertiary">{{ __('শেয়ার') }}</span>
           </div>
+
+          {{-- Reading progress bar --}}
+          <div id="reading-progress"
+               class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-deep-green-600 via-gold-400 to-deep-green-500 z-50 origin-left scale-x-0 pointer-events-none"
+               aria-hidden="true"></div>
 
           {{-- Article body --}}
           <div class="article-body text-body-lg text-text-secondary leading-[1.8]" style="font-size: 1.125rem; line-height: 1.85;">
@@ -277,6 +296,27 @@
     </div>
   </section>
 @endsection
+
+@push('public-scripts')
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('reading-progress');
+    const article = document.querySelector('.article-body');
+    if (!bar || !article) return;
+
+    const updateProgress = () => {
+      const rect = article.getBoundingClientRect();
+      const total = article.offsetHeight - window.innerHeight * 0.5;
+      const scrolled = Math.max(0, -rect.top + window.innerHeight * 0.2);
+      const progress = total > 0 ? Math.min(1, scrolled / total) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  });
+</script>
+@endpush
 
 @push('scripts')
 <script>
