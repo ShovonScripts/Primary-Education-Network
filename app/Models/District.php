@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class District extends Model
 {
     use HasFactory;
+
     protected $fillable = ['division_id', 'name', 'name_bn', 'slug'];
 
     public function division(): BelongsTo

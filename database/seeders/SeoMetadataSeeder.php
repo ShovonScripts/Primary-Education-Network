@@ -96,6 +96,6 @@ class SeoMetadataSeeder extends Seeder
             );
         }
 
-        $this->command->info('Seeded ' . count($entries) . ' SEO metadata entries.');
+        $this->command->info('Seeded '.count($entries).' SEO metadata entries.');
     }
 }

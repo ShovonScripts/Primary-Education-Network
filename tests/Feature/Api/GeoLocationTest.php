@@ -4,7 +4,6 @@ namespace Tests\Feature\Api;
 
 use App\Models\District;
 use App\Models\Division;
-use App\Models\Upazila;
 use Tests\TestCase;
 
 class GeoLocationTest extends TestCase

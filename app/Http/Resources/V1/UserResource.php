@@ -17,7 +17,7 @@ class UserResource extends JsonResource
             'designation' => $this->designation?->label(),
             'school' => $this->school,
             'status' => $this->status?->label(),
-            'photo' => $this->photo ? asset('storage/' . $this->photo) : null,
+            'photo' => $this->photo ? asset('storage/'.$this->photo) : null,
             'roles' => $this->whenLoaded('roles', fn () => $this->roles->pluck('name')),
             'created_at' => $this->created_at?->toIso8601String(),
         ];

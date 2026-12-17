@@ -7,7 +7,6 @@ use App\Models\Opinion;
 use App\Models\OpinionCategory;
 use App\Models\Resource;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SearchControllerTest extends TestCase

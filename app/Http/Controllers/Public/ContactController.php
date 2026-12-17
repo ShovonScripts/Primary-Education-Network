@@ -29,7 +29,7 @@ class ContactController extends Controller
             'is_read' => false,
         ]);
 
-        return redirect(route('contact') . '#form')
+        return redirect(route('contact').'#form')
             ->with('success', __('আপনার বার্তা সফলভাবে পাঠানো হয়েছে। আমরা শীঘ্রই উত্তর দেব।'));
     }
 }

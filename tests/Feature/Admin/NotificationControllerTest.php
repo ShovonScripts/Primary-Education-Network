@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\User;
-use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 

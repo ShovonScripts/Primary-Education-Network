@@ -1,32 +1,41 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController;
+use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\Admin\OpinionController as AdminOpinionController;
+use App\Http\Controllers\Admin\PageSettingController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ResourceCategoryController;
+use App\Http\Controllers\Admin\ResourceController as AdminResourceController;
+use App\Http\Controllers\Admin\SeoController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Public\SearchController as PublicSearchController;
-use App\Http\Controllers\Public\ContactController as PublicContactController;
-use App\Http\Controllers\Public\EventController as PublicEventController;
-use App\Http\Controllers\Public\ResourceController as PublicResourceController;
-use App\Http\Controllers\PublicOpinionController;
+use App\Http\Controllers\Api\HealthCheckController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\Member\DashboardController;
+use App\Http\Controllers\Member\EventController as MemberEventController;
+use App\Http\Controllers\Member\NotificationController as MemberNotificationController;
 use App\Http\Controllers\Member\OpinionController;
 use App\Http\Controllers\Member\ProfileController;
-use App\Http\Controllers\Member\EventController as MemberEventController;
 use App\Http\Controllers\Member\ResourceController as MemberResourceController;
-use App\Http\Controllers\Admin\EventController as AdminEventController;
-use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
-use App\Http\Controllers\Admin\ResourceController as AdminResourceController;
-use App\Http\Controllers\Admin\ResourceCategoryController;
-use App\Http\Controllers\Admin\SeoController;
-use App\Http\Controllers\Admin\PageSettingController;
-use App\Http\Controllers\Member\NotificationController as MemberNotificationController;
 use App\Http\Controllers\Member\SettingsController as MemberSettingsController;
-use App\Http\Controllers\Admin\PartnerController;
-use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Public\ContactController as PublicContactController;
+use App\Http\Controllers\Public\EventController as PublicEventController;
+use App\Http\Controllers\Public\ResourceController as PublicResourceController;
+use App\Http\Controllers\Public\SearchController;
+use App\Http\Controllers\PublicOpinionController;
+use App\Models\District;
+use App\Models\Event;
+use App\Models\Opinion;
+use App\Models\Partner;
+use App\Models\User;
+use App\Services\PageSettingService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,12 +45,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/robots.txt', function () {
-    $disallow = app()->environment('production') ? '' : "Disallow: /";
+    $disallow = app()->environment('production') ? '' : 'Disallow: /';
+
     return response()->view('seo.robots', compact('disallow'))->header('Content-Type', 'text/plain');
 });
 
 Route::get('/sitemap.xml', function () {
-    $opinions = \App\Models\Opinion::published()
+    $opinions = Opinion::published()
         ->whereNotNull('published_at')
         ->latest('published_at')
         ->get(['id', 'title', 'slug', 'updated_at', 'published_at']);
@@ -56,19 +66,19 @@ Route::get('/sitemap.xml', function () {
 */
 
 Route::get('/', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('home');
+    $pageSetting = app(PageSettingService::class)->get('home');
 
-    $totalTeachers = \App\Models\User::count();
-    $totalOpinions = \App\Models\Opinion::published()->count();
-    $totalEvents = \App\Models\Event::published()->count();
-    $totalUpcoming = \App\Models\Event::published()->upcoming()->count();
-    $totalDistricts = \App\Models\District::count();
+    $totalTeachers = User::count();
+    $totalOpinions = Opinion::published()->count();
+    $totalEvents = Event::published()->count();
+    $totalUpcoming = Event::published()->upcoming()->count();
+    $totalDistricts = District::count();
 
-    $featuredOpinions = \App\Models\Opinion::published()
+    $featuredOpinions = Opinion::published()
         ->with(['author', 'category', 'author.district'])
         ->where(function ($q) {
             $q->where('is_on_homepage', true)
-              ->orWhere('is_featured', true);
+                ->orWhere('is_featured', true);
         })
         ->latest('published_at')
         ->limit(3)
@@ -76,7 +86,7 @@ Route::get('/', function () {
 
     if ($featuredOpinions->count() < 3) {
         $existingIds = $featuredOpinions->pluck('id');
-        $fallback = \App\Models\Opinion::published()
+        $fallback = Opinion::published()
             ->with(['author', 'category', 'author.district'])
             ->whereNotIn('id', $existingIds)
             ->latest('published_at')
@@ -85,56 +95,62 @@ Route::get('/', function () {
         $featuredOpinions = $featuredOpinions->concat($fallback);
     }
 
-    $upcomingEvents = \App\Models\Event::published()->upcoming()
+    $upcomingEvents = Event::published()->upcoming()
         ->with('organizer')
         ->orderBy('start_date')
         ->limit(3)
         ->get();
 
-    $partners = \App\Models\Partner::active()->ordered()->get();
+    $partners = Partner::active()->ordered()->get();
 
     return view('public.home', compact(
         'pageSetting', 'totalTeachers', 'totalOpinions', 'totalEvents', 'totalUpcoming', 'totalDistricts', 'featuredOpinions', 'upcomingEvents', 'partners'
     ));
 })->name('home');
 Route::get('/about', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('about');
-    $totalTeachers = \App\Models\User::count();
-    $totalDistricts = \App\Models\District::count();
-    $totalEvents = \App\Models\Event::published()->count();
-    $totalResources = \App\Models\Resource::published()->count();
+    $pageSetting = app(PageSettingService::class)->get('about');
+    $totalTeachers = User::count();
+    $totalDistricts = District::count();
+    $totalEvents = Event::published()->count();
+    $totalResources = App\Models\Resource::published()->count();
+
     return view('public.about', compact(
         'pageSetting', 'totalTeachers', 'totalDistricts', 'totalEvents', 'totalResources'
     ));
 })->name('about');
 Route::get('/activities', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('activities');
-    $totalTeachers = \App\Models\User::count();
-    $totalDistricts = \App\Models\District::count();
-    $totalEvents = \App\Models\Event::published()->count();
-    $totalResources = \App\Models\Resource::published()->count();
-    $recentEvents = \App\Models\Event::published()
+    $pageSetting = app(PageSettingService::class)->get('activities');
+    $totalTeachers = User::count();
+    $totalDistricts = District::count();
+    $totalEvents = Event::published()->count();
+    $totalResources = App\Models\Resource::published()->count();
+    $recentEvents = Event::published()
         ->orderBy('start_date', 'desc')
         ->limit(6)
         ->get();
+
     return view('public.activities', compact(
         'pageSetting', 'totalTeachers', 'totalDistricts', 'totalEvents', 'totalResources', 'recentEvents'
     ));
 })->name('activities');
 Route::get('/committee', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('committee');
+    $pageSetting = app(PageSettingService::class)->get('committee');
+
     return view('public.committee', compact('pageSetting'));
 })->name('committee');
 Route::get('/terms', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('terms');
+    $pageSetting = app(PageSettingService::class)->get('terms');
+
     return view('public.terms', compact('pageSetting'));
 })->name('terms');
 Route::get('/privacy', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('privacy');
+    $pageSetting = app(PageSettingService::class)->get('privacy');
+
     return view('public.privacy', compact('pageSetting'));
 })->name('privacy');
 Route::get('/contact', function () {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('contact');
+    $pageSetting = app(PageSettingService::class)->get('contact');
+
     return view('public.contact', compact('pageSetting'));
 })->name('contact');
 Route::post('/contact', [PublicContactController::class, 'store'])
@@ -150,9 +166,10 @@ Route::post('/resources/{resource}/download', [PublicResourceController::class, 
     ->middleware('throttle:30,1')
     ->name('resources.download');
 
-Route::get('/search', function (\Illuminate\Http\Request $request) {
-    $pageSetting = app(\App\Services\PageSettingService::class)->get('search');
-    $controller = app(\App\Http\Controllers\Public\SearchController::class);
+Route::get('/search', function (Request $request) {
+    $pageSetting = app(PageSettingService::class)->get('search');
+    $controller = app(SearchController::class);
+
     return $controller->__invoke($request, $pageSetting);
 })->middleware('throttle:60,1')->name('search');
 Route::get('/opinions', [PublicOpinionController::class, 'index'])->name('opinions');
@@ -244,7 +261,7 @@ Route::prefix('member')->name('member.')->middleware(['auth', 'approved', 'profi
 */
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/members', [UserController::class, 'index'])->name('members');
     Route::get('/members/{user}', [UserController::class, 'show'])->name('members.show');
     Route::get('/members/{user}/edit', [UserController::class, 'edit'])->name('members.edit');
@@ -315,13 +332,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/notifications/broadcast', [AdminNotificationController::class, 'broadcast'])->name('notifications.broadcast');
 
     Route::get('/system/status', fn () => view('admin.system.status'))->name('system.status');
-    Route::get('/system/storage', [\App\Http\Controllers\Api\HealthCheckController::class, 'storageDetails'])->name('system.storage');
+    Route::get('/system/storage', [HealthCheckController::class, 'storageDetails'])->name('system.storage');
 
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::post('/settings/admins', [SettingsController::class, 'storeAdmin'])->name('settings.admins.store');
 
-    Route::get('/activities', [\App\Http\Controllers\Admin\ActivityController::class, 'index'])->name('activities');
-    Route::get('/reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('reports');
+    Route::get('/activities', [ActivityController::class, 'index'])->name('activities');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports');
     Route::get('/search', fn () => view('admin.dashboard'))->name('search');
 });

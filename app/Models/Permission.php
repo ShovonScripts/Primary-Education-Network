@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Permission extends Model
 {
     use HasFactory;
+
     protected $fillable = ['name', 'guard_name', 'display_name', 'group'];
 
     public function roles(): BelongsToMany

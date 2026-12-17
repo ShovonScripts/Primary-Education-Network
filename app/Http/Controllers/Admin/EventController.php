@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\EventRegistrationStatus;
+use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Event\StoreEventRequest;
 use App\Http\Requests\Event\UpdateEventRequest;
@@ -31,7 +32,7 @@ class EventController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('location', 'like', "%{$search}%");
+                    ->orWhere('location', 'like', "%{$search}%");
             });
         }
 
@@ -41,9 +42,9 @@ class EventController extends Controller
 
         $stats = [
             'total' => Event::count(),
-            'published' => Event::where('status', \App\Enums\EventStatus::Published)->count(),
+            'published' => Event::where('status', EventStatus::Published)->count(),
             'upcoming' => Event::where('start_date', '>', now())->count(),
-            'draft' => Event::where('status', \App\Enums\EventStatus::Draft)->count(),
+            'draft' => Event::where('status', EventStatus::Draft)->count(),
         ];
 
         return view('admin.events.index', compact('events', 'stats'));
@@ -112,6 +113,7 @@ class EventController extends Controller
             if ($request->wantsJson()) {
                 return response()->json(['message' => $e->getMessage()], 422);
             }
+
             return back()->with('error', $e->getMessage());
         }
 
@@ -135,6 +137,7 @@ class EventController extends Controller
             if ($request->wantsJson()) {
                 return response()->json(['message' => $e->getMessage()], 422);
             }
+
             return back()->with('error', $e->getMessage());
         }
 
@@ -203,7 +206,7 @@ class EventController extends Controller
 
         return response($csv, 200, [
             'Content-Type' => 'text/csv',
-            'Content-Disposition' => 'attachment; filename="participants-' . $event->slug . '.csv"',
+            'Content-Disposition' => 'attachment; filename="participants-'.$event->slug.'.csv"',
         ]);
     }
 }

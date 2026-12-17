@@ -32,21 +32,21 @@ class ProfileCompletionService
 
         foreach ($this->requiredFields as $field) {
             $total += $weights['required'] / count($this->requiredFields);
-            if (!empty($user->$field)) {
+            if (! empty($user->$field)) {
                 $filled += $weights['required'] / count($this->requiredFields);
             }
         }
 
         foreach ($this->profileFields as $field) {
             $total += $weights['profile'] / count($this->profileFields);
-            if (!empty($user->$field)) {
+            if (! empty($user->$field)) {
                 $filled += $weights['profile'] / count($this->profileFields);
             }
         }
 
         foreach ($this->optionalFields as $field) {
             $total += $weights['optional'] / count($this->optionalFields);
-            if (!empty($user->$field)) {
+            if (! empty($user->$field)) {
                 $filled += $weights['optional'] / count($this->optionalFields);
             }
         }

@@ -6,9 +6,9 @@ use App\Enums\EventRegistrationStatus;
 use App\Enums\EventStatus;
 use App\Models\Event;
 use App\Models\EventRegistration;
-use App\Models\User;
 use App\Services\PublicEventService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
@@ -22,7 +22,7 @@ class PublicEventServiceTest extends TestCase
     {
         parent::setUp();
         Cache::flush();
-        $this->service = new PublicEventService();
+        $this->service = new PublicEventService;
     }
 
     public function test_get_upcoming_events_returns_paginated_events(): void
@@ -117,7 +117,7 @@ class PublicEventServiceTest extends TestCase
         $result = $this->service->getFeaturedEvents(2);
 
         $this->assertCount(2, $result);
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_featured_events_respects_limit(): void

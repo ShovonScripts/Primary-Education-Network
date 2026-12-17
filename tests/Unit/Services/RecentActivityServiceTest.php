@@ -7,9 +7,10 @@ use App\Enums\OpinionStatus;
 use App\Models\Activity;
 use App\Models\Opinion;
 use App\Models\OpinionStatusHistory;
-use App\Models\User;
 use App\Services\RecentActivityService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Tests\TestCase;
 
 class RecentActivityServiceTest extends TestCase
@@ -21,7 +22,7 @@ class RecentActivityServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new RecentActivityService();
+        $this->service = new RecentActivityService;
     }
 
     public function test_returns_empty_collection_for_user_with_no_activity(): void
@@ -30,7 +31,7 @@ class RecentActivityServiceTest extends TestCase
 
         $activities = $this->service->forUser($user);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $activities);
+        $this->assertInstanceOf(Collection::class, $activities);
         $this->assertTrue($activities->isEmpty());
     }
 
@@ -243,7 +244,7 @@ class RecentActivityServiceTest extends TestCase
 
         $activities = $this->service->forUser($user);
 
-        $this->assertInstanceOf(\Carbon\Carbon::class, $activities->first()['timestamp']);
+        $this->assertInstanceOf(Carbon::class, $activities->first()['timestamp']);
     }
 
     public function test_time_is_human_readable_string(): void

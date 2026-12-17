@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Activity extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'user_id',
         'type',

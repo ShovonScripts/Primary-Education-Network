@@ -11,7 +11,9 @@ class UserSuspended
     use Dispatchable, SerializesModels;
 
     public User $user;
+
     public User $suspendedBy;
+
     public ?string $reason;
 
     public function __construct(User $user, User $suspendedBy, ?string $reason = null)

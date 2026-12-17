@@ -45,7 +45,7 @@ class ActivityModelTest extends TestCase
     public function test_activity_morphs_to_subject(): void
     {
         $user = $this->createMember();
-        $opinion = \App\Models\Opinion::factory()->create(['user_id' => $user->id]);
+        $opinion = Opinion::factory()->create(['user_id' => $user->id]);
         $activity = Activity::create([
             'user_id' => $user->id,
             'type' => 'created',

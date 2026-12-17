@@ -2,11 +2,10 @@
 
 namespace Tests\Feature\Member;
 
+use App\Enums\ResourceType;
 use App\Models\Resource;
 use App\Models\ResourceDownload;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -46,13 +45,13 @@ class ResourceControllerTest extends TestCase
     public function test_member_can_download_published_resource(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember();
         $resource = Resource::factory()->published()->create([
             'file' => 'resources/test-file.pdf',
-            'resource_type' => \App\Enums\ResourceType::PDF,
+            'resource_type' => ResourceType::PDF,
         ]);
-        
+
         Storage::disk('public')->put('resources/test-file.pdf', 'fake pdf content');
 
         $response = $this->post(route('member.resources.download', $resource));
@@ -67,13 +66,13 @@ class ResourceControllerTest extends TestCase
     public function test_download_records_download_count(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember();
         $resource = Resource::factory()->published()->create([
             'file' => 'resources/test-file.pdf',
             'download_count' => 0,
         ]);
-        
+
         Storage::disk('public')->put('resources/test-file.pdf', 'fake pdf content');
 
         $this->post(route('member.resources.download', $resource));
@@ -95,12 +94,12 @@ class ResourceControllerTest extends TestCase
     public function test_download_creates_download_record(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember();
         $resource = Resource::factory()->published()->create([
             'file' => 'resources/test-file.pdf',
         ]);
-        
+
         Storage::disk('public')->put('resources/test-file.pdf', 'fake pdf content');
 
         $this->post(route('member.resources.download', $resource));
@@ -137,7 +136,7 @@ class ResourceControllerTest extends TestCase
     {
         $member = $this->loginAsMember();
         $resource = Resource::factory()->published()->create([
-            'resource_type' => \App\Enums\ResourceType::Video,
+            'resource_type' => ResourceType::Video,
             'file_url' => 'https://example.com/video.mp4',
         ]);
 
@@ -167,7 +166,7 @@ class ResourceControllerTest extends TestCase
         $member = $this->loginAsMember();
         $otherUser = User::factory()->create();
         $resource = Resource::factory()->published()->create();
-        
+
         ResourceDownload::create([
             'resource_id' => $resource->id,
             'user_id' => $otherUser->id,

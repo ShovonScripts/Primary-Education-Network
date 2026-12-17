@@ -7,7 +7,6 @@ use App\Http\Requests\Member\UpdateProfileRequest;
 use App\Models\Division;
 use App\Services\ProfileCompletionService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 

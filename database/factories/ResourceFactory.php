@@ -23,7 +23,7 @@ class ResourceFactory extends Factory
             'category_id' => ResourceCategory::factory(),
             'title' => $title,
             'description' => fake()->paragraphs(2, true),
-            'file' => 'resources/' . Str::random(20) . '.pdf',
+            'file' => 'resources/'.Str::random(20).'.pdf',
             'file_size' => fake()->numberBetween(50000, 5000000),
             'resource_type' => $type,
             'author' => fake()->name(),

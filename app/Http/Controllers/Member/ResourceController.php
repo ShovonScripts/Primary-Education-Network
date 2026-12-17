@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Member;
 
+use App\Enums\ResourceType;
 use App\Http\Controllers\Controller;
 use App\Models\Resource;
 use App\Models\ResourceDownload;
 use App\Services\ResourceService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class ResourceController extends Controller
 {
@@ -41,18 +43,18 @@ class ResourceController extends Controller
             $request->ip()
         );
 
-        if ($resource->resource_type === \App\Enums\ResourceType::Video) {
-            if (!$resource->file_url) {
+        if ($resource->resource_type === ResourceType::Video) {
+            if (! $resource->file_url) {
                 abort(404, __('File not found'));
             }
 
             return redirect()->away($resource->file_url);
         }
 
-        if (!$resource->file || !\Illuminate\Support\Facades\Storage::disk('public')->exists($resource->file)) {
+        if (! $resource->file || ! Storage::disk('public')->exists($resource->file)) {
             abort(404, __('File not found'));
         }
 
-        return \Illuminate\Support\Facades\Storage::disk('public')->download($resource->file, $resource->title . '.' . $resource->resource_type->value);
+        return Storage::disk('public')->download($resource->file, $resource->title.'.'.$resource->resource_type->value);
     }
 }

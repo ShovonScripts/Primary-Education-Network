@@ -5,6 +5,7 @@ namespace Tests\Unit\Models;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class DivisionTest extends TestCase
@@ -18,7 +19,7 @@ class DivisionTest extends TestCase
     public function test_districts_relationship_returns_has_many(): void
     {
         $division = Division::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $division->districts());
+        $this->assertInstanceOf(HasMany::class, $division->districts());
     }
 
     public function test_districts_relationship_returns_district_collection(): void

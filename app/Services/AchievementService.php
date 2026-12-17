@@ -123,6 +123,7 @@ class AchievementService
     protected function findFirstPublishedDate(User $user): ?string
     {
         $first = $user->opinions()->published()->orderBy('published_at')->first();
+
         return $first?->published_at?->format(__('j F Y'));
     }
 
@@ -133,6 +134,7 @@ class AchievementService
             return null;
         }
         $last = $opinions->last();
+
         return $last?->published_at?->format(__('j F Y'));
     }
 }

@@ -23,7 +23,7 @@ class PartnerController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('url', 'like', "%{$search}%");
+                    ->orWhere('url', 'like', "%{$search}%");
             });
         }
 
@@ -82,7 +82,7 @@ class PartnerController extends Controller
 
     public function toggleActive(Request $request, Partner $partner)
     {
-        $partner->update(['is_active' => !$partner->is_active]);
+        $partner->update(['is_active' => ! $partner->is_active]);
 
         if ($request->wantsJson()) {
             return response()->json([

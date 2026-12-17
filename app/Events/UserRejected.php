@@ -11,7 +11,9 @@ class UserRejected
     use Dispatchable, SerializesModels;
 
     public User $user;
+
     public User $rejectedBy;
+
     public ?string $reason;
 
     public function __construct(User $user, User $rejectedBy, ?string $reason = null)

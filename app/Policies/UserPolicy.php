@@ -28,7 +28,7 @@ class UserPolicy
 
     public function delete(User $user, User $model): bool
     {
-        return $user->isAdmin() && !$model->isAdmin();
+        return $user->isAdmin() && ! $model->isAdmin();
     }
 
     public function approve(User $user): bool

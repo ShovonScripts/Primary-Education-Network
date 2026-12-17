@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 class Setting extends Model
 {
     use HasFactory;
+
     protected $fillable = ['key', 'value', 'group', 'type', 'label'];
 
     protected static function booted(): void
@@ -29,7 +30,7 @@ class Setting extends Model
     {
         $settings = Cache::remember('settings:all', 3600, fn () => static::all()->keyBy('key'));
         $setting = $settings->get($key);
-        if (!$setting) {
+        if (! $setting) {
             return $default;
         }
 

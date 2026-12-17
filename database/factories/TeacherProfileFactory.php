@@ -18,9 +18,9 @@ class TeacherProfileFactory extends Factory
             'qualifications' => fake()->sentence(),
             'experience_years' => fake()->numberBetween(1, 35),
             'social_links' => [
-                'facebook' => 'https://facebook.com/' . fake()->userName(),
-                'twitter' => 'https://twitter.com/' . fake()->userName(),
-                'linkedin' => 'https://linkedin.com/in/' . fake()->userName(),
+                'facebook' => 'https://facebook.com/'.fake()->userName(),
+                'twitter' => 'https://twitter.com/'.fake()->userName(),
+                'linkedin' => 'https://linkedin.com/in/'.fake()->userName(),
             ],
             'is_public' => true,
             'is_featured' => fake()->boolean(15),

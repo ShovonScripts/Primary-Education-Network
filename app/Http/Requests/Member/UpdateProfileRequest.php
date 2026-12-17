@@ -18,16 +18,16 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'mobile' => ['required', 'string', 'max:20', 'unique:users,mobile,' . $this->user()->id],
+            'mobile' => ['required', 'string', 'max:20', 'unique:users,mobile,'.$this->user()->id],
             'dob' => ['required', 'date', 'before:today'],
-            'gender' => ['required', 'string', 'in:' . implode(',', array_column(Gender::cases(), 'value'))],
+            'gender' => ['required', 'string', 'in:'.implode(',', array_column(Gender::cases(), 'value'))],
             'school' => ['required', 'string', 'max:255'],
-            'designation' => ['required', 'string', 'in:' . implode(',', array_column(Designation::cases(), 'value'))],
+            'designation' => ['required', 'string', 'in:'.implode(',', array_column(Designation::cases(), 'value'))],
             'division_id' => ['required', 'exists:divisions,id'],
             'district_id' => ['required', 'exists:districts,id'],
             'upazila_id' => ['required', 'exists:upazilas,id'],
             'bio' => ['nullable', 'string', 'max:500'],
-            'specialization' => ['nullable', 'string', 'in:' . implode(',', array_column(Specialization::cases(), 'value'))],
+            'specialization' => ['nullable', 'string', 'in:'.implode(',', array_column(Specialization::cases(), 'value'))],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }

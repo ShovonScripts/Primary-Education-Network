@@ -13,6 +13,7 @@ class PageSetting extends Model
         static::saved($clear);
         static::deleted($clear);
     }
+
     protected $table = 'page_settings';
 
     protected $fillable = [

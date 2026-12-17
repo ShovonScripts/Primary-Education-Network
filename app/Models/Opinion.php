@@ -50,7 +50,7 @@ class Opinion extends Model
     {
         static::creating(function (Opinion $opinion) {
             if (empty($opinion->slug)) {
-                $opinion->slug = Str::slug($opinion->title) . '-' . Str::random(6);
+                $opinion->slug = Str::slug($opinion->title).'-'.Str::random(6);
             }
             if (empty($opinion->reading_time)) {
                 $opinion->reading_time = max(1, (int) ceil(Str::wordCount($opinion->content) / 200));
@@ -139,6 +139,7 @@ class Opinion extends Model
         if ($excludeId) {
             $query->where('id', '!=', $excludeId);
         }
+
         return $query;
     }
 
@@ -148,6 +149,7 @@ class Opinion extends Model
         if ($excludeId) {
             $query->where('id', '!=', $excludeId);
         }
+
         return $query;
     }
 }

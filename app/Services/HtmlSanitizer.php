@@ -30,14 +30,14 @@ class HtmlSanitizer
             return '';
         }
 
-        $allowed = '<' . implode('><', self::ALLOWED_TAGS) . '>';
+        $allowed = '<'.implode('><', self::ALLOWED_TAGS).'>';
         $stripped = strip_tags($html, $allowed);
 
         $dom = new DOMDocument('1.0', 'UTF-8');
         $previousErrorState = libxml_use_internal_errors(true);
 
         $dom->loadHTML(
-            '<?xml encoding="utf-8" ?><div>' . $stripped . '</div>',
+            '<?xml encoding="utf-8" ?><div>'.$stripped.'</div>',
             LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
         );
 
@@ -74,6 +74,7 @@ class HtmlSanitizer
 
                 if (str_starts_with($name, 'on') || ! in_array($name, $allowedAttrs, true)) {
                     $toRemove[] = $attr->nodeName;
+
                     continue;
                 }
 

@@ -11,6 +11,7 @@ class UserApproved
     use Dispatchable, SerializesModels;
 
     public User $user;
+
     public User $approvedBy;
 
     public function __construct(User $user, User $approvedBy)

@@ -5,9 +5,9 @@ namespace Tests\Unit\Services;
 use App\Enums\OpinionStatus;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
-use App\Models\User;
 use App\Services\PublicOpinionService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
@@ -21,7 +21,7 @@ class PublicOpinionServiceTest extends TestCase
     {
         parent::setUp();
         Cache::flush();
-        $this->service = new PublicOpinionService();
+        $this->service = new PublicOpinionService;
     }
 
     public function test_get_featured_opinion_returns_single_opinion(): void
@@ -171,7 +171,7 @@ class PublicOpinionServiceTest extends TestCase
 
         $result = $this->service->getPopularOpinions(3);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
         $this->assertCount(3, $result);
     }
 
@@ -201,7 +201,7 @@ class PublicOpinionServiceTest extends TestCase
     {
         $result = $this->service->getCategoriesWithCounts();
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_categories_with_counts_includes_opinions_count(): void
@@ -233,7 +233,7 @@ class PublicOpinionServiceTest extends TestCase
 
         $result = $this->service->getFeaturedAuthors(4);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_featured_authors_respects_limit(): void
@@ -332,7 +332,7 @@ class PublicOpinionServiceTest extends TestCase
 
         $result = $this->service->getRelatedOpinions($opinion, 3);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_related_opinions_excludes_self(): void

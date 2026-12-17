@@ -3,6 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Models\ContactMessage;
+use Carbon\Carbon;
 use Tests\TestCase;
 
 class ContactMessageTest extends TestCase
@@ -24,7 +25,7 @@ class ContactMessageTest extends TestCase
     {
         $msg = ContactMessage::factory()->create(['read_at' => now()]);
         $this->assertNotNull($msg->read_at);
-        $this->assertInstanceOf(\Carbon\Carbon::class, $msg->read_at);
+        $this->assertInstanceOf(Carbon::class, $msg->read_at);
     }
 
     public function test_scope_unread_returns_only_unread_messages(): void

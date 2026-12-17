@@ -17,7 +17,7 @@ class ContactControllerTest extends TestCase
             'agree' => '1',
         ]);
 
-        $response->assertRedirect(route('contact') . '#form');
+        $response->assertRedirect(route('contact').'#form');
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('contact_messages', [

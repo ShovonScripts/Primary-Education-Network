@@ -2,10 +2,9 @@
 
 namespace Tests\Feature\Public;
 
-use App\Enums\EventStatus;
+use App\Enums\EventRegistrationStatus;
 use App\Models\Event;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class EventControllerTest extends TestCase
@@ -91,7 +90,7 @@ class EventControllerTest extends TestCase
 
         $event->registrations()->create([
             'user_id' => $user->id,
-            'status' => \App\Enums\EventRegistrationStatus::Registered,
+            'status' => EventRegistrationStatus::Registered,
             'registered_at' => now(),
         ]);
 
@@ -117,5 +116,4 @@ class EventControllerTest extends TestCase
 
         $response->assertStatus(200);
     }
-
 }

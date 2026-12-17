@@ -4,10 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 
 class HealthCheckController extends Controller
@@ -38,6 +36,7 @@ class HealthCheckController extends Controller
     {
         try {
             DB::select('SELECT 1');
+
             return ['healthy' => true, 'message' => 'Database connection is OK'];
         } catch (\Exception $e) {
             return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Database check failed'];
@@ -49,7 +48,8 @@ class HealthCheckController extends Controller
         try {
             Cache::store(config('cache.default'))->set('health_check', true, 10);
             $result = Cache::store(config('cache.default'))->get('health_check');
-            return ['healthy' => $result === true, 'message' => 'Cache is ' . ($result ? 'OK' : 'unreachable')];
+
+            return ['healthy' => $result === true, 'message' => 'Cache is '.($result ? 'OK' : 'unreachable')];
         } catch (\Exception $e) {
             return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Cache check failed'];
         }
@@ -62,7 +62,8 @@ class HealthCheckController extends Controller
             $disk->put('health_check.txt', 'ok');
             $exists = $disk->exists('health_check.txt');
             $disk->delete('health_check.txt');
-            return ['healthy' => $exists, 'message' => 'Storage is ' . ($exists ? 'writable' : 'unreachable')];
+
+            return ['healthy' => $exists, 'message' => 'Storage is '.($exists ? 'writable' : 'unreachable')];
         } catch (\Exception $e) {
             return ['healthy' => false, 'message' => config('app.debug') ? $e->getMessage() : 'Storage check failed'];
         }
@@ -73,6 +74,7 @@ class HealthCheckController extends Controller
         try {
             $connection = config('queue.default');
             $failed = DB::table('failed_jobs')->count();
+
             return [
                 'healthy' => true,
                 'message' => "Queue driver: {$connection}, failed jobs: {$failed}",
@@ -92,7 +94,7 @@ class HealthCheckController extends Controller
         return [
             'healthy' => $healthy,
             'message' => $lastSchedule
-                ? 'Last run: ' . $lastSchedule->diffForHumans()
+                ? 'Last run: '.$lastSchedule->diffForHumans()
                 : 'No schedule run detected',
             'last_run' => $lastSchedule?->toIso8601String(),
         ];
@@ -137,6 +139,7 @@ class HealthCheckController extends Controller
             foreach ($files as $file) {
                 $size += $disk->size($file);
             }
+
             return ['used' => $size, 'count' => count($files), 'total' => 50 * 1024 * 1024];
         } catch (\Exception) {
             return ['used' => 0, 'count' => 0, 'total' => 50 * 1024 * 1024];
@@ -149,6 +152,7 @@ class HealthCheckController extends Controller
         $bytes = max($bytes, 0);
         $pow = floor(($bytes ? log($bytes) : 0) / log(1024));
         $pow = min($pow, count($units) - 1);
-        return round($bytes / pow(1024, $pow), $precision) . ' ' . $units[$pow];
+
+        return round($bytes / pow(1024, $pow), $precision).' '.$units[$pow];
     }
 }

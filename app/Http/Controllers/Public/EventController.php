@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Enums\EventRegistrationStatus;
+use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Services\PublicEventService;
@@ -34,9 +36,9 @@ class EventController extends Controller
 
     public function show(Event $event)
     {
-        abort_unless($event->status === \App\Enums\EventStatus::Published, 404);
+        abort_unless($event->status === EventStatus::Published, 404);
 
-        $event->loadCount(['registrations' => fn ($q) => $q->where('status', \App\Enums\EventRegistrationStatus::Registered)]);
+        $event->loadCount(['registrations' => fn ($q) => $q->where('status', EventRegistrationStatus::Registered)]);
         $event->load('organizer:id,name');
 
         if (request()->wantsJson()) {

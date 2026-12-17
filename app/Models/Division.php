@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Division extends Model
 {
     use HasFactory;
+
     protected $fillable = ['name', 'name_bn', 'slug'];
 
     public function districts(): HasMany

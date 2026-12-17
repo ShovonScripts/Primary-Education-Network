@@ -5,6 +5,7 @@ namespace Tests\Unit\Models;
 use App\Models\District;
 use App\Models\Upazila;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class UpazilaTest extends TestCase
@@ -18,7 +19,7 @@ class UpazilaTest extends TestCase
     public function test_district_relationship_returns_belongs_to(): void
     {
         $upazila = Upazila::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $upazila->district());
+        $this->assertInstanceOf(BelongsTo::class, $upazila->district());
     }
 
     public function test_district_relationship_returns_parent_district(): void

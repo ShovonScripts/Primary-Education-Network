@@ -19,7 +19,7 @@ class AuthenticatedUserTest extends TestCase
         $user = $this->createMember();
         $token = $user->createToken('test')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/user');
 
         $response->assertOk();

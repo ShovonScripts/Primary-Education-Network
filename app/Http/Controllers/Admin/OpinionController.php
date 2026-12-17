@@ -28,7 +28,7 @@ class OpinionController extends Controller
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhereHas('author', fn ($a) => $a->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('author', fn ($a) => $a->where('name', 'like', "%{$search}%"));
             });
         }
 

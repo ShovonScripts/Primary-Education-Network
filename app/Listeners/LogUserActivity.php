@@ -4,8 +4,8 @@ namespace App\Listeners;
 
 use App\Enums\ActivityType;
 use App\Events\UserApproved;
-use App\Events\UserRejected;
 use App\Events\UserRegistered;
+use App\Events\UserRejected;
 use App\Events\UserSuspended;
 use App\Models\Activity;
 
@@ -53,7 +53,7 @@ class LogUserActivity
         };
     }
 
-    public function subscribe( $events): void
+    public function subscribe($events): void
     {
         $events->listen(
             [UserRegistered::class, UserApproved::class, UserRejected::class, UserSuspended::class],

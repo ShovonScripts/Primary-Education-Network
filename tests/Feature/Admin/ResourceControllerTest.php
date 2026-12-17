@@ -2,11 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Enums\ResourceType;
 use App\Models\Resource;
 use App\Models\ResourceCategory;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ResourceControllerTest extends TestCase

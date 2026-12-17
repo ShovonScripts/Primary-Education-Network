@@ -4,7 +4,6 @@ namespace Tests\Unit\Services;
 
 use App\Enums\OpinionStatus;
 use App\Models\Opinion;
-use App\Models\User;
 use App\Services\AchievementService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -18,7 +17,7 @@ class AchievementServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new AchievementService();
+        $this->service = new AchievementService;
     }
 
     public function test_returns_empty_achievements_for_new_user(): void

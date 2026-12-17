@@ -138,6 +138,6 @@ class PageSettingSeeder extends Seeder
             );
         }
 
-        $this->command->info('Seeded ' . count($this->defaults) . ' page settings.');
+        $this->command->info('Seeded '.count($this->defaults).' page settings.');
     }
 }

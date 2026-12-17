@@ -8,7 +8,7 @@ class SendEmailVerificationHandler
 {
     public function handle(UserRegistered $event): void
     {
-        if (!$event->user->hasVerifiedEmail()) {
+        if (! $event->user->hasVerifiedEmail()) {
             $event->user->sendEmailVerificationNotification();
         }
     }

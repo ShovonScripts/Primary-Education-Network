@@ -14,12 +14,12 @@ class StructuredRequestLogTest extends TestCase
     {
         parent::setUp();
         // Reset environment to testing for most tests
-        app()->detectEnvironment(fn() => 'testing');
+        app()->detectEnvironment(fn () => 'testing');
     }
 
     public function test_middleware_returns_response_with_request_id_header(): void
     {
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
         $mockResponse = new Response('OK');
 
@@ -33,22 +33,22 @@ class StructuredRequestLogTest extends TestCase
 
     public function test_middleware_preserves_existing_request_id_header(): void
     {
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $existingId = 'custom-request-id-123';
         $request = Request::create('/test', 'GET');
         $request->headers->set('X-Request-ID', $existingId);
 
-        $result = $middleware->handle($request, fn($req) => new Response('OK'));
+        $result = $middleware->handle($request, fn ($req) => new Response('OK'));
 
         $this->assertEquals($existingId, $result->headers->get('X-Request-ID'));
     }
 
     public function test_middleware_generates_uuid_when_no_request_id_provided(): void
     {
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
 
-        $result = $middleware->handle($request, fn($req) => new Response('OK'));
+        $result = $middleware->handle($request, fn ($req) => new Response('OK'));
 
         $requestId = $result->headers->get('X-Request-ID');
         $this->assertMatchesRegularExpression(
@@ -62,10 +62,10 @@ class StructuredRequestLogTest extends TestCase
         Log::shouldReceive('channel')->never();
         Log::shouldReceive('info')->never();
 
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
 
-        $result = $middleware->handle($request, fn($req) => new Response('OK'));
+        $result = $middleware->handle($request, fn ($req) => new Response('OK'));
 
         // Should still set request ID header even when skipping log
         $this->assertNotEmpty($result->headers->get('X-Request-ID'));
@@ -74,7 +74,7 @@ class StructuredRequestLogTest extends TestCase
     public function test_middleware_logs_to_pen_channel_in_non_testing_environment(): void
     {
         // Force non-testing environment
-        app()->detectEnvironment(fn() => 'local');
+        app()->detectEnvironment(fn () => 'local');
 
         Log::shouldReceive('channel')
             ->with('pen')
@@ -92,16 +92,16 @@ class StructuredRequestLogTest extends TestCase
                     && $data['status_code'] === 200;
             });
 
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
 
-        $middleware->handle($request, fn($req) => new Response('OK'));
+        $middleware->handle($request, fn ($req) => new Response('OK'));
     }
 
     public function test_log_data_contains_expected_keys(): void
     {
         // Force non-testing environment
-        app()->detectEnvironment(fn() => 'local');
+        app()->detectEnvironment(fn () => 'local');
 
         $expectedKeys = ['request_id', 'method', 'uri', 'route_name', 'user_id', 'status_code', 'duration_ms', 'ip_address', 'user_agent'];
 
@@ -117,16 +117,16 @@ class StructuredRequestLogTest extends TestCase
                     && count(array_intersect_key(array_flip($expectedKeys), $data)) === count($expectedKeys);
             });
 
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
 
-        $middleware->handle($request, fn($req) => new Response('OK'));
+        $middleware->handle($request, fn ($req) => new Response('OK'));
     }
 
     public function test_middleware_calculates_duration_ms(): void
     {
         // Force non-testing environment
-        app()->detectEnvironment(fn() => 'local');
+        app()->detectEnvironment(fn () => 'local');
 
         Log::shouldReceive('channel')
             ->with('pen')
@@ -140,11 +140,12 @@ class StructuredRequestLogTest extends TestCase
                     && $data['duration_ms'] >= 0;
             });
 
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
 
         $middleware->handle($request, function ($req) {
             usleep(5000); // 5ms delay to ensure duration > 0
+
             return new Response('OK');
         });
     }
@@ -152,7 +153,7 @@ class StructuredRequestLogTest extends TestCase
     public function test_middleware_includes_user_id_when_authenticated(): void
     {
         // Force non-testing environment
-        app()->detectEnvironment(fn() => 'local');
+        app()->detectEnvironment(fn () => 'local');
 
         Log::shouldReceive('channel')
             ->with('pen')
@@ -166,10 +167,10 @@ class StructuredRequestLogTest extends TestCase
 
         $member = $this->createMember();
 
-        $middleware = new StructuredRequestLog();
+        $middleware = new StructuredRequestLog;
         $request = Request::create('/test', 'GET');
-        $request->setUserResolver(fn() => $member);
+        $request->setUserResolver(fn () => $member);
 
-        $middleware->handle($request, fn($req) => new Response('OK'));
+        $middleware->handle($request, fn ($req) => new Response('OK'));
     }
 }

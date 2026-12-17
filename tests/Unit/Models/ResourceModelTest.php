@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Enums\ResourceType;
 use App\Models\Resource;
 use Tests\TestCase;
 
@@ -34,8 +35,8 @@ class ResourceModelTest extends TestCase
 
     public function test_by_type_scope(): void
     {
-        Resource::factory()->count(2)->published()->ofType(\App\Enums\ResourceType::PDF)->create();
-        Resource::factory()->published()->ofType(\App\Enums\ResourceType::Image)->create();
+        Resource::factory()->count(2)->published()->ofType(ResourceType::PDF)->create();
+        Resource::factory()->published()->ofType(ResourceType::Image)->create();
 
         $this->assertEquals(2, Resource::byType('pdf')->count());
     }

@@ -7,6 +7,8 @@ use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -52,15 +54,15 @@ class SettingsController extends Controller
 
         foreach ($settings as $key => $value) {
             $setting = Setting::where('key', $key)->first();
-            if (!$setting) {
+            if (! $setting) {
                 continue;
             }
 
-            if ($value instanceof \Illuminate\Http\UploadedFile) {
+            if ($value instanceof UploadedFile) {
                 if ($setting->value) {
-                    \Illuminate\Support\Facades\Storage::disk('public')->delete($setting->value);
+                    Storage::disk('public')->delete($setting->value);
                 }
-                $value = $value->store('settings/' . $setting->group, 'public');
+                $value = $value->store('settings/'.$setting->group, 'public');
             } elseif (is_array($value)) {
                 $value = json_encode($value);
             }

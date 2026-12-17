@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class Resource extends Model
 {
-    use HasFactory, SoftDeletes, \App\Models\Traits\HasSeo;
+    use \App\Models\Traits\HasSeo, HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
@@ -50,7 +50,7 @@ class Resource extends Model
     {
         static::creating(function (Resource $resource) {
             if (empty($resource->slug)) {
-                $resource->slug = Str::slug($resource->title) . '-' . Str::random(6);
+                $resource->slug = Str::slug($resource->title).'-'.Str::random(6);
             }
         });
     }

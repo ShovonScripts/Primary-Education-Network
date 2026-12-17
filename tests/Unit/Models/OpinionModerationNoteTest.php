@@ -4,6 +4,8 @@ namespace Tests\Unit\Models;
 
 use App\Models\Opinion;
 use App\Models\OpinionModerationNote;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class OpinionModerationNoteTest extends TestCase
@@ -24,12 +26,12 @@ class OpinionModerationNoteTest extends TestCase
     public function test_opinion_relationship_returns_belongs_to(): void
     {
         $note = OpinionModerationNote::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $note->opinion());
+        $this->assertInstanceOf(BelongsTo::class, $note->opinion());
     }
 
     public function test_opinion_relationship_returns_parent_opinion(): void
     {
-        $opinion = \App\Models\Opinion::factory()->create();
+        $opinion = Opinion::factory()->create();
         $note = OpinionModerationNote::factory()->create(['opinion_id' => $opinion->id]);
         $this->assertInstanceOf(Opinion::class, $note->opinion);
         $this->assertEquals($opinion->id, $note->opinion->id);
@@ -38,14 +40,14 @@ class OpinionModerationNoteTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $note = OpinionModerationNote::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $note->user());
+        $this->assertInstanceOf(BelongsTo::class, $note->user());
     }
 
     public function test_user_relationship_returns_author_user(): void
     {
         $member = $this->createMember();
         $note = OpinionModerationNote::factory()->create(['user_id' => $member->id]);
-        $this->assertInstanceOf(\App\Models\User::class, $note->user);
+        $this->assertInstanceOf(User::class, $note->user);
         $this->assertEquals($member->id, $note->user->id);
     }
 

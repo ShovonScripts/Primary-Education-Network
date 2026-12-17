@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
+use App\Models\PageSetting;
 use App\Models\Partner;
 use App\Models\Resource;
 use App\Models\User;
-use App\Models\PageSetting;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
@@ -21,8 +21,8 @@ class SearchController extends Controller
         $opinions = Opinion::published()
             ->where(function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%")
-                  ->orWhere('content', 'like', "%{$query}%")
-                  ->orWhere('summary', 'like', "%{$query}%");
+                    ->orWhere('content', 'like', "%{$query}%")
+                    ->orWhere('summary', 'like', "%{$query}%");
             })
             ->with(['author:id,name', 'category:id,name'])
             ->orderBy('published_at', 'desc')
@@ -45,8 +45,8 @@ class SearchController extends Controller
         $events = Event::published()
             ->where(function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%")
-                  ->orWhere('description', 'like', "%{$query}%")
-                  ->orWhere('location', 'like', "%{$query}%");
+                    ->orWhere('description', 'like', "%{$query}%")
+                    ->orWhere('location', 'like', "%{$query}%");
             })
             ->withCount(['registrations'])
             ->orderBy('start_date', 'desc')
@@ -56,8 +56,8 @@ class SearchController extends Controller
         $resources = Resource::published()
             ->where(function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%")
-                  ->orWhere('description', 'like', "%{$query}%")
-                  ->orWhere('author', 'like', "%{$query}%");
+                    ->orWhere('description', 'like', "%{$query}%")
+                    ->orWhere('author', 'like', "%{$query}%");
             })
             ->with(['category:id,name,slug'])
             ->orderBy('created_at', 'desc')
@@ -65,11 +65,11 @@ class SearchController extends Controller
             ->get();
 
         $teachers = User::where(function ($q) use ($query) {
-                $q->where('name', 'like', "%{$query}%")
-                  ->orWhere('school', 'like', "%{$query}%")
-                  ->orWhere('designation', 'like', "%{$query}%")
-                  ->orWhere('bio', 'like', "%{$query}%");
-            })
+            $q->where('name', 'like', "%{$query}%")
+                ->orWhere('school', 'like', "%{$query}%")
+                ->orWhere('designation', 'like', "%{$query}%")
+                ->orWhere('bio', 'like', "%{$query}%");
+        })
             ->where('status', 'active')
             ->limit(5)
             ->get();
@@ -77,7 +77,7 @@ class SearchController extends Controller
         $partners = Partner::active()
             ->where(function ($q) use ($query) {
                 $q->where('name', 'like', "%{$query}%")
-                  ->orWhere('url', 'like', "%{$query}%");
+                    ->orWhere('url', 'like', "%{$query}%");
             })
             ->ordered()
             ->limit(5)

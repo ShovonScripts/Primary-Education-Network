@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\NotificationPreference;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class NotificationPreferenceTest extends TestCase
@@ -17,7 +18,7 @@ class NotificationPreferenceTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $pref = NotificationPreference::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $pref->user());
+        $this->assertInstanceOf(BelongsTo::class, $pref->user());
     }
 
     public function test_user_relationship_returns_owner_user(): void

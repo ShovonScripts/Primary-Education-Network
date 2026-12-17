@@ -5,6 +5,8 @@ namespace Tests\Unit\Models;
 use App\Enums\OpinionStatus;
 use App\Models\Opinion;
 use App\Models\OpinionStatusHistory;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class OpinionStatusHistoryTest extends TestCase
@@ -36,12 +38,12 @@ class OpinionStatusHistoryTest extends TestCase
     public function test_opinion_relationship_returns_belongs_to(): void
     {
         $history = OpinionStatusHistory::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $history->opinion());
+        $this->assertInstanceOf(BelongsTo::class, $history->opinion());
     }
 
     public function test_opinion_relationship_returns_parent_opinion(): void
     {
-        $opinion = \App\Models\Opinion::factory()->create();
+        $opinion = Opinion::factory()->create();
         $history = OpinionStatusHistory::factory()->create(['opinion_id' => $opinion->id]);
         $this->assertInstanceOf(Opinion::class, $history->opinion);
         $this->assertEquals($opinion->id, $history->opinion->id);
@@ -50,14 +52,14 @@ class OpinionStatusHistoryTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $history = OpinionStatusHistory::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $history->user());
+        $this->assertInstanceOf(BelongsTo::class, $history->user());
     }
 
     public function test_user_relationship_returns_actor_user(): void
     {
         $member = $this->createMember();
         $history = OpinionStatusHistory::factory()->create(['user_id' => $member->id]);
-        $this->assertInstanceOf(\App\Models\User::class, $history->user);
+        $this->assertInstanceOf(User::class, $history->user);
         $this->assertEquals($member->id, $history->user->id);
     }
 }

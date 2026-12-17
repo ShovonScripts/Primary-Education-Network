@@ -37,7 +37,7 @@ class ResourceController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('author', 'like', "%{$search}%");
+                    ->orWhere('author', 'like', "%{$search}%");
             });
         }
 
@@ -74,6 +74,7 @@ class ResourceController extends Controller
     public function create()
     {
         $categories = ResourceCategory::where('is_active', true)->orderBy('sort_order')->get();
+
         return view('admin.resources.create', compact('categories'));
     }
 
@@ -97,6 +98,7 @@ class ResourceController extends Controller
     {
         Gate::authorize('update', $resource);
         $categories = ResourceCategory::where('is_active', true)->orderBy('sort_order')->get();
+
         return view('admin.resources.edit', compact('resource', 'categories'));
     }
 

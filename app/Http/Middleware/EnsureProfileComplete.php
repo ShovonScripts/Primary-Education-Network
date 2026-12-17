@@ -17,7 +17,7 @@ class EnsureProfileComplete
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login');
         }
 
@@ -28,7 +28,7 @@ class EnsureProfileComplete
             return $next($request);
         }
 
-        if ($completion < 100 && !$request->routeIs('member.profile*')) {
+        if ($completion < 100 && ! $request->routeIs('member.profile*')) {
             return redirect()->route('member.profile')
                 ->with('warning', __('আপনার প্রোফাইল সম্পূর্ণ করুন। বর্তমান অগ্রগতি: :percent%', ['percent' => $completion]));
         }

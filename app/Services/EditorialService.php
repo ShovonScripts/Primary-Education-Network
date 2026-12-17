@@ -83,7 +83,7 @@ class EditorialService
 
     public function toggleFeature(Opinion $opinion): Opinion
     {
-        $opinion->is_featured = !$opinion->is_featured;
+        $opinion->is_featured = ! $opinion->is_featured;
         $opinion->save();
 
         return $opinion;

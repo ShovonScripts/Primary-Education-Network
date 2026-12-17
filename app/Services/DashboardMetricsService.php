@@ -52,13 +52,13 @@ class DashboardMetricsService
         }
 
         if ($previous === 0) {
-            return '+' . $current . __('This Month');
+            return '+'.$current.__('This Month');
         }
 
         $diff = $current - $previous;
         $prefix = $diff >= 0 ? '+' : '';
 
-        return $prefix . $diff . __('This Month');
+        return $prefix.$diff.__('This Month');
     }
 
     public function forget(int $userId): void

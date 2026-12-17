@@ -5,6 +5,9 @@ namespace Tests\Unit\Models;
 use App\Enums\EventRegistrationStatus;
 use App\Models\Event;
 use App\Models\EventRegistration;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class EventRegistrationTest extends TestCase
@@ -24,19 +27,19 @@ class EventRegistrationTest extends TestCase
     public function test_registered_at_cast_returns_carbon_instance(): void
     {
         $reg = EventRegistration::factory()->create(['registered_at' => now()]);
-        $this->assertInstanceOf(\Carbon\Carbon::class, $reg->registered_at);
+        $this->assertInstanceOf(Carbon::class, $reg->registered_at);
     }
 
     public function test_attended_at_cast_returns_carbon_instance(): void
     {
         $reg = EventRegistration::factory()->create(['attended_at' => now()]);
-        $this->assertInstanceOf(\Carbon\Carbon::class, $reg->attended_at);
+        $this->assertInstanceOf(Carbon::class, $reg->attended_at);
     }
 
     public function test_event_relationship_returns_belongs_to(): void
     {
         $reg = EventRegistration::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $reg->event());
+        $this->assertInstanceOf(BelongsTo::class, $reg->event());
     }
 
     public function test_event_relationship_returns_parent_event(): void
@@ -50,14 +53,14 @@ class EventRegistrationTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $reg = EventRegistration::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $reg->user());
+        $this->assertInstanceOf(BelongsTo::class, $reg->user());
     }
 
     public function test_user_relationship_returns_registered_user(): void
     {
         $member = $this->createMember();
         $reg = EventRegistration::factory()->create(['user_id' => $member->id]);
-        $this->assertInstanceOf(\App\Models\User::class, $reg->user);
+        $this->assertInstanceOf(User::class, $reg->user);
         $this->assertEquals($member->id, $reg->user->id);
     }
 }

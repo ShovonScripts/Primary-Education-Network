@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\EventRegistrationStatus;
 use App\Enums\EventStatus;
 use App\Events\EventCancelled;
+use App\Events\EventCreated;
 use App\Events\EventParticipantRegistered;
 use App\Events\EventParticipantUnregistered;
 use App\Events\EventPublished;
@@ -27,10 +28,10 @@ class EventService
         }
 
         $event = new Event($data);
-        $event->slug = Str::slug($event->title) . '-' . Str::random(6);
+        $event->slug = Str::slug($event->title).'-'.Str::random(6);
         $event->save();
 
-        event(new \App\Events\EventCreated($event, $user));
+        event(new EventCreated($event, $user));
 
         return $event;
     }
@@ -45,6 +46,7 @@ class EventService
         }
 
         $event->update($data);
+
         return $event->fresh();
     }
 
@@ -74,7 +76,8 @@ class EventService
 
     public function toggleFeature(Event $event): Event
     {
-        $event->update(['is_featured' => !$event->is_featured]);
+        $event->update(['is_featured' => ! $event->is_featured]);
+
         return $event->fresh();
     }
 
@@ -116,7 +119,7 @@ class EventService
             ->where('status', EventRegistrationStatus::Registered)
             ->first();
 
-        if (!$registration) {
+        if (! $registration) {
             throw new \RuntimeException(__('You are not registered for this event.'));
         }
 

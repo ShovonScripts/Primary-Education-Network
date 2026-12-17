@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Http\RedirectResponse;
 
 class UserSuspendedException extends Exception
 {
@@ -11,7 +12,7 @@ class UserSuspendedException extends Exception
         parent::__construct(__('Your account has been suspended. Contact an administrator for details.'));
     }
 
-    public function render(): \Illuminate\Http\RedirectResponse
+    public function render(): RedirectResponse
     {
         return redirect()->route('login')->withErrors([
             'email' => $this->getMessage(),

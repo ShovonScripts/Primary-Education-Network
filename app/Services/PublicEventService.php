@@ -2,10 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\EventRegistrationStatus;
 use App\Models\Event;
 use App\Models\EventRegistration;
-use App\Enums\EventStatus;
-use App\Enums\EventRegistrationStatus;
 use Illuminate\Support\Facades\Cache;
 
 class PublicEventService

@@ -30,12 +30,12 @@ class ResourceService
             $data['thumbnail'] = $request->file('thumbnail')->store('resources/thumbnails', 'public');
         }
 
-        if (!isset($data['resource_type'])) {
+        if (! isset($data['resource_type'])) {
             $data['resource_type'] = 'pdf';
         }
 
         $resource = new Resource($data);
-        $resource->slug = Str::slug($resource->title) . '-' . Str::random(6);
+        $resource->slug = Str::slug($resource->title).'-'.Str::random(6);
         $resource->save();
 
         if ($resource->is_published && $resource->published_at === null) {
@@ -71,7 +71,7 @@ class ResourceService
 
         if ($resource->is_published && $resource->published_at === null) {
             $resource->update(['published_at' => now()]);
-        } elseif (!$resource->is_published) {
+        } elseif (! $resource->is_published) {
             $resource->update(['published_at' => null]);
         }
 
@@ -110,7 +110,8 @@ class ResourceService
 
     public function toggleFeature(Resource $resource): Resource
     {
-        $resource->update(['is_featured' => !$resource->is_featured]);
+        $resource->update(['is_featured' => ! $resource->is_featured]);
+
         return $resource->fresh();
     }
 

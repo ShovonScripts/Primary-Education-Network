@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\SeoMetadata;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 
 class SeoService
 {
@@ -29,6 +28,7 @@ class SeoService
                 return $key;
             }
         }
+
         return null;
     }
 
@@ -67,47 +67,47 @@ class SeoService
     {
         $tags = '';
 
-        $tags .= '<title>' . e($seo['meta_title']) . '</title>' . "\n";
+        $tags .= '<title>'.e($seo['meta_title']).'</title>'."\n";
 
         if ($seo['meta_description']) {
-            $tags .= '<meta name="description" content="' . e($seo['meta_description']) . '">' . "\n";
+            $tags .= '<meta name="description" content="'.e($seo['meta_description']).'">'."\n";
         }
         if ($seo['meta_keywords']) {
-            $tags .= '<meta name="keywords" content="' . e($seo['meta_keywords']) . '">' . "\n";
+            $tags .= '<meta name="keywords" content="'.e($seo['meta_keywords']).'">'."\n";
         }
         if ($seo['robots']) {
-            $tags .= '<meta name="robots" content="' . e($seo['robots']) . '">' . "\n";
+            $tags .= '<meta name="robots" content="'.e($seo['robots']).'">'."\n";
         }
         if ($seo['canonical_url']) {
-            $tags .= '<link rel="canonical" href="' . e($seo['canonical_url']) . '">' . "\n";
+            $tags .= '<link rel="canonical" href="'.e($seo['canonical_url']).'">'."\n";
         }
 
-        $tags .= '<meta property="og:site_name" content="' . e(config('app.name')) . '">' . "\n";
-        $tags .= '<meta property="og:title" content="' . e($seo['og_title']) . '">' . "\n";
-        $tags .= '<meta property="og:type" content="' . e($seo['og_type']) . '">' . "\n";
-        $tags .= '<meta property="og:url" content="' . e(url()->current()) . '">' . "\n";
+        $tags .= '<meta property="og:site_name" content="'.e(config('app.name')).'">'."\n";
+        $tags .= '<meta property="og:title" content="'.e($seo['og_title']).'">'."\n";
+        $tags .= '<meta property="og:type" content="'.e($seo['og_type']).'">'."\n";
+        $tags .= '<meta property="og:url" content="'.e(url()->current()).'">'."\n";
         if ($seo['og_description']) {
-            $tags .= '<meta property="og:description" content="' . e($seo['og_description']) . '">' . "\n";
+            $tags .= '<meta property="og:description" content="'.e($seo['og_description']).'">'."\n";
         }
         if ($seo['og_image']) {
-            $tags .= '<meta property="og:image" content="' . e($seo['og_image']) . '">' . "\n";
-            $tags .= '<meta property="og:image:width" content="1200">' . "\n";
-            $tags .= '<meta property="og:image:height" content="630">' . "\n";
+            $tags .= '<meta property="og:image" content="'.e($seo['og_image']).'">'."\n";
+            $tags .= '<meta property="og:image:width" content="1200">'."\n";
+            $tags .= '<meta property="og:image:height" content="630">'."\n";
         }
 
-        $tags .= '<meta name="twitter:card" content="' . e($seo['twitter_card']) . '">' . "\n";
-        $tags .= '<meta name="twitter:title" content="' . e($seo['og_title']) . '">' . "\n";
+        $tags .= '<meta name="twitter:card" content="'.e($seo['twitter_card']).'">'."\n";
+        $tags .= '<meta name="twitter:title" content="'.e($seo['og_title']).'">'."\n";
         if ($seo['og_description']) {
-            $tags .= '<meta name="twitter:description" content="' . e($seo['og_description']) . '">' . "\n";
+            $tags .= '<meta name="twitter:description" content="'.e($seo['og_description']).'">'."\n";
         }
         if ($seo['og_image']) {
-            $tags .= '<meta name="twitter:image" content="' . e($seo['og_image']) . '">' . "\n";
+            $tags .= '<meta name="twitter:image" content="'.e($seo['og_image']).'">'."\n";
         }
 
         if ($seo['json_ld']) {
             $decoded = json_decode($seo['json_ld'], true);
             if (is_array($decoded)) {
-                $tags .= '<script type="application/ld+json">' . json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+                $tags .= '<script type="application/ld+json">'.json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).'</script>'."\n";
             }
         }
 

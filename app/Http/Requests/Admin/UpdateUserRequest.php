@@ -21,16 +21,16 @@ class UpdateUserRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email,' . $userId],
-            'mobile' => ['required', 'string', 'max:20', 'unique:users,mobile,' . $userId],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$userId],
+            'mobile' => ['required', 'string', 'max:20', 'unique:users,mobile,'.$userId],
             'dob' => ['required', 'date', 'before:today'],
-            'gender' => ['required', 'string', 'in:' . implode(',', array_column(Gender::cases(), 'value'))],
+            'gender' => ['required', 'string', 'in:'.implode(',', array_column(Gender::cases(), 'value'))],
             'school' => ['required', 'string', 'max:255'],
-            'designation' => ['required', 'string', 'in:' . implode(',', array_column(Designation::cases(), 'value'))],
-            'specialization' => ['nullable', 'string', 'in:' . implode(',', array_column(Specialization::cases(), 'value'))],
+            'designation' => ['required', 'string', 'in:'.implode(',', array_column(Designation::cases(), 'value'))],
+            'specialization' => ['nullable', 'string', 'in:'.implode(',', array_column(Specialization::cases(), 'value'))],
             'bio' => ['nullable', 'string', 'max:500'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'status' => ['required', 'string', 'in:' . implode(',', array_column(UserStatus::cases(), 'value'))],
+            'status' => ['required', 'string', 'in:'.implode(',', array_column(UserStatus::cases(), 'value'))],
         ];
     }
 

@@ -43,6 +43,6 @@ class CreateAuditLogJob implements ShouldQueue
 
     public function tags(): array
     {
-        return ['audit-log', 'event:' . $this->event];
+        return ['audit-log', 'event:'.$this->event];
     }
 }

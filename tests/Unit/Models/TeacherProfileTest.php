@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\TeacherProfile;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class TeacherProfileTest extends TestCase
@@ -47,7 +48,7 @@ class TeacherProfileTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $profile = TeacherProfile::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $profile->user());
+        $this->assertInstanceOf(BelongsTo::class, $profile->user());
     }
 
     public function test_user_relationship_returns_owner_user(): void

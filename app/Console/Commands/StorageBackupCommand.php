@@ -26,14 +26,16 @@ class StorageBackupCommand extends Command
         $sourcePath = Storage::disk($source)->path('');
         $tempFile = storage_path("app/temp_{$filename}");
 
-        if (!class_exists('ZipArchive')) {
+        if (! class_exists('ZipArchive')) {
             $this->error('ZipArchive extension is required for storage backup');
+
             return Command::FAILURE;
         }
 
-        $zip = new \ZipArchive();
+        $zip = new \ZipArchive;
         if ($zip->open($tempFile, \ZipArchive::CREATE) !== true) {
             $this->error('Failed to create zip archive');
+
             return Command::FAILURE;
         }
 
@@ -53,6 +55,7 @@ class StorageBackupCommand extends Command
         if ($count === 0) {
             $this->warn('No files found to backup');
             unlink($tempFile);
+
             return Command::SUCCESS;
         }
 
@@ -61,7 +64,7 @@ class StorageBackupCommand extends Command
         unlink($tempFile);
 
         $size = Storage::disk($disk)->size($backupPath);
-        $this->info("Backup saved: {$backupPath} ({$count} files, " . $this->formatBytes($size) . ")");
+        $this->info("Backup saved: {$backupPath} ({$count} files, ".$this->formatBytes($size).')');
 
         return Command::SUCCESS;
     }
@@ -74,6 +77,7 @@ class StorageBackupCommand extends Command
             $bytes /= 1024;
             $i++;
         }
-        return round($bytes, 2) . ' ' . $units[$i];
+
+        return round($bytes, 2).' '.$units[$i];
     }
 }

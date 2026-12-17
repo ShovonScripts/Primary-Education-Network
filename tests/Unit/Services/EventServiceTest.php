@@ -3,11 +3,11 @@
 namespace Tests\Unit\Services;
 
 use App\Enums\EventStatus;
+use App\Events\EventCancelled;
 use App\Events\EventCreated;
-use App\Events\EventPublished;
 use App\Events\EventParticipantRegistered;
 use App\Events\EventParticipantUnregistered;
-use App\Events\EventCancelled;
+use App\Events\EventPublished;
 use App\Services\EventService;
 use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
@@ -15,7 +15,9 @@ use Tests\TestCase;
 class EventServiceTest extends TestCase
 {
     protected EventService $service;
+
     protected $member;
+
     protected $admin;
 
     protected function setUp(): void

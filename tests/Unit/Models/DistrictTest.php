@@ -6,6 +6,8 @@ use App\Models\District;
 use App\Models\Division;
 use App\Models\Upazila;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class DistrictTest extends TestCase
@@ -19,7 +21,7 @@ class DistrictTest extends TestCase
     public function test_division_relationship_returns_belongs_to(): void
     {
         $district = District::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $district->division());
+        $this->assertInstanceOf(BelongsTo::class, $district->division());
     }
 
     public function test_division_relationship_returns_parent_division(): void
@@ -33,7 +35,7 @@ class DistrictTest extends TestCase
     public function test_upazilas_relationship_returns_has_many(): void
     {
         $district = District::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $district->upazilas());
+        $this->assertInstanceOf(HasMany::class, $district->upazilas());
     }
 
     public function test_upazilas_relationship_returns_upazila_collection(): void

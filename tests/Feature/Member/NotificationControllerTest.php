@@ -4,7 +4,7 @@ namespace Tests\Feature\Member;
 
 use App\Models\NotificationPreference;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Notifications\TestNotification;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -31,8 +31,8 @@ class NotificationControllerTest extends TestCase
     public function test_notifications_index_shows_user_notifications(): void
     {
         $member = $this->loginAsMember();
-        
-        $member->notify(new \App\Notifications\TestNotification('Test notification'));
+
+        $member->notify(new TestNotification('Test notification'));
 
         $response = $this->get(route('member.notifications'));
 
@@ -45,8 +45,8 @@ class NotificationControllerTest extends TestCase
     public function test_notifications_index_shows_unread_count(): void
     {
         $member = $this->loginAsMember();
-        
-        $member->notify(new \App\Notifications\TestNotification('Test notification'));
+
+        $member->notify(new TestNotification('Test notification'));
 
         $response = $this->get(route('member.notifications'));
 
@@ -59,7 +59,7 @@ class NotificationControllerTest extends TestCase
     {
         $member = $this->loginAsMember();
         $notificationId = (string) Str::uuid();
-        
+
         \DB::table('notifications')->insert([
             'id' => $notificationId,
             'type' => 'test_notification',
@@ -80,7 +80,7 @@ class NotificationControllerTest extends TestCase
     {
         $member = $this->loginAsMember();
         $notificationId = (string) Str::uuid();
-        
+
         \DB::table('notifications')->insert([
             'id' => $notificationId,
             'type' => 'test_notification',
@@ -100,7 +100,7 @@ class NotificationControllerTest extends TestCase
     public function test_member_can_mark_all_notifications_as_read(): void
     {
         $member = $this->loginAsMember();
-        
+
         \DB::table('notifications')->insert([
             'id' => (string) Str::uuid(),
             'type' => 'test_notification',
@@ -129,7 +129,7 @@ class NotificationControllerTest extends TestCase
     public function test_member_can_mark_all_notifications_as_read_json(): void
     {
         $member = $this->loginAsMember();
-        
+
         \DB::table('notifications')->insert([
             'id' => (string) Str::uuid(),
             'type' => 'test_notification',
@@ -150,7 +150,7 @@ class NotificationControllerTest extends TestCase
         $member = $this->loginAsMember();
         $otherUser = User::factory()->create();
         $notificationId = (string) Str::uuid();
-        
+
         \DB::table('notifications')->insert([
             'id' => $notificationId,
             'type' => 'test_notification',
@@ -244,7 +244,7 @@ class NotificationControllerTest extends TestCase
     public function test_update_preferences_updates_existing_preferences(): void
     {
         $member = $this->loginAsMember();
-        
+
         NotificationPreference::create([
             'user_id' => $member->id,
             'opinion_approved' => false,

@@ -46,7 +46,7 @@ class AuditLogModelTest extends TestCase
     public function test_audit_log_morphs_to_auditable(): void
     {
         $user = $this->createMember();
-        $opinion = \App\Models\Opinion::factory()->create(['user_id' => $user->id]);
+        $opinion = Opinion::factory()->create(['user_id' => $user->id]);
         $log = AuditLog::create([
             'user_id' => $user->id,
             'event' => 'opinion.created',

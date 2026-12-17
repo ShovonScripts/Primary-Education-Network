@@ -6,8 +6,8 @@ use App\Models\NotificationPreference;
 use App\Models\Opinion;
 use App\Notifications\ArticleApprovedNotification;
 use App\Services\NotificationService;
-use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class NotificationServiceTest extends TestCase
@@ -39,7 +39,7 @@ class NotificationServiceTest extends TestCase
         Notification::fake();
 
         $member = $this->createMember();
-        $opinion = \App\Models\Opinion::factory()->create(['user_id' => $member->id]);
+        $opinion = Opinion::factory()->create(['user_id' => $member->id]);
 
         $this->service->send($member, 'opinion_approved', ['opinion' => $opinion]);
 
@@ -55,7 +55,7 @@ class NotificationServiceTest extends TestCase
         $prefs = NotificationPreference::getDefaults($member->id);
         $prefs->update(['opinion_approved' => false]);
 
-        $opinion = \App\Models\Opinion::factory()->create(['user_id' => $member->id]);
+        $opinion = Opinion::factory()->create(['user_id' => $member->id]);
 
         $this->service->send($member, 'opinion_approved', ['opinion' => $opinion]);
 
@@ -66,7 +66,7 @@ class NotificationServiceTest extends TestCase
     {
         $member = $this->createMember();
         $notification = $member->notifications()->create([
-            'id' => \Illuminate\Support\Str::uuid(),
+            'id' => Str::uuid(),
             'type' => ArticleApprovedNotification::class,
             'data' => ['title' => 'Test'],
         ]);
@@ -83,13 +83,13 @@ class NotificationServiceTest extends TestCase
         $member = $this->createMember();
 
         $member->notifications()->create([
-            'id' => \Illuminate\Support\Str::uuid(),
+            'id' => Str::uuid(),
             'type' => ArticleApprovedNotification::class,
             'data' => ['title' => 'Test 1'],
         ]);
 
         $member->notifications()->create([
-            'id' => \Illuminate\Support\Str::uuid(),
+            'id' => Str::uuid(),
             'type' => ArticleApprovedNotification::class,
             'data' => ['title' => 'Test 2'],
         ]);
@@ -108,7 +108,7 @@ class NotificationServiceTest extends TestCase
         $this->assertEquals(0, $this->service->getUnreadCount($member));
 
         $member->notifications()->create([
-            'id' => \Illuminate\Support\Str::uuid(),
+            'id' => Str::uuid(),
             'type' => ArticleApprovedNotification::class,
             'data' => ['title' => 'Test'],
         ]);

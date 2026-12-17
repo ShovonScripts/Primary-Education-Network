@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ActivityType;
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class ActivityController extends Controller
 
         $activities = $query->paginate(30)->withQueryString();
 
-        $types = \App\Enums\ActivityType::cases();
+        $types = ActivityType::cases();
 
         $stats = [
             'total' => Activity::count(),

@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Exception;
+use Illuminate\Http\RedirectResponse;
 
 class UserRejectedException extends Exception
 {
@@ -14,7 +15,7 @@ class UserRejectedException extends Exception
         parent::__construct($message);
     }
 
-    public function render(): \Illuminate\Http\RedirectResponse
+    public function render(): RedirectResponse
     {
         return redirect()->route('login')->withErrors([
             'email' => $this->getMessage(),

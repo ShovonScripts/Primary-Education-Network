@@ -9,6 +9,7 @@ use Tests\TestCase;
 class UserPolicyTest extends TestCase
 {
     private User $admin;
+
     private User $member;
 
     protected function setUp(): void

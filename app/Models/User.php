@@ -156,7 +156,7 @@ class User extends Authenticatable
     {
         $roleNames = is_array($roles) ? $roles : [$roles];
         foreach ($roleNames as $name) {
-            $role = \App\Models\Role::where('name', $name)->first();
+            $role = Role::where('name', $name)->first();
             if ($role) {
                 $this->roles()->syncWithoutDetaching([$role->id]);
             }

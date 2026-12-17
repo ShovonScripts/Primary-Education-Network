@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ResourceDownload extends Model
 {
     use HasFactory;
+
     protected $table = 'resource_downloads';
 
     protected $fillable = [

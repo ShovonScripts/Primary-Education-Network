@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Member;
 
 use App\Enums\EventRegistrationStatus;
-use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Event\RegisterEventRequest;
 use App\Http\Requests\Event\StoreEventRequest;
@@ -82,6 +81,7 @@ class EventController extends Controller
             if ($request->wantsJson()) {
                 return response()->json(['message' => $e->getMessage()], 422);
             }
+
             return back()->with('error', $e->getMessage());
         }
 
@@ -101,6 +101,7 @@ class EventController extends Controller
             if ($request->wantsJson()) {
                 return response()->json(['message' => $e->getMessage()], 422);
             }
+
             return back()->with('error', $e->getMessage());
         }
 

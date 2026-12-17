@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\HealthCheckController;
+use App\Http\Resources\V1\UserResource;
 use App\Models\District;
 use App\Models\Division;
-use App\Models\Upazila;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
@@ -51,5 +52,5 @@ Route::middleware('throttle:60,1')->group(function () {
 */
 
 Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
-    Route::get('/user', fn (\Illuminate\Http\Request $request) => new \App\Http\Resources\V1\UserResource($request->user()));
+    Route::get('/user', fn (Request $request) => new UserResource($request->user()));
 });

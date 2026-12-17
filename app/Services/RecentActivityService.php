@@ -61,8 +61,8 @@ class RecentActivityService
             'icon' => $this->iconSvg($activity->type?->value ?? ''),
             'color' => $color,
             'text' => $subjectLabel
-                ? '<strong>' . e($activity->type?->label() ?? '') . '</strong> &mdash; ' . e($subjectLabel)
-                : '<strong>' . e($activity->type?->label() ?? '') . '</strong>',
+                ? '<strong>'.e($activity->type?->label() ?? '').'</strong> &mdash; '.e($subjectLabel)
+                : '<strong>'.e($activity->type?->label() ?? '').'</strong>',
             'time' => $activity->created_at->diffForHumans(),
             'timestamp' => $activity->created_at,
         ];
@@ -95,7 +95,7 @@ class RecentActivityService
         return [
             'icon' => $this->iconSvg('status_changed'),
             'color' => $color,
-            'text' => '<strong>' . e($label) . '</strong> &mdash; ' . e($title),
+            'text' => '<strong>'.e($label).'</strong> &mdash; '.e($title),
             'time' => $history->created_at->diffForHumans(),
             'timestamp' => $history->created_at,
         ];

@@ -9,6 +9,7 @@ class PageSettingService
 {
     /** @var array<string, PageSetting|null> */
     private array $memo = [];
+
     public static array $pageKeys = [
         'home' => 'Home',
         'about' => 'About',
@@ -48,30 +49,35 @@ class PageSettingService
     public function heroTitle(string $pageKey, ?string $default = null): ?string
     {
         $settings = $this->get($pageKey);
+
         return $settings?->hero_title ?: $default;
     }
 
     public function heroSubtitle(string $pageKey, ?string $default = null): ?string
     {
         $settings = $this->get($pageKey);
+
         return $settings?->hero_subtitle ?: $default;
     }
 
     public function heroDescription(string $pageKey, ?string $default = null): ?string
     {
         $settings = $this->get($pageKey);
+
         return $settings?->hero_description ?: $default;
     }
 
     public function showHero(string $pageKey, bool $default = true): bool
     {
         $settings = $this->get($pageKey);
+
         return $settings?->show_hero ?? $default;
     }
 
     public function sections(string $pageKey): array
     {
         $settings = $this->get($pageKey);
+
         return $settings?->sections ?? [];
     }
 

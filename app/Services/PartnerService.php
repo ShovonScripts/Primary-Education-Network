@@ -30,6 +30,7 @@ class PartnerService
         }
 
         $partner->update($data);
+
         return $partner->fresh();
     }
 

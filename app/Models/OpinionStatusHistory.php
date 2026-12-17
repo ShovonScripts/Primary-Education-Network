@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OpinionStatusHistory extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'opinion_id',
         'user_id',

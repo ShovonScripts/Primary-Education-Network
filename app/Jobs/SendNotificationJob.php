@@ -27,6 +27,6 @@ class SendNotificationJob implements ShouldQueue
 
     public function tags(): array
     {
-        return ['notification', 'user:' . $this->user->id, 'type:' . $this->type];
+        return ['notification', 'user:'.$this->user->id, 'type:'.$this->type];
     }
 }

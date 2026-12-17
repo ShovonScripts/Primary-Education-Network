@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\AuditLog;
+use App\Models\Opinion;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -15,7 +16,7 @@ class AuditLogFactory extends Factory
         return [
             'user_id' => User::factory(),
             'event' => fake()->randomElement(['created', 'updated', 'deleted']),
-            'auditable_type' => fake()->randomElement([\App\Models\Opinion::class, \App\Models\User::class]),
+            'auditable_type' => fake()->randomElement([Opinion::class, User::class]),
             'auditable_id' => fake()->numberBetween(1, 100),
             'old_values' => ['name' => fake()->name()],
             'new_values' => ['name' => fake()->name()],

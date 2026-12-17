@@ -62,7 +62,7 @@ class EventPolicy
 
     public function register(User $user, Event $event): bool
     {
-        if (!$user->isActive()) {
+        if (! $user->isActive()) {
             return false;
         }
 

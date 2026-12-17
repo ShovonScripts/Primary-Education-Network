@@ -44,13 +44,13 @@ class NotificationService
     {
         $config = $this->typeMap[$type] ?? null;
 
-        if (!$config) {
+        if (! $config) {
             return;
         }
 
         $prefs = NotificationPreference::getDefaults($user->id);
 
-        if (!$prefs->isAllowed($config['preference'])) {
+        if (! $prefs->isAllowed($config['preference'])) {
             return;
         }
 

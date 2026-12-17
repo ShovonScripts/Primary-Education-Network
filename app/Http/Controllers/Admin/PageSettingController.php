@@ -42,8 +42,6 @@ class PageSettingController extends Controller
             'hero_subtitle' => ['nullable', 'string', 'max:500'],
             'hero_description' => ['nullable', 'string', 'max:1000'],
 
-
-
             'sections' => ['nullable', 'array'],
             'is_active' => ['nullable', 'boolean'],
         ]);
@@ -63,7 +61,7 @@ class PageSettingController extends Controller
                     $sections[$key]['date'] = $section['date'] ?? null;
                     $sections[$key]['designation'] = $section['designation'] ?? null;
 
-                    $removeImage = !empty($section['remove_image']);
+                    $removeImage = ! empty($section['remove_image']);
                     $hasNewImage = $request->hasFile("sections.$key.image");
 
                     if ($removeImage) {
@@ -106,15 +104,15 @@ class PageSettingController extends Controller
                     $sections[$key]['button_url'] = $section['button_url'] ?? null;
                     $sections[$key]['button_secondary'] = $section['button_secondary'] ?? null;
 
-                    $removeImage = !empty($section['remove_image']);
-                    $hasNewImage = $request->hasFile("sections.featured.image");
+                    $removeImage = ! empty($section['remove_image']);
+                    $hasNewImage = $request->hasFile('sections.featured.image');
 
                     if ($removeImage) {
                         $sections[$key]['image'] = null;
                     }
 
                     if ($hasNewImage) {
-                        $file = $request->file("sections.featured.image");
+                        $file = $request->file('sections.featured.image');
                         if ($file->isValid()) {
                             $path = $file->store('featured-activities', 'public');
                             $sections[$key]['image'] = Storage::url($path);
@@ -249,7 +247,7 @@ class PageSettingController extends Controller
                                 }
                             }
 
-                            if (!empty($item['remove_logo'])) {
+                            if (! empty($item['remove_logo'])) {
                                 $partnerItem['logo'] = null;
                             }
 
@@ -341,8 +339,8 @@ class PageSettingController extends Controller
                     $path = $file->store('hero-slides', 'public');
                     $slides[] = [
                         'image' => Storage::url($path),
-                        'link' => $request->input('new_slide_link.' . $i, ''),
-                        'alt' => $request->input('new_slide_alt.' . $i, ''),
+                        'link' => $request->input('new_slide_link.'.$i, ''),
+                        'alt' => $request->input('new_slide_alt.'.$i, ''),
                     ];
                 }
             }

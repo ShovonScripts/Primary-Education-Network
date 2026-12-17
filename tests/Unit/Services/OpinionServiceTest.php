@@ -4,7 +4,6 @@ namespace Tests\Unit\Services;
 
 use App\Enums\OpinionStatus;
 use App\Events\OpinionSubmitted;
-use App\Models\Opinion;
 use App\Models\OpinionCategory;
 use App\Services\OpinionService;
 use Illuminate\Support\Facades\Event;
@@ -13,6 +12,7 @@ use Tests\TestCase;
 class OpinionServiceTest extends TestCase
 {
     protected OpinionService $service;
+
     protected $member;
 
     protected function setUp(): void

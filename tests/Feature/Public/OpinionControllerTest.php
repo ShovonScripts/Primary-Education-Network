@@ -5,8 +5,6 @@ namespace Tests\Feature\Public;
 use App\Enums\OpinionStatus;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
-use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class OpinionControllerTest extends TestCase
@@ -120,5 +118,4 @@ class OpinionControllerTest extends TestCase
 
         $response->assertStatus(200);
     }
-
 }

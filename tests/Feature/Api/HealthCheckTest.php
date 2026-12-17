@@ -40,7 +40,7 @@ class HealthCheckTest extends TestCase
         $member = $this->createMember();
         $token = $member->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/user');
 
         $response->assertOk();
@@ -54,7 +54,7 @@ class HealthCheckTest extends TestCase
         $response->assertOk();
 
         $divisions = $response->json();
-        if (!empty($divisions)) {
+        if (! empty($divisions)) {
             $divisionId = $divisions[0]['id'];
             $response = $this->getJson("/api/divisions/{$divisionId}/districts");
             $response->assertOk();

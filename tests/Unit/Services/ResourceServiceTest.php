@@ -2,10 +2,11 @@
 
 namespace Tests\Unit\Services;
 
-use App\Events\ResourceUploaded;
-use App\Events\ResourcePublished;
 use App\Events\ResourceDownloaded;
+use App\Events\ResourcePublished;
+use App\Events\ResourceUploaded;
 use App\Models\Resource;
+use App\Models\ResourceCategory;
 use App\Models\ResourceDownload;
 use App\Services\ResourceService;
 use Illuminate\Support\Facades\Event;
@@ -15,7 +16,9 @@ use Tests\TestCase;
 class ResourceServiceTest extends TestCase
 {
     protected ResourceService $service;
+
     protected $member;
+
     protected $admin;
 
     protected function setUp(): void
@@ -34,7 +37,7 @@ class ResourceServiceTest extends TestCase
         $resource = $this->service->upload($this->member, [
             'title' => 'Test Resource',
             'description' => 'Test description',
-            'category_id' => \App\Models\ResourceCategory::first()->id,
+            'category_id' => ResourceCategory::first()->id,
             'resource_type' => 'pdf',
             'file_size' => 1000,
         ]);

@@ -18,7 +18,7 @@ class ProfileCompletionServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new ProfileCompletionService();
+        $this->service = new ProfileCompletionService;
     }
 
     protected function createMinimalUser(): User

@@ -5,10 +5,6 @@ namespace Tests\Feature\Public;
 use App\Enums\ResourceType;
 use App\Models\Resource;
 use App\Models\ResourceCategory;
-use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ResourceControllerTest extends TestCase
@@ -165,5 +161,4 @@ class ResourceControllerTest extends TestCase
 
         $response->assertStatus(200);
     }
-
 }

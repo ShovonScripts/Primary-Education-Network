@@ -4,6 +4,9 @@ namespace Tests\Unit\Models;
 
 use App\Models\Resource;
 use App\Models\ResourceDownload;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class ResourceDownloadTest extends TestCase
@@ -17,13 +20,13 @@ class ResourceDownloadTest extends TestCase
     public function test_downloaded_at_cast_returns_carbon_instance(): void
     {
         $download = ResourceDownload::factory()->create(['downloaded_at' => now()]);
-        $this->assertInstanceOf(\Carbon\Carbon::class, $download->downloaded_at);
+        $this->assertInstanceOf(Carbon::class, $download->downloaded_at);
     }
 
     public function test_resource_relationship_returns_belongs_to(): void
     {
         $download = ResourceDownload::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $download->resource());
+        $this->assertInstanceOf(BelongsTo::class, $download->resource());
     }
 
     public function test_resource_relationship_returns_parent_resource(): void
@@ -37,14 +40,14 @@ class ResourceDownloadTest extends TestCase
     public function test_user_relationship_returns_belongs_to(): void
     {
         $download = ResourceDownload::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $download->user());
+        $this->assertInstanceOf(BelongsTo::class, $download->user());
     }
 
     public function test_user_relationship_returns_downloader_user(): void
     {
         $member = $this->createMember();
         $download = ResourceDownload::factory()->create(['user_id' => $member->id]);
-        $this->assertInstanceOf(\App\Models\User::class, $download->user);
+        $this->assertInstanceOf(User::class, $download->user);
         $this->assertEquals($member->id, $download->user->id);
     }
 }

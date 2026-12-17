@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Opinion;
-use App\Models\Event;
-use App\Models\Resource;
-use App\Models\ContactMessage;
-use App\Enums\UserStatus;
-use App\Enums\OpinionStatus;
 use App\Enums\EventStatus;
+use App\Enums\OpinionStatus;
+use App\Enums\UserStatus;
+use App\Http\Controllers\Controller;
+use App\Models\ContactMessage;
+use App\Models\Event;
+use App\Models\Opinion;
+use App\Models\Resource;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller

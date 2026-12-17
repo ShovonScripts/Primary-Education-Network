@@ -13,7 +13,7 @@ class EnsureApproved
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login');
         }
 
@@ -25,6 +25,7 @@ class EnsureApproved
 
         if ($user->status === UserStatus::Suspended) {
             auth()->logout();
+
             return redirect()->route('login')->withErrors([
                 'email' => __('Your account has been suspended. Contact an administrator for details.'),
             ]);
@@ -32,6 +33,7 @@ class EnsureApproved
 
         if ($user->status === UserStatus::Rejected) {
             auth()->logout();
+
             return redirect()->route('login')->withErrors([
                 'email' => __('Your account has been rejected. Contact an administrator for details.'),
             ]);

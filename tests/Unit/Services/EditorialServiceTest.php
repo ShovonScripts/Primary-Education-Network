@@ -4,8 +4,8 @@ namespace Tests\Unit\Services;
 
 use App\Enums\OpinionStatus;
 use App\Events\ArticleApproved;
-use App\Events\ArticleRejected;
 use App\Events\ArticlePublished;
+use App\Events\ArticleRejected;
 use App\Events\RevisionRequested;
 use App\Models\Opinion;
 use App\Services\EditorialService;
@@ -15,7 +15,9 @@ use Tests\TestCase;
 class EditorialServiceTest extends TestCase
 {
     protected EditorialService $service;
+
     protected $admin;
+
     protected $editor;
 
     protected function setUp(): void

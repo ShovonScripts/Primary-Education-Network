@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Upazila extends Model
 {
     use HasFactory;
+
     protected $fillable = ['district_id', 'name', 'name_bn', 'slug'];
 
     public function district(): BelongsTo

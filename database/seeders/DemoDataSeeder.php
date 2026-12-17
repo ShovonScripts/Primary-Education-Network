@@ -5,12 +5,14 @@ namespace Database\Seeders;
 use App\Enums\Designation;
 use App\Enums\Gender;
 use App\Enums\OpinionStatus;
+use App\Models\District;
 use App\Models\Division;
 use App\Models\Event;
 use App\Models\Opinion;
 use App\Models\OpinionCategory;
 use App\Models\Role;
 use App\Models\TeacherProfile;
+use App\Models\Upazila;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -36,8 +38,8 @@ class DemoDataSeeder extends Seeder
         $dhaka = Division::where('slug', 'dhaka')->first();
 
         // Admin user
-        $adminDistrict = \App\Models\District::where('division_id', $dhaka->id)->first();
-        $adminUpazila = \App\Models\Upazila::where('district_id', $adminDistrict?->id)->first();
+        $adminDistrict = District::where('division_id', $dhaka->id)->first();
+        $adminUpazila = Upazila::where('district_id', $adminDistrict?->id)->first();
 
         $admin = User::factory()->create([
             'name' => 'প্রশাসক',
@@ -72,9 +74,9 @@ class DemoDataSeeder extends Seeder
         ];
 
         $categories = OpinionCategory::all();
-        $districts = \App\Models\District::where('division_id', $dhaka->id)->get();
+        $districts = District::where('division_id', $dhaka->id)->get();
 
-        $upazilas = \App\Models\Upazila::whereIn('district_id', $districts->pluck('id'))->get();
+        $upazilas = Upazila::whereIn('district_id', $districts->pluck('id'))->get();
 
         foreach ($teachers as $i => $teacherData) {
             $user = User::factory()->create([
@@ -129,7 +131,7 @@ class DemoDataSeeder extends Seeder
                 'category_id' => $category->id,
                 'title' => $data['title'],
                 'summary' => $data['summary'],
-                'content' => "<p>" . fake()->paragraph(15) . "</p><p>" . fake()->paragraph(20) . "</p><p>" . fake()->paragraph(18) . "</p><p>" . fake()->paragraph(22) . "</p>",
+                'content' => '<p>'.fake()->paragraph(15).'</p><p>'.fake()->paragraph(20).'</p><p>'.fake()->paragraph(18).'</p><p>'.fake()->paragraph(22).'</p>',
                 'reading_time' => rand(5, 12),
                 'view_count' => $status === OpinionStatus::Published ? rand(50, 1500) : 0,
                 'is_featured' => $i < 2,

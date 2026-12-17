@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Resource;
 use App\Models\ResourceCategory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class ResourceCategoryTest extends TestCase
@@ -31,7 +32,7 @@ class ResourceCategoryTest extends TestCase
     public function test_resources_relationship_returns_has_many(): void
     {
         $cat = ResourceCategory::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $cat->resources());
+        $this->assertInstanceOf(HasMany::class, $cat->resources());
     }
 
     public function test_resources_relationship_returns_resource_collection(): void

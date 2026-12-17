@@ -2,13 +2,13 @@
 
 namespace Tests\Unit\Services;
 
-use App\Enums\OpinionStatus;
 use App\Enums\ResourceType;
 use App\Models\Resource;
 use App\Models\ResourceCategory;
 use App\Models\ResourceDownload;
 use App\Services\PublicResourceService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
@@ -22,7 +22,7 @@ class PublicResourceServiceTest extends TestCase
     {
         parent::setUp();
         Cache::flush();
-        $this->service = new PublicResourceService();
+        $this->service = new PublicResourceService;
     }
 
     public function test_get_published_resources_returns_paginated_results(): void
@@ -115,7 +115,7 @@ class PublicResourceServiceTest extends TestCase
 
         $result = $this->service->getFeaturedResources(2);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
         $this->assertCount(2, $result);
     }
 
@@ -159,7 +159,7 @@ class PublicResourceServiceTest extends TestCase
 
         $result = $this->service->getPopularResources(3);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
         $this->assertCount(3, $result);
     }
 
@@ -190,7 +190,7 @@ class PublicResourceServiceTest extends TestCase
 
         $result = $this->service->getLatestResources(3);
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
         $this->assertCount(3, $result);
     }
 
@@ -217,7 +217,7 @@ class PublicResourceServiceTest extends TestCase
     {
         $result = $this->service->getCategoriesWithCounts();
 
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_categories_with_counts_includes_resources_count(): void

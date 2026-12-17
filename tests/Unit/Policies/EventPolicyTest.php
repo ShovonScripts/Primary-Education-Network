@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Policies;
 
-use App\Enums\EventStatus;
 use App\Models\Event;
 use App\Policies\EventPolicy;
 use Tests\TestCase;

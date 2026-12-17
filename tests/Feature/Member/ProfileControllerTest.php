@@ -2,11 +2,10 @@
 
 namespace Tests\Feature\Member;
 
-use App\Models\Division;
 use App\Models\District;
+use App\Models\Division;
 use App\Models\Upazila;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -26,7 +25,7 @@ class ProfileControllerTest extends TestCase
 
     public function test_guest_is_redirected_to_login_for_edit(): void
     {
-        $response = $this->get(route('member.profile')); 
+        $response = $this->get(route('member.profile'));
         $response->assertRedirect(route('login'));
     }
 
@@ -98,14 +97,14 @@ class ProfileControllerTest extends TestCase
     public function test_member_can_update_photo_replacing_old(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember([
             'photo' => 'photos/old-photo.jpg',
         ]);
         $division = Division::first();
         $district = District::where('division_id', $division->id)->first();
         $upazila = Upazila::where('district_id', $district->id)->first();
-        
+
         $newFile = UploadedFile::fake()->image('new-photo.jpg');
 
         $response = $this->post(route('member.profile.update'), [
@@ -223,7 +222,7 @@ class ProfileControllerTest extends TestCase
     public function test_update_validates_photo_is_image(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember();
         $file = UploadedFile::fake()->create('document.pdf', 100);
 
@@ -246,7 +245,7 @@ class ProfileControllerTest extends TestCase
     public function test_update_validates_photo_max_size(): void
     {
         Storage::fake('public');
-        
+
         $member = $this->loginAsMember();
         $file = UploadedFile::fake()->image('large-photo.jpg')->size(6000);
 

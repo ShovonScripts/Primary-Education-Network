@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class Event extends Model
 {
-    use HasFactory, SoftDeletes, \App\Models\Traits\HasSeo;
+    use \App\Models\Traits\HasSeo, HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
@@ -53,7 +53,7 @@ class Event extends Model
     {
         static::creating(function (Event $event) {
             if (empty($event->slug)) {
-                $event->slug = Str::slug($event->title) . '-' . Str::random(6);
+                $event->slug = Str::slug($event->title).'-'.Str::random(6);
             }
         });
     }

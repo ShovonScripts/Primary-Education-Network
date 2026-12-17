@@ -15,7 +15,7 @@ class HandleResourceDownloaded
         $resource = $event->resource;
         $user = $event->user;
 
-        if (!$user) {
+        if (! $user) {
             return;
         }
 

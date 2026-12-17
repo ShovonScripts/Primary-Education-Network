@@ -6,6 +6,7 @@ use App\Enums\ActivityType;
 use App\Events\ResourcePublished;
 use App\Models\Activity;
 use App\Models\AuditLog;
+use App\Models\User;
 use App\Notifications\ResourcePublishedNotification;
 use Illuminate\Support\Facades\Request;
 
@@ -40,7 +41,7 @@ class HandleResourcePublished
             'user_agent' => Request::userAgent(),
         ]);
 
-        $broadcastUsers = \App\Models\User::whereHas('notificationPreferences', fn ($q) => $q->where('resource_published', true))
+        $broadcastUsers = User::whereHas('notificationPreferences', fn ($q) => $q->where('resource_published', true))
             ->orWhereDoesntHave('notificationPreferences')
             ->get();
 

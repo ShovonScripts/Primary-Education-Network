@@ -21,9 +21,9 @@ class SeoController extends Controller
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->where('page_key', 'like', "%{$s}%")
-                  ->orWhere('meta_title', 'like', "%{$s}%")
-                  ->orWhere('meta_description', 'like', "%{$s}%")
-                  ->orWhere('og_title', 'like', "%{$s}%");
+                    ->orWhere('meta_title', 'like', "%{$s}%")
+                    ->orWhere('meta_description', 'like', "%{$s}%")
+                    ->orWhere('og_title', 'like', "%{$s}%");
             });
         }
 
@@ -96,7 +96,7 @@ class SeoController extends Controller
     public function update(Request $request, SeoMetadata $seo)
     {
         $validated = $request->validate([
-            'page_key' => ['nullable', 'string', 'max:100', 'unique:seo_metadata,page_key,' . $seo->id],
+            'page_key' => ['nullable', 'string', 'max:100', 'unique:seo_metadata,page_key,'.$seo->id],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
             'meta_keywords' => ['nullable', 'string', 'max:500'],

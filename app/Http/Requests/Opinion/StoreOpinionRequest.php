@@ -2,9 +2,7 @@
 
 namespace App\Http\Requests\Opinion;
 
-use App\Models\OpinionCategory;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreOpinionRequest extends FormRequest
 {

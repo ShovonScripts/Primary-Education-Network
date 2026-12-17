@@ -3,6 +3,7 @@
 namespace Tests\Feature\Resource;
 
 use App\Models\Resource;
+use App\Models\ResourceCategory;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
@@ -38,7 +39,7 @@ class ResourceWorkflowTest extends TestCase
         $response = $this->post(route('admin.resources.store'), [
             'title' => 'Test Resource',
             'description' => 'Test description',
-            'category_id' => \App\Models\ResourceCategory::first()->id,
+            'category_id' => ResourceCategory::first()->id,
             'resource_type' => 'pdf',
             'file' => $file,
             'author' => 'Test Author',

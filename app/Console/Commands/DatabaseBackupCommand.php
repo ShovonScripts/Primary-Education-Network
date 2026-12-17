@@ -18,10 +18,10 @@ class DatabaseBackupCommand extends Command
         $disk = $this->option('disk');
         $compress = $this->option('compress');
         $timestamp = now()->format('Y-m-d_H-i-s');
-        $filename = "db_backup_{$timestamp}.sql" . ($compress ? '.gz' : '');
+        $filename = "db_backup_{$timestamp}.sql".($compress ? '.gz' : '');
         $backupPath = "backups/database/{$filename}";
 
-        $this->info("Creating database backup...");
+        $this->info('Creating database backup...');
 
         $db = config('database.connections.mysql');
         $host = $db['host'];
@@ -37,13 +37,13 @@ class DatabaseBackupCommand extends Command
             escapeshellarg($host),
             escapeshellarg($port),
             escapeshellarg($username),
-            $password ? '--password=' . escapeshellarg($password) : '',
+            $password ? '--password='.escapeshellarg($password) : '',
             escapeshellarg($database),
             escapeshellarg($tempFile)
         );
 
         if ($compress) {
-            $command .= ' && gzip ' . escapeshellarg($tempFile);
+            $command .= ' && gzip '.escapeshellarg($tempFile);
             $tempFile .= '.gz';
         }
 
@@ -52,7 +52,8 @@ class DatabaseBackupCommand extends Command
         exec($command, $output, $exitCode);
 
         if ($exitCode !== 0) {
-            $this->error('Backup failed: ' . implode("\n", $output));
+            $this->error('Backup failed: '.implode("\n", $output));
+
             return Command::FAILURE;
         }
 
@@ -61,7 +62,7 @@ class DatabaseBackupCommand extends Command
         unlink($tempFile);
 
         $size = Storage::disk($disk)->size($backupPath);
-        $this->info("Backup saved: {$backupPath} (" . $this->formatBytes($size) . ")");
+        $this->info("Backup saved: {$backupPath} (".$this->formatBytes($size).')');
 
         return Command::SUCCESS;
     }
@@ -74,6 +75,7 @@ class DatabaseBackupCommand extends Command
             $bytes /= 1024;
             $i++;
         }
-        return round($bytes, 2) . ' ' . $units[$i];
+
+        return round($bytes, 2).' '.$units[$i];
     }
 }

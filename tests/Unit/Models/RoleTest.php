@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Permission;
 use App\Models\Role;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Tests\TestCase;
 
 class RoleTest extends TestCase
@@ -29,7 +30,7 @@ class RoleTest extends TestCase
     public function test_permissions_relationship_returns_belongs_to_many(): void
     {
         $role = Role::factory()->create();
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsToMany::class, $role->permissions());
+        $this->assertInstanceOf(BelongsToMany::class, $role->permissions());
     }
 
     public function test_permissions_relationship_returns_attached_permissions(): void

@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Opinion;
-use App\Models\Event;
-use App\Enums\UserStatus;
 use App\Enums\OpinionStatus;
-use App\Enums\EventStatus;
+use App\Enums\UserStatus;
+use App\Http\Controllers\Controller;
+use App\Models\Event;
+use App\Models\Opinion;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller

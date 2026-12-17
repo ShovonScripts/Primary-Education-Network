@@ -38,6 +38,6 @@ class ProcessActivityJob implements ShouldQueue
 
     public function tags(): array
     {
-        return ['activity', 'type:' . $this->type->value];
+        return ['activity', 'type:'.$this->type->value];
     }
 }

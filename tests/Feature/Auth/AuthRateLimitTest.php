@@ -46,7 +46,7 @@ class AuthRateLimitTest extends TestCase
         for ($i = 0; $i < 4; $i++) {
             $response = $this->postJson(route('register'), array_merge($payload, [
                 'email' => "ratelimit-{$i}@example.com",
-                'mobile' => '017' . str_pad((string)(12345678 + $i), 8, '0'),
+                'mobile' => '017'.str_pad((string) (12345678 + $i), 8, '0'),
             ]));
         }
 

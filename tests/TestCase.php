@@ -3,8 +3,8 @@
 namespace Tests;
 
 use App\Models\User;
-use Database\Seeders\DivisionSeeder;
 use Database\Seeders\DistrictSeeder;
+use Database\Seeders\DivisionSeeder;
 use Database\Seeders\OpinionCategorySeeder;
 use Database\Seeders\ResourceCategorySeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -83,7 +83,7 @@ abstract class TestCase extends BaseTestCase
     protected function assertForbidden(): void
     {
         $this->assertTrue(in_array($this->response->status(), [403, 404]),
-            'Expected 403/403 but got ' . $this->response->status()
+            'Expected 403/403 but got '.$this->response->status()
         );
     }
 }

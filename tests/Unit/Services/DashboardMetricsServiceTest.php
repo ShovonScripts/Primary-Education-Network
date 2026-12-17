@@ -4,7 +4,6 @@ namespace Tests\Unit\Services;
 
 use App\Enums\OpinionStatus;
 use App\Models\Opinion;
-use App\Models\User;
 use App\Services\DashboardMetricsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -20,7 +19,7 @@ class DashboardMetricsServiceTest extends TestCase
     {
         parent::setUp();
         Cache::flush();
-        $this->service = new DashboardMetricsService();
+        $this->service = new DashboardMetricsService;
     }
 
     public function test_returns_correct_structure(): void
