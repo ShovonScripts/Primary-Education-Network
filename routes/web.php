@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\OpinionController as AdminOpinionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Public\SearchController as PublicSearchController;
+use App\Http\Controllers\Public\ContactController as PublicContactController;
 use App\Http\Controllers\Public\EventController as PublicEventController;
 use App\Http\Controllers\Public\ResourceController as PublicResourceController;
 use App\Http\Controllers\PublicOpinionController;
@@ -136,6 +137,9 @@ Route::get('/contact', function () {
     $pageSetting = app(\App\Services\PageSettingService::class)->get('contact');
     return view('public.contact', compact('pageSetting'));
 })->name('contact');
+Route::post('/contact', [PublicContactController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('contact.store');
 
 Route::get('/events', [PublicEventController::class, 'index'])->name('events');
 Route::get('/events/{event}', [PublicEventController::class, 'show'])->name('events.show');

@@ -20,7 +20,7 @@
     <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight max-w-4xl">
       {{ $pageSetting?->hero_title ?? __('যোগাযোগ করুন') }}
     </h1>
-    <p class="mt-4 text-lg text-white/60 max-w-2xl">
+    <p class="mt-4 text-lg text-deep-green-100/85 max-w-2xl">
       {{ $pageSetting?->hero_description ?? __('প্রাথমিক শিক্ষা নেটওয়ার্ক সম্পর্কে জানতে, অংশ নিতে বা সহযোগিতা করতে আজই আমাদের সাথে যোগাযোগ করুন।') }}
     </p>
     <div class="mt-8">
@@ -93,48 +93,62 @@
           title="{{ $sections['form']['heading'] ?? __('আমাদের একটি বার্তা দিন') }}"
           description="{{ $sections['form']['description'] ?? __('নিচের ফর্মটি পূরণ করে আমাদের জানান আপনার প্রয়োজন, প্রশ্ন বা মতামত। আমরা দ্রুত উত্তর দেব।') }}" />
 
-        <form action="#" method="POST" class="mt-8 space-y-5">
+        @if(session('success'))
+          <div class="mt-6 rounded-radius-xl bg-success-50 border border-success-200 text-success-800 px-5 py-4 text-body-sm font-medium" role="status">
+            {{ session('success') }}
+          </div>
+        @endif
+
+        <form action="{{ route('contact.store') }}" method="POST" class="mt-8 space-y-5">
           @csrf
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="name" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('আপনার নাম') }} <span class="text-error-500">*</span></label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="{{ __('আপনার পুরো নাম') }}" required>
+              <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-input @error('name') border-error-500 @enderror" placeholder="{{ __('আপনার পুরো নাম') }}" required>
+              @error('name')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
             </div>
             <div>
               <label for="email" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Email Address') }} <span class="text-error-500">*</span></label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="{{ __('you@example.com') }}" required>
+              <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-input @error('email') border-error-500 @enderror" placeholder="{{ __('you@example.com') }}" required>
+              @error('email')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="mobile" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Mobile Number') }}</label>
-              <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="{{ __('+৮৮০ ১XXX XXX XXX') }}">
+              <input type="tel" id="mobile" name="mobile" value="{{ old('mobile') }}" class="form-input @error('mobile') border-error-500 @enderror" placeholder="{{ __('+৮৮০ ১XXX XXX XXX') }}">
+              @error('mobile')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
             </div>
             <div>
               <label for="subject" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('বিষয়') }} <span class="text-error-500">*</span></label>
-              <select id="subject" name="subject" class="form-input" required>
+              <select id="subject" name="subject" class="form-input @error('subject') border-error-500 @enderror" required>
                 <option value="">{{ __('বিষয় নির্বাচন করুন') }}</option>
-                <option value="membership">{{ __('সদস্যতা সম্পর্কে') }}</option>
-                <option value="training">{{ __('প্রশিক্ষণ সম্পর্কে') }}</option>
-                <option value="partnership">{{ __('অংশীদারিত্ব') }}</option>
-                <option value="volunteer">{{ __('স্বেচ্ছাসেবক') }}</option>
-                <option value="feedback">{{ __('মতামত ও পরামর্শ') }}</option>
-                <option value="other">{{ __('Other') }}</option>
+                <option value="membership" @selected(old('subject') === 'membership')>{{ __('সদস্যতা সম্পর্কে') }}</option>
+                <option value="training" @selected(old('subject') === 'training')>{{ __('প্রশিক্ষণ সম্পর্কে') }}</option>
+                <option value="partnership" @selected(old('subject') === 'partnership')>{{ __('অংশীদারিত্ব') }}</option>
+                <option value="volunteer" @selected(old('subject') === 'volunteer')>{{ __('স্বেচ্ছাসেবক') }}</option>
+                <option value="feedback" @selected(old('subject') === 'feedback')>{{ __('মতামত ও পরামর্শ') }}</option>
+                <option value="other" @selected(old('subject') === 'other')>{{ __('Other') }}</option>
               </select>
+              @error('subject')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
             </div>
           </div>
 
           <div>
             <label for="message" class="block text-body-sm font-medium text-text-primary mb-1.5">{{ __('Messages') }} <span class="text-error-500">*</span></label>
-            <textarea id="message" name="message" rows="5" class="form-input" placeholder="{{ __('আপনার বার্তা লিখুন...') }}" required></textarea>
+            <textarea id="message" name="message" rows="5" class="form-input @error('message') border-error-500 @enderror" placeholder="{{ __('আপনার বার্তা লিখুন...') }}" required>{{ old('message') }}</textarea>
+            @error('message')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
           </div>
 
-          <div class="flex items-start gap-3">
-            <input type="checkbox" id="agree" name="agree" class="form-checkbox mt-0.5" required>
-            <label for="agree" class="text-body-sm text-text-secondary">
-              {{ __('আমি পেনের') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-deep-green-600 hover:underline">{{ __('Privacy Policy') }}</a> {{ __('পড়েছি এবং মেনে নিচ্ছি।') }}
-            </label>
+          <div>
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="agree" name="agree" value="1" @checked(old('agree')) class="form-checkbox mt-0.5" required>
+              <label for="agree" class="text-body-sm text-text-secondary">
+                {{ __('আমি পেনের') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-deep-green-600 hover:underline">{{ __('Privacy Policy') }}</a> {{ __('পড়েছি এবং মেনে নিচ্ছি।') }}
+              </label>
+            </div>
+            @error('agree')<p class="mt-1 text-caption text-error-600">{{ $message }}</p>@enderror
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg">
@@ -158,7 +172,7 @@
               <circle cx="12" cy="10" r="3"/>
             </svg>
             <p class="mt-3 text-body-sm font-medium text-deep-green-600">{{ __('গুলশান-২, ঢাকা') }}</p>
-            <p class="text-caption text-text-tertiary mt-1">{{ __('Google Maps placeholder') }}</p>
+            <p class="text-caption text-text-tertiary mt-1">{{ __('মানচিত্রে অবস্থান দেখুন') }}</p>
           </div>
           @endif
           <div class="absolute inset-0 bg-deep-green-900/0 group-hover:bg-deep-green-900/10 transition-colors duration-300 flex items-center justify-center">
@@ -328,6 +342,7 @@
         $socials = [
           [
             'name' => 'Facebook',
+            'url' => \App\Models\Setting::getValue('facebook_url', '#'),
             'handle' => '@pen.edu.bd',
             'members' => __('২৫,০০০+ ফলোয়ার'),
             'gradient' => 'from-blue-600 to-blue-700',
@@ -335,6 +350,7 @@
           ],
           [
             'name' => 'LinkedIn',
+            'url' => \App\Models\Setting::getValue('linkedin_url', '#'),
             'handle' => '@pen-network',
             'members' => __('১২,০০০+ সংযোগ'),
             'gradient' => 'from-blue-500 to-blue-600',
@@ -342,6 +358,7 @@
           ],
           [
             'name' => 'YouTube',
+            'url' => \App\Models\Setting::getValue('youtube_url', '#'),
             'handle' => '@PEN-Bangladesh',
             'members' => __('৮,৫০০+ সাবস্ক্রাইবার'),
             'gradient' => 'from-red-500 to-red-600',
@@ -349,6 +366,7 @@
           ],
           [
             'name' => 'Twitter / X',
+            'url' => \App\Models\Setting::getValue('twitter_url', '#'),
             'handle' => '@pen_edu',
             'members' => __('৬,০০০+ ফলোয়ার'),
             'gradient' => 'from-neutral-900 to-neutral-800',
@@ -358,7 +376,7 @@
       @endphp
 
       @foreach($socials as $social)
-        <a href="#" class="card card-bordered p-6 text-center group hover:shadow-md transition-all duration-200 no-underline hover:no-underline">
+        <a href="{{ $social['url'] }}" @if($social['url'] !== '#') target="_blank" rel="noopener noreferrer" @endif class="card card-bordered p-6 text-center group hover:shadow-md transition-all duration-200 no-underline hover:no-underline">
           <div class="w-16 h-16 mx-auto rounded-radius-2xl bg-gradient-to-br {{ $social['gradient'] }} flex items-center justify-center text-white shadow-md transition-transform duration-200 group-hover:scale-105">
             {!! $social['icon'] !!}
           </div>
