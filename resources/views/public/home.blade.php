@@ -739,14 +739,14 @@
       description="{{ __('প্রাথমিক শিক্ষা নেটওয়ার্ক গর্বিতভাবে নিম্নলিখিত প্রতিষ্ঠানের সাথে কাজ করছে।') }}"
       align="center" />
 
-    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8 mt-10">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8 mt-10">
       @forelse($partnerItems as $partner)
         <a href="{{ ($partner['url'] ?? '') ?: '#' }}" target="{{ !empty($partner['url']) ? '_blank' : '_self' }}"
            rel="{{ !empty($partner['url']) ? 'noopener noreferrer' : '' }}"
-           class="flex items-center justify-center h-20 px-4 rounded-radius-xl bg-surface border border-border hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 no-underline hover:no-underline group">
+           class="flex items-center justify-center aspect-square p-4 rounded-radius-xl bg-surface border border-border hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 no-underline hover:no-underline group overflow-hidden">
           @if(!empty($partner['logo']))
             <img src="{{ $partner['logo'] }}" alt="{{ $partner['name'] ?? '' }}"
-                 class="max-h-10 max-w-full object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300">
+                 class="w-full h-full aspect-square object-contain rounded-radius-lg transition-transform duration-300 group-hover:scale-[1.03]">
           @else
             <span class="text-sm font-semibold text-text-tertiary group-hover:text-text-primary transition-colors text-center px-2">
               {{ $partner['name'] ?? '' }}
@@ -755,10 +755,10 @@
         </a>
       @empty
         @for($i = 1; $i <= 6; $i++)
-          <div class="flex items-center justify-center h-20 px-4 rounded-radius-xl bg-surface border border-border">
-            <div class="w-full h-10 bg-neutral-100 rounded-radius-md flex items-center justify-center">
-              <div class="flex items-center gap-2 opacity-40">
-                <div class="w-6 h-6 rounded-radius-sm bg-deep-green-200"></div>
+          <div class="flex items-center justify-center aspect-square p-4 rounded-radius-xl bg-surface border border-border">
+            <div class="w-full h-full bg-neutral-100 rounded-radius-lg flex items-center justify-center">
+              <div class="flex flex-col items-center gap-2 opacity-40">
+                <div class="w-8 h-8 rounded-radius-sm bg-deep-green-200"></div>
                 <span class="text-caption font-semibold text-text-tertiary tracking-wider uppercase">{{ __('অংশীদার :num', ['num' => $i]) }}</span>
               </div>
             </div>
