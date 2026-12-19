@@ -10,9 +10,9 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('SEO Manager') }}" description="{{ __('Manage search engine optimization for all pages') }}">
+  <x-page-header title="{{ __('SEO Manager') }}" description="{{ __('Manage search engine optimization for all pages') }}" size="sm">
     <x-slot:actions>
-      <a href="{{ route('admin.seo.create') }}" class="btn btn-primary btn-sm">
+      <a href="{{ route('admin.seo.create') }}" class="btn btn-primary btn-md">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         {{ __('New SEO Entry') }}
       </a>
@@ -82,9 +82,9 @@
                      class="form-input form-input-lg w-full pl-9">
             </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm">{{ __('Search') }}</button>
+          <button type="submit" class="btn btn-primary btn-md">{{ __('Search') }}</button>
           @if (request('search'))
-            <a href="{{ route('admin.seo.index') }}" class="btn btn-ghost btn-sm">{{ __('Clear') }}</a>
+            <a href="{{ route('admin.seo.index') }}" class="btn btn-ghost btn-md">{{ __('Clear') }}</a>
           @endif
         </form>
       </div>
@@ -136,22 +136,22 @@
                 <td class="px-4 py-3.5 hidden lg:table-cell">
                   <code class="text-xs px-2 py-0.5 rounded bg-surface-secondary text-text-secondary">{{ $entry->robots }}</code>
                 </td>
-                <td class="px-4 py-3.5 text-center">
-                  <x-status-badge :status="$entry->is_active ? 'published' : 'draft'" size="sm" />
+                <td class="px-5 py-3.5 text-center">
+                  <x-status-badge :status="$entry->is_active ? 'active' : 'inactive'" size="sm" />
                 </td>
-                <td class="px-4 py-3.5 text-right">
-                  <div class="flex items-center justify-end gap-1">
+                <td class="px-5 py-3.5 text-right">
+                  <div class="flex items-center justify-end gap-0.5">
                     <a href="{{ route('admin.seo.edit', $entry) }}"
-                       class="btn btn-ghost btn-sm btn-icon"
-                       x-tooltip="{{ __('Edit') }}">
+                       class="action-btn"
+                       title="{{ __('Edit') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </a>
                     <form action="{{ route('admin.seo.destroy', $entry) }}" method="POST" class="inline"
                           onsubmit="return confirm('{{ __('Delete this SEO entry?') }}')">
                       @csrf
                       @method('DELETE')
-                      <button type="submit" class="btn btn-ghost btn-sm btn-icon text-error-500"
-                              x-tooltip="{{ __('Delete') }}">
+                      <button type="submit" class="action-btn text-error-500 hover:bg-error-50"
+                              title="{{ __('Delete') }}">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
                       </button>
                     </form>

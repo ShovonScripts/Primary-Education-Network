@@ -11,7 +11,7 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('System Status') }}" description="{{ __('System Health & Performance Monitoring') }}" />
+  <x-page-header title="{{ __('System Status') }}" description="{{ __('System Health & Performance Monitoring') }}" size="sm" />
 @endsection
 
 @section('content')

@@ -42,12 +42,12 @@
 
       {{-- Logo area --}}
       <div class="flex items-center h-16 border-b border-border flex-shrink-0 px-3"
-           :class="sidebarCollapsed ? 'justify-center' : 'justify-center'">
-        <a href="{{ route('admin.dashboard') }}" class="no-underline hover:no-underline">
+           :class="sidebarCollapsed ? 'justify-center' : 'justify-start px-4'">
+        <a href="{{ route('admin.dashboard') }}" class="no-underline hover:no-underline min-w-0">
           <div x-show="!sidebarCollapsed" x-cloak class="flex items-center gap-2.5 min-w-0">
-            <div class="flex items-center justify-center w-9 h-9 rounded-radius-lg bg-gradient-to-br from-deep-green-500 to-deep-green-700 text-white font-bold text-sm shadow-sm" style="font-family:var(--font-family-display)">P</div>
-            <div class="flex flex-col leading-tight">
-              <span class="text-sm font-bold text-text-primary tracking-tight">{{ config('app.name') }}</span>
+            <div class="flex items-center justify-center w-9 h-9 rounded-radius-lg bg-gradient-to-br from-deep-green-500 to-deep-green-700 text-white font-bold text-sm shadow-sm shrink-0" style="font-family:var(--font-family-display)">P</div>
+            <div class="flex flex-col leading-tight min-w-0">
+              <span class="text-sm font-bold text-text-primary tracking-tight truncate">{{ config('app.name') }}</span>
               <span class="text-[10px] text-text-tertiary font-medium uppercase tracking-widest">{{ __('Admin Panel') }}</span>
             </div>
           </div>
@@ -146,17 +146,24 @@
           @else
             @php
               $isActive = request()->routeIs($item['route']) || request()->routeIs($item['route'] . '.*');
+              if ($key === 'resources' && request()->routeIs('admin.resources.categories*')) {
+                  $isActive = false;
+              }
+              if ($key === 'system' && request()->routeIs('admin.system.*')) {
+                  $isActive = true;
+              }
               $isIndent = $item['indent'] ?? false;
             @endphp
             <a href="{{ route($item['route']) }}"
                aria-current="{{ $isActive ? 'page' : 'false' }}"
                @click="sidebarMobileOpen = false"
                class="relative flex items-center gap-3 px-3 py-2.5 rounded-radius-lg text-sm font-medium
-                      transition-all duration-150 no-underline hover:no-underline group overflow-hidden"
+                      transition-all duration-150 no-underline hover:no-underline group"
                :class="{
                  'bg-deep-green-50 text-deep-green-700 font-semibold': {{ $isActive ? 'true' : 'false' }},
                  'text-text-secondary hover:bg-neutral-100 hover:text-text-primary': {{ !$isActive ? 'true' : 'false' }},
-                 'ml-5': {{ $isIndent ? 'true' : 'false' }}
+                 '!pl-9': {{ $isIndent ? 'true' : 'false' }} && !sidebarCollapsed,
+                 'justify-center px-0': sidebarCollapsed
                }"
                :title="sidebarCollapsed ? '{{ $item['label'] }}' : ''">
               {{-- Active indicator bar --}}
@@ -165,7 +172,14 @@
               @endif
 
               {{-- Icon --}}
-              <span class="flex-shrink-0 w-5 h-5" aria-hidden="true">{!! $item['icon'] !!}</span>
+              <span class="relative flex-shrink-0 w-5 h-5" aria-hidden="true">
+                {!! $item['icon'] !!}
+                @if(isset($item['badge']) && $item['badge'] > 0)
+                  <span x-show="sidebarCollapsed" x-cloak
+                        class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-error-500 ring-2 ring-surface">
+                  </span>
+                @endif
+              </span>
 
               {{-- Label --}}
               <span x-show="!sidebarCollapsed" x-cloak class="flex-1 truncate">
@@ -178,9 +192,6 @@
                       class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-semibold leading-none
                              {{ $isActive ? 'bg-deep-green-200 text-deep-green-800' : 'bg-neutral-200 text-neutral-700' }}">
                   {{ $item['badge'] }}
-                </span>
-                <span x-show="sidebarCollapsed" x-cloak
-                      class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-error-500 ring-2 ring-surface">
                 </span>
               @endif
             </a>

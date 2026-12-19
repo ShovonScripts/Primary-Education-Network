@@ -11,12 +11,12 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Notifications') }}" description="{{ __(':count unread notifications', ['count' => $unreadCount]) }}">
+  <x-page-header title="{{ __('Notifications') }}" description="{{ __(':count unread notifications', ['count' => $unreadCount]) }}" size="sm">
     @if ($unreadCount > 0)
       <x-slot:actions>
         <form action="{{ route('admin.notifications.read-all') }}" method="POST">
           @csrf
-          <button type="submit" class="btn btn-primary btn-sm">
+          <button type="submit" class="btn btn-primary btn-md">
             {{ __('Mark All Read') }}
           </button>
         </form>
@@ -61,7 +61,8 @@
                 <form action="{{ route('admin.notifications.read', $notification->id) }}" method="POST">
                   @csrf
                   <button type="submit"
-                          class="action-btn">
+                          class="action-btn"
+                          title="{{ __('Mark as read') }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                   </button>
                 </form>

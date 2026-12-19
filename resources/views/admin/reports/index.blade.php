@@ -10,7 +10,7 @@
 @endsection
 
 @section('page_header')
-    <x-page-header title="{{ __('Reports') }}" description="{{ __('Platform summary report') }}">
+    <x-page-header title="{{ __('Reports') }}" description="{{ __('Platform summary report') }}" size="sm">
         <x-slot:actions>
             <button onclick="window.print()" class="btn btn-primary btn-md">{{ __('Print Report') }}</button>
         </x-slot:actions>
@@ -83,7 +83,7 @@
                 <h3 class="text-sm font-bold text-text-primary">{{ __('Events') }}</h3>
             </div>
             <div class="px-6 py-5">
-                <div class="grid grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="stat-card-premium text-center">
                         <span class="text-2xl font-bold text-primary">{{ number_format($stats['events_total']) }}</span>
                         <p class="text-xs text-text-secondary mt-1">{{ __('Total') }}</p>

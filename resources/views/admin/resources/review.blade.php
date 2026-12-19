@@ -11,19 +11,19 @@
 @endsection
 
 @section('page_header')
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div>
-        <h1 class="text-2xl font-bold font-display text-text-primary">{{ $resource->title }}</h1>
-        <div class="flex items-center gap-2 mt-1">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="min-w-0">
+        <h1 class="text-2xl font-bold font-display text-text-primary truncate">{{ $resource->title }}</h1>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
           <x-status-badge :status="$resource->is_published ? 'published' : 'draft'" size="sm" />
           @if ($resource->is_featured)
-            <span class="text-xs px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">{{ __('Featured') }}</span>
+            <span class="badge badge-sm badge-gold">{{ __('Featured') }}</span>
           @endif
         </div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
       @if (!$resource->is_published)
         <form action="{{ route('admin.resources.publish', $resource) }}" method="POST" class="inline">
           @csrf

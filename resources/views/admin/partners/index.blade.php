@@ -20,7 +20,7 @@
 @section('content')
   <div x-data="partnerManager()" class="space-y-6">
     {{-- Stats Row --}}
-    <div class="grid grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="stat-card-premium">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-deep-green-50 to-deep-green-100 text-deep-green-600 flex items-center justify-center shadow-sm">
@@ -67,10 +67,10 @@
               <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Search by name or URL...') }}" class="form-input form-input-lg w-full !pl-9">
             </div>
           </div>
-          <div class="flex items-center gap-2 pb-0.5">
-            <button type="submit" class="btn btn-primary btn-sm">{{ __('Filter') }}</button>
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn btn-primary btn-md">{{ __('Filter') }}</button>
             @if (request()->anyFilled(['search']))
-              <a href="{{ route('admin.partners') }}" class="btn btn-ghost btn-sm">{{ __('Clear') }}</a>
+              <a href="{{ route('admin.partners') }}" class="btn btn-ghost btn-md">{{ __('Clear') }}</a>
             @endif
           </div>
         </form>

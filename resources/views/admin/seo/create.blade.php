@@ -11,11 +11,11 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('New SEO Entry') }}" />
+  <x-page-header title="{{ __('New SEO Entry') }}" size="sm" />
 @endsection
 
 @section('content')
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-4xl">
     <form action="{{ route('admin.seo.store') }}" method="POST" class="space-y-6">
       @csrf
 

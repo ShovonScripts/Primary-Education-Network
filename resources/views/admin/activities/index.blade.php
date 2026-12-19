@@ -10,12 +10,12 @@
 @endsection
 
 @section('page_header')
-    <x-page-header title="{{ __('Activities') }}" description="{{ __('Platform activity log') }}" />
+    <x-page-header title="{{ __('Activities') }}" description="{{ __('Platform activity log') }}" size="sm" />
 @endsection
 
 @section('content')
     {{-- Stats cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-6">
         <div class="stat-card-premium">
             <div class="flex items-center gap-4">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-deep-green-100 to-deep-green-200 flex items-center justify-center shrink-0 shadow-sm">

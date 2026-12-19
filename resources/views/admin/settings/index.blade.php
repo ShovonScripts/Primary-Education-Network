@@ -10,13 +10,13 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Settings') }}" description="{{ __('All platform settings in one place') }}" />
+  <x-page-header title="{{ __('Settings') }}" description="{{ __('All platform settings in one place') }}" size="sm" />
 @endsection
 
 @section('content')
   <div x-data="{ activeTab: '{{ request('defaultTab', $tabs[0]['key'] ?? 'general') }}' }" class="space-y-6">
     {{-- Tabs --}}
-    <div class="flex flex-wrap gap-1 border-b border-border" role="tablist">
+    <div class="flex gap-1 border-b border-border overflow-x-auto" role="tablist">
       @foreach($tabs as $tab)
         <button
           @click="activeTab = '{{ $tab['key'] }}'"
@@ -95,7 +95,7 @@
         </div>
       @endforeach
 
-      <div x-show="activeTab !== 'admins'" class="flex justify-end pt-2">
+      <div x-show="activeTab !== 'admins'" class="flex justify-end pt-4">
         <button type="submit" class="btn btn-primary btn-lg">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />

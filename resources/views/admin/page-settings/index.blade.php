@@ -10,7 +10,7 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Page Settings') }}" description="{{ __('Manage hero, layout and custom code per page') }}" />
+  <x-page-header title="{{ __('Page Settings') }}" description="{{ __('Manage hero, layout and custom code per page') }}" size="sm" />
 @endsection
 
 @section('content')
@@ -43,7 +43,7 @@
 
     {{-- Footer Settings --}}
     <div class="card card-bordered overflow-hidden mb-6">
-      <div class="px-6 py-5 flex items-center justify-between">
+      <div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-deep-green-100 to-deep-green-200 flex items-center justify-center shrink-0 shadow-sm">
             <svg class="w-5 h-5 text-deep-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M2 20h20M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M8 20v-4h8v4M10 4V2h4v2M6 8h.01M10 8h.01M14 8h.01M18 8h.01"/></svg>
@@ -53,7 +53,7 @@
             <p class="text-xs text-text-tertiary">{{ __('Manage footer content, links, and contact information') }}</p>
           </div>
         </div>
-        <a href="{{ route('admin.settings', ['defaultTab' => 'footer']) }}" class="btn btn-primary btn-sm">
+        <a href="{{ route('admin.settings', ['defaultTab' => 'footer']) }}" class="btn btn-primary btn-sm shrink-0 self-start sm:self-auto">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           <span>{{ __('Edit Footer') }}</span>
         </a>
@@ -94,19 +94,19 @@
                   </p>
                 </td>
                 <td class="px-5 py-3.5 text-center">
-                  <x-status-badge :status="$entry->is_active ? 'published' : 'draft'" size="sm" />
+                  <x-status-badge :status="$entry->is_active ? 'active' : 'inactive'" size="sm" />
                 </td>
                 <td class="px-5 py-3.5 text-right">
                   <a href="{{ route('admin.page-settings.edit', $entry) }}"
                      class="action-btn"
-                     x-tooltip="{{ __('Edit') }}">
+                     title="{{ __('Edit') }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   </a>
                 </td>
               </tr>
             @empty
               <tr>
-                <td colspan="5" class="px-5 py-12">
+                <td colspan="4" class="px-5 py-12">
                   <x-empty-state icon="settings" title="{{ __('No page settings') }}" description="{{ __('Run the seeder to populate default page settings.') }}" />
                 </td>
               </tr>

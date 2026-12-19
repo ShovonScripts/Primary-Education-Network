@@ -11,9 +11,9 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Resource Categories') }}" description="{{ __('Manage resource categories') }}">
+  <x-page-header title="{{ __('Resource Categories') }}" description="{{ __('Manage resource categories') }}" size="sm">
     <x-slot:actions>
-      <a href="{{ route('admin.resources.categories.create') }}" class="btn btn-primary btn-sm">
+      <a href="{{ route('admin.resources.categories.create') }}" class="btn btn-primary btn-md">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         {{ __('New Category') }}
       </a>
@@ -22,7 +22,7 @@
 @endsection
 
 @section('content')
-  <div class="card card-bordered">
+  <div class="card card-bordered overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full">
         <thead>
@@ -59,21 +59,21 @@
                 <span class="text-sm text-text-secondary">{{ $category->sort_order }}</span>
               </td>
               <td class="px-4 py-3.5 text-center">
-                <x-status-badge :status="$category->is_active ? 'published' : 'draft'" size="sm" />
+                <x-status-badge :status="$category->is_active ? 'active' : 'inactive'" size="sm" />
               </td>
               <td class="px-4 py-3.5 text-right">
-                <div class="flex items-center justify-end gap-1">
+                <div class="flex items-center justify-end gap-0.5">
                   <a href="{{ route('admin.resources.categories.edit', $category) }}"
-                     class="btn btn-ghost btn-sm btn-icon"
-                     x-tooltip="{{ __('Edit') }}">
+                     class="action-btn"
+                     title="{{ __('Edit') }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   </a>
                   <form action="{{ route('admin.resources.categories.destroy', $category) }}" method="POST" class="inline"
                         onsubmit="return confirm('{{ __('Delete this category? Resources in this category will be uncategorized.') }}')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-ghost btn-sm btn-icon text-error-500"
-                            x-tooltip="{{ __('Delete') }}">
+                    <button type="submit" class="action-btn text-error-500 hover:bg-error-50"
+                            title="{{ __('Delete') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
                     </button>
                   </form>

@@ -10,9 +10,9 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Resource Management') }}">
+  <x-page-header title="{{ __('Resource Management') }}" description="{{ __('Manage, review and publish platform resources') }}" size="sm">
     <x-slot:actions>
-      <a href="{{ route('admin.resources.create') }}" class="btn btn-primary btn-sm">
+      <a href="{{ route('admin.resources.create') }}" class="btn btn-primary btn-md">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         {{ __('New Resource') }}
       </a>
@@ -28,7 +28,7 @@
   >
     {{-- Stats Row --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="stat-card-premium">
+      <a href="{{ route('admin.resources') }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-4">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-deep-green-100 to-deep-green-200 flex items-center justify-center shrink-0 shadow-sm">
             <svg class="w-5 h-5 text-deep-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -38,8 +38,8 @@
             <p class="text-xs text-text-secondary mt-1">{{ __('Total Resources') }}</p>
           </div>
         </div>
-      </div>
-      <div class="stat-card-premium">
+      </a>
+      <a href="{{ route('admin.resources', ['status' => 'published']) }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-4">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center shrink-0 shadow-sm">
             <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -49,8 +49,8 @@
             <p class="text-xs text-text-secondary mt-1">{{ __('Published') }}</p>
           </div>
         </div>
-      </div>
-      <div class="stat-card-premium">
+      </a>
+      <a href="{{ route('admin.resources', ['status' => 'draft']) }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-4">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center shrink-0 shadow-sm">
             <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -60,7 +60,7 @@
             <p class="text-xs text-text-secondary mt-1">{{ __('Drafts') }}</p>
           </div>
         </div>
-      </div>
+      </a>
       <div class="stat-card-premium">
         <div class="flex items-center gap-4">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center shrink-0 shadow-sm">
@@ -113,10 +113,10 @@
               <option value="draft" @selected(request('status') === 'draft')>{{ __('Drafts') }}</option>
             </select>
           </div>
-          <div class="flex items-center gap-2 pb-0.5">
-            <button type="submit" class="btn btn-primary btn-sm">{{ __('Filter') }}</button>
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn btn-primary btn-md">{{ __('Filter') }}</button>
             @if (request()->anyFilled(['search', 'status', 'category_id', 'type']))
-              <a href="{{ route('admin.resources') }}" class="btn btn-ghost btn-sm">{{ __('Clear') }}</a>
+              <a href="{{ route('admin.resources') }}" class="btn btn-ghost btn-md">{{ __('Clear') }}</a>
             @endif
           </div>
         </form>
@@ -181,7 +181,7 @@
                     </div>
                     <div class="min-w-0">
                       <a href="{{ route('admin.resources.review', $resource) }}"
-                         class="text-sm font-medium text-text-primary hover:text-deep-green-600 transition-colors line-clamp-1 block">
+                         class="text-sm font-medium text-text-primary hover:text-deep-green-600 transition-colors line-clamp-1 block no-underline">
                         {{ $resource->title }}
                       </a>
                       <p class="text-xs text-text-tertiary mt-0.5">
@@ -206,10 +206,10 @@
                   <span class="text-sm font-medium text-text-primary">{{ number_format($resource->download_count) }}</span>
                 </td>
                 <td class="px-5 py-3.5 text-center">
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1.5">
                     <x-status-badge :status="$resource->is_published ? 'published' : 'draft'" size="sm" />
                     @if ($resource->is_featured)
-                      <span class="text-xs px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">{{ __('Featured') }}</span>
+                      <span class="badge badge-sm badge-gold">{{ __('Featured') }}</span>
                     @endif
                   </div>
                 </td>
@@ -217,17 +217,17 @@
                   <div class="flex items-center justify-end gap-1">
                     <a href="{{ route('admin.resources.review', $resource) }}"
                        class="action-btn"
-                       x-tooltip="{{ __('Review') }}">
+                       title="{{ __('Review') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </a>
                     <button @click="toggleFeatured({{ $resource->id }})"
-                            class="action-btn"
-                            x-tooltip="{{ $resource->is_featured ? __('Unfeature') : __('Feature') }}">
-                      <svg class="w-4 h-4" :class="'{{ $resource->is_featured ? 'text-amber-500' : '' }}'" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            class="action-btn {{ $resource->is_featured ? 'text-amber-500' : '' }}"
+                            title="{{ $resource->is_featured ? __('Unfeature') : __('Feature') }}">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     </button>
                     <a href="{{ route('admin.resources.edit', $resource) }}"
                        class="action-btn"
-                       x-tooltip="{{ __('Edit') }}">
+                       title="{{ __('Edit') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </a>
                   </div>

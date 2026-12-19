@@ -11,11 +11,11 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Edit SEO Entry') }}" description="{{ $seo->page_key ? ucfirst($seo->page_key) : class_basename($seo->seoable_type) . ' #' . $seo->seoable_id }}" />
+  <x-page-header title="{{ __('Edit SEO Entry') }}" description="{{ $seo->page_key ? ucfirst($seo->page_key) : class_basename($seo->seoable_type) . ' #' . $seo->seoable_id }}" size="sm" />
 @endsection
 
 @section('content')
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-4xl">
     <form action="{{ route('admin.seo.update', $seo) }}" method="POST" class="space-y-6">
       @csrf
       @method('PUT')

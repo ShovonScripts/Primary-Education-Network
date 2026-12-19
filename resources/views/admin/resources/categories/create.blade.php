@@ -12,17 +12,17 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('New Resource Category') }}" />
+  <x-page-header title="{{ __('New Resource Category') }}" size="sm" />
 @endsection
 
 @section('content')
-  <div class="max-w-2xl mx-auto">
+  <div class="max-w-2xl">
     <form action="{{ route('admin.resources.categories.store') }}" method="POST" class="card card-bordered p-6 space-y-6">
       @csrf
 
       <div>
-        <label for="name" class="form-label">{{ __('Name') }}</label>
-        <input type="text" name="name" id="name" value="{{ old('name') }}"
+        <label for="name" class="form-label form-label-required">{{ __('Name') }}</label>
+        <input type="text" name="name" id="name" value="{{ old('name') }}" required
                class="form-input form-input-lg w-full @error('name') error @enderror"
                placeholder="{{ __('e.g. Curriculum, Training') }}">
         @error('name') <p class="form-error-text mt-1">{{ $message }}</p> @enderror

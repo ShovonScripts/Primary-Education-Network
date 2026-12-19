@@ -14,7 +14,7 @@
   <x-page-header
     title="{{ $pageKeys[$entry->page_key] ?? ucfirst($entry->page_key) }}"
     description="{{ __('Page settings for :page', ['page' => $entry->page_key]) }}"
-    size="lg">
+    size="sm">
     <x-slot:actions>
       <a href="{{ route('admin.page-settings.index') }}" class="btn btn-ghost btn-md">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -25,7 +25,7 @@
 @endsection
 
 @section('content')
-  <div class="max-w-5xl mx-auto">
+  <div class="max-w-5xl">
     <form action="{{ route('admin.page-settings.update', $entry) }}" method="POST"
           enctype="multipart/form-data">
       @csrf
