@@ -301,7 +301,7 @@ class EventControllerTest extends TestCase
 
         $response->assertStatus(200);
         $content = $response->getContent();
-        $this->assertStringContainsString('নাম', $content);
+        $this->assertStringContainsString('Name', $content);
         $this->assertStringContainsString('ইমেইল', $content);
     }
 

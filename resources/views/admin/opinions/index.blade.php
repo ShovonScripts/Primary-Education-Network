@@ -27,8 +27,8 @@
     {{-- Stats Row --}}
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Total') }}</span></div><div class="stat-card-value" x-text="stats.total"></div><div class="stat-card-change positive" x-text="'+' + stats.thisMonth + ' {{ __('This Month') }}'"></div></div>
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Pending') }}</span></div><div class="stat-card-value text-warning-600" x-text="stats.pending"></div><div class="stat-card-change neutral" x-text="stats.pending + ' অপেক্ষমাণ'"></div></div>
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Drafts') }}</span></div><div class="stat-card-value" x-text="stats.draft"></div><div class="stat-card-change neutral" x-text="stats.draft + ' অসম্পূর্ণ'"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Pending') }}</span></div><div class="stat-card-value text-warning-600" x-text="stats.pending"></div><div class="stat-card-change neutral" x-text="stats.pending + ' {{ __('pending') }}'"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Drafts') }}</span></div><div class="stat-card-value" x-text="stats.draft"></div><div class="stat-card-change neutral" x-text="stats.draft + ' {{ __('incomplete') }}'"></div></div>
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Published') }}</span></div><div class="stat-card-value text-success-600" x-text="stats.published"></div><div class="stat-card-change positive" x-text="'+' + stats.publishedToday + ' {{ __('Today') }}'"></div></div>
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Authors') }}</span></div><div class="stat-card-value" x-text="stats.authors"></div><div class="stat-card-change positive" x-text="'+' + stats.newAuthors + ' {{ __('New') }}'"></div></div>
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Rejected') }}</span></div><div class="stat-card-value text-error-600" x-text="stats.rejected"></div><div class="stat-card-change neutral">{{ __('All Time') }}</div></div>
@@ -153,7 +153,7 @@
         </div>
         {{-- Pagination --}}
         <div x-show="totalPages > 1" class="px-4 py-3 border-t border-border flex items-center justify-between">
-          <span class="text-xs text-text-tertiary" x-text="`${filteredArticles.length} টির মধ্যে ${((currentPage-1)*perPage)+1}-${Math.min(currentPage*perPage, filteredArticles.length)}`"></span>
+          <span class="text-xs text-text-tertiary" x-text="`Showing ${((currentPage-1)*perPage)+1}-${Math.min(currentPage*perPage, filteredArticles.length)} of ${filteredArticles.length}`"></span>
           <div class="flex items-center gap-1">
             <button @click="currentPage = Math.max(1, currentPage - 1)" :disabled="currentPage === 1" class="btn btn-ghost btn-sm btn-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
             <template x-for="p in totalPages" :key="p">
@@ -169,8 +169,8 @@
     <template x-if="filteredArticles.length === 0">
       <x-empty-state
         icon='<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
-        title="কোনো মতামত পাওয়া যায়নি"
-        description="এই বিভাগে এখনো কোনো মতামত নেই। ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।"
+        title="{{ __('No opinions found') }}"
+        description="{{ __('No opinions match this filter. Try changing your filter criteria.') }}"
       />
     </template>
 
@@ -182,7 +182,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-warning-500 animate-pulse"></span>
             <h3 class="text-sm font-bold text-warning-800">{{ __('New Submissions — Priority Queue') }}</h3>
           </div>
-          <span class="text-xs text-warning-600 font-medium" x-text="newSubmissions.length + ' অপেক্ষমাণ'"></span>
+          <span class="text-xs text-warning-600 font-medium" x-text="newSubmissions.length + ' {{ __('pending') }}'"></span>
         </div>
         <div class="divide-y divide-border">
           <template x-for="article in newSubmissions" :key="article.id">
@@ -228,7 +228,7 @@
           'category' => $o->category?->name_bn ?? $o->category?->name ?? '',
           'status' => $o->status->value,
           'date' => $o->created_at->format('j F Y'),
-          'readingTime' => ($o->reading_time ?? ceil(mb_strlen(strip_tags($o->content)) / 600)) . ' মিনিট',
+          'readingTime' => ($o->reading_time ?? ceil(mb_strlen(strip_tags($o->content)) / 600)) . ' min',
           'isNew' => $o->created_at->gt(now()->subDays(2)),
           'reviewUrl' => route('admin.opinions.review', $o),
           'editUrl' => route('admin.opinions.edit', $o),
@@ -300,7 +300,7 @@
       deselectAll() { this.selectedIds = []; },
 
       async bulkAction(action) {
-        if (this.selectedIds.length === 0) { alert('কোনো মতামত নির্বাচন করা হয়নি'); return; }
+        if (this.selectedIds.length === 0) { alert('{{ __('No opinions selected') }}'); return; }
         const routes = { approve: 'approve', publish: 'publish', reject: 'reject' };
         const route = routes[action];
         if (!route) return;
@@ -309,10 +309,10 @@
           for (const id of this.selectedIds) {
             await fetch('/admin/opinions/' + id + '/' + route, { method: 'POST', headers });
           }
-          alert(`${this.selectedIds.length} টি মতামত প্রক্রিয়াকৃত হয়েছে`);
+          alert(`${this.selectedIds.length} {{ __('opinions processed') }}`);
           this.selectedIds = [];
           location.reload();
-        } catch { alert('সার্ভার ত্রুটি'); }
+        } catch { alert('{{ __('Server error') }}'); }
       },
 
       async quickAction(id, action) {
@@ -324,9 +324,9 @@
         try {
           const res = await fetch('/admin/opinions/' + id + '/' + route, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' } });
           const data = await res.json();
-          if (data.success) { alert(`${article.title} — প্রক্রিয়াকৃত হয়েছে`); location.reload(); }
-          else { alert(data.message || 'ব্যর্থ হয়েছে'); }
-        } catch { alert('সার্ভার ত্রুটি'); }
+          if (data.success) { alert(`${article.title} — {{ __('processed successfully') }}`); location.reload(); }
+          else { alert(data.message || '{{ __('Action failed') }}'); }
+        } catch { alert('{{ __('Server error') }}'); }
       },
 
       async deleteOpinion(article) {
@@ -357,12 +357,12 @@
 
       renderStatus(status) {
         const map = {
-          published: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>প্রকাশিত</span>',
-          approved: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>অনুমোদিত</span>',
-          pending: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>বিচারাধীন</span>',
-          revision_requested: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>সংশোধন প্রয়োজন</span>',
-          draft: '<span class="badge badge-sm badge-neutral">খসড়া</span>',
-          rejected: '<span class="badge badge-sm badge-error"><span class="badge-dot bg-error-500"></span>প্রত্যাখ্যাত</span>',
+          published: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>{{ __('Published') }}</span>',
+          approved: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>{{ __('Approved') }}</span>',
+          pending: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>{{ __('Pending') }}</span>',
+          revision_requested: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>{{ __('Revision Requested') }}</span>',
+          draft: '<span class="badge badge-sm badge-neutral">{{ __('Draft') }}</span>',
+          rejected: '<span class="badge badge-sm badge-error"><span class="badge-dot bg-error-500"></span>{{ __('Rejected') }}</span>',
         };
         return map[status] || '';
       },

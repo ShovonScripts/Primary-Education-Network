@@ -251,7 +251,7 @@
             'hero' => ['label' => __('Hero'), 'icon' => 'home'],
             'info' => ['label' => __('Contact Info Cards'), 'icon' => 'grid'],
             'form' => ['label' => __('Contact Form'), 'icon' => 'message'],
-            'district' => ['label' => __('জেলা সমন্বয়'), 'icon' => 'users'],
+            'district' => ['label' => __('District Coordinators'), 'icon' => 'users'],
             'faq' => ['label' => __('FAQ'), 'icon' => 'message'],
             'social' => ['label' => __('Social Links'), 'icon' => 'heart'],
             'cta' => ['label' => __('Final CTA'), 'icon' => 'arrow'],
@@ -372,7 +372,7 @@
                       <input type="text" name="sections[{{ $sectionKey }}][name]"
                              value="{{ $stored['name'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. অধ্যাপক ড. আব্দুল্লাহ আল-মামুন') }}">
+                             placeholder="{{ __('e.g. Prof. Dr. Abdullah Al-Mamun') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Message') }}</label>
@@ -385,14 +385,14 @@
                       <input type="text" name="sections[{{ $sectionKey }}][date]"
                              value="{{ $stored['date'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. জুন ২০২৬') }}">
+                             placeholder="{{ __('e.g. June 2026') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Designation') }}</label>
                       <input type="text" name="sections[{{ $sectionKey }}][designation]"
                              value="{{ $stored['designation'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. সভাপতি, প্রাথমিক শিক্ষা নেটওয়ার্ক') }}">
+                             placeholder="{{ __('e.g. President, Primary Education Network') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Photo') }}</label>
@@ -436,12 +436,12 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Subject') }}</label>
                               <input type="text" :name="'sections[activities][items][' + item._uid + '][subject]'" x-model="item.subject"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. প্রশিক্ষণ') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Training') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Date') }}</label>
                               <input type="text" :name="'sections[activities][items][' + item._uid + '][date]'" x-model="item.date"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ১৫ জুন, ২০২৬') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. 15 June, 2026') }}">
                             </div>
                           </div>
                           <div class="form-group">
@@ -533,7 +533,7 @@
                       <input type="text" name="sections[hero][cta]"
                              value="{{ $stored['cta'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. আমাদের সাথে যোগ দিন') }}">
+                             placeholder="{{ __('e.g. Join Us') }}">
                     </div>
                   </div>
                   @endif
@@ -562,12 +562,12 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Year') }}</label>
                               <input type="text" :name="'sections[story][items][' + item._uid + '][year]'" x-model="item.year"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ২০১৮') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. 2018') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Title') }}</label>
                               <input type="text" :name="'sections[story][items][' + item._uid + '][title]'" x-model="item.title"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. যাত্রা শুরু') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. The Beginning') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Alignment') }}</label>
@@ -619,7 +619,7 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Year') }}</label>
                               <input type="text" :name="'sections[roadmap][items][' + item._uid + '][year]'" x-model="item.year"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ২০২৬') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. 2026') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Title') }}</label>
@@ -659,14 +659,14 @@
                         <input type="text" name="sections[featured][title]"
                                value="{{ $stored['title'] ?? '' }}"
                                class="form-input w-full text-sm"
-                               placeholder="{{ __('e.g. বার্ষিক শিক্ষক প্রশিক্ষণ কর্মসূচি') }}">
+                               placeholder="{{ __('e.g. Annual Teacher Training Program') }}">
                       </div>
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Section Description') }}</label>
                       <textarea name="sections[featured][s_desc]" rows="2"
                                 class="form-input w-full text-sm"
-                                placeholder="{{ __('e.g. পেনের সবচেয়ে বড় ও প্রভাবশালী কর্মসূচি...') }}">{{ $stored['s_desc'] ?? '' }}</textarea>
+                                placeholder="{{ __('e.g. Our largest and most impactful program...') }}">{{ $stored['s_desc'] ?? '' }}</textarea>
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Image') }}</label>
@@ -696,14 +696,14 @@
                         <input type="text" name="sections[featured][image_label]"
                                value="{{ $stored['image_label'] ?? '' }}"
                                class="form-input w-full text-sm"
-                               placeholder="{{ __('e.g. বার্ষিক প্রশিক্ষণ ২০২৬') }}">
+                               placeholder="{{ __('e.g. Annual Training 2026') }}">
                       </div>
                       <div class="form-group">
                         <label class="form-label text-xs">{{ __('Image Credit') }}</label>
                         <input type="text" name="sections[featured][image_credit]"
                                value="{{ $stored['image_credit'] ?? '' }}"
                                class="form-input w-full text-sm"
-                               placeholder="{{ __('e.g. ছবি: ঢাকা বিভাগীয় সেশন') }}">
+                               placeholder="{{ __('e.g. Photo: Dhaka Divisional Session') }}">
                       </div>
                     </div>
                     <div class="form-group">
@@ -711,7 +711,7 @@
                       <input type="text" name="sections[featured][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. শিক্ষক প্রশিক্ষণ ও পেশাগত উন্নয়ন') }}">
+                             placeholder="{{ __('e.g. Teacher Training & Professional Development') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Detail Description') }}</label>
@@ -726,7 +726,7 @@
                       <input type="text" name="sections[featured][badges_csv]"
                              value="{{ isset($stored['badges']) && is_array($stored['badges']) ? implode(', ', $stored['badges']) : ($stored['badges_csv'] ?? '') }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. প্রশিক্ষণ, বার্ষিক, শারীরিক') }}">
+                             placeholder="{{ __('e.g. Training, Annual, In-person') }}">
                     </div>
 
                     {{-- Stats --}}
@@ -743,12 +743,12 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Value') }}</label>
                             <input type="text" :name="'sections[featured][stats][' + item._uid + '][value]'" x-model="item.value"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. ২,৫০০+') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. 2,500+') }}">
                           </div>
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Label') }}</label>
                             <input type="text" :name="'sections[featured][stats][' + item._uid + '][label]'" x-model="item.label"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. শিক্ষক প্রশিক্ষিত') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Teachers Trained') }}">
                           </div>
                           <div class="sm:col-span-2 flex justify-end">
                             <button type="button" @click="removeItem(i)" class="text-xs text-error-600 hover:text-error-700 hover:underline">{{ __('Remove') }}</button>
@@ -766,7 +766,7 @@
                         <input type="text" name="sections[featured][button_text]"
                                value="{{ $stored['button_text'] ?? '' }}"
                                class="form-input w-full text-sm"
-                               placeholder="{{ __('e.g. সম্পূর্ণ বিবরণ') }}">
+                               placeholder="{{ __('e.g. Full Details') }}">
                       </div>
                       <div class="form-group">
                         <label class="form-label text-xs">{{ __('Primary Button URL') }}</label>
@@ -781,7 +781,7 @@
                       <input type="text" name="sections[featured][button_secondary]"
                              value="{{ $stored['button_secondary'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. পরবর্তী সেশনে নিবন্ধন') }}">
+                             placeholder="{{ __('e.g. Register for Next Session') }}">
                     </div>
                   </div>
                   @endif
@@ -809,7 +809,7 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Title') }}</label>
                             <input type="text" :name="'sections[categories][items][' + item._uid + '][title]'" x-model="item.title"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. শিক্ষা ও প্রশিক্ষণ') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Education & Training') }}">
                           </div>
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -851,23 +851,23 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Title') }}</label>
                             <input type="text" :name="'sections[info][items][' + item._uid + '][title]'" x-model="item.title"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. ঠিকানা') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Address') }}">
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Detail') }}</label>
                               <input type="text" :name="'sections[info][items][' + item._uid + '][detail]'" x-model="item.detail"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. বাড়ি #১২৩') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. House #123') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Detail 2') }}</label>
                               <input type="text" :name="'sections[info][items][' + item._uid + '][detail2]'" x-model="item.detail2"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. গুলশান-২') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Gulshan-2') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Detail 3') }}</label>
                               <input type="text" :name="'sections[info][items][' + item._uid + '][detail3]'" x-model="item.detail3"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. বাংলাদেশ') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Bangladesh') }}">
                             </div>
                           </div>
                         </div>
@@ -889,7 +889,7 @@
                       <input type="text" name="sections[form][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. আমাদের একটি বার্তা দিন') }}">
+                             placeholder="{{ __('e.g. Send Us a Message') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -912,7 +912,7 @@
                   <div class="mt-4 pl-[42px] space-y-4 border-t border-border pt-4">
                     <div x-data="districtPeople(@js($stored['people'] ?? []))">
                       <div class="flex items-center justify-between mb-4">
-                        <h4 class="text-sm font-bold text-text-primary">{{ __('জেলা সমন্বয়ক') }}</h4>
+                        <h4 class="text-sm font-bold text-text-primary">{{ __('District Coordinator') }}</h4>
                         <button type="button" @click="addItem" class="btn btn-primary btn-xs">
                           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                           <span>{{ __('Add Person') }}</span>
@@ -931,25 +931,25 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Name') }}</label>
                             <input type="text" :name="'sections[district][people][' + item._uid + '][name]'" x-model="item.name"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. মো. করিম') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Md. Karim') }}">
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('District') }}</label>
                               <input type="text" :name="'sections[district][people][' + item._uid + '][district]'" x-model="item.district"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ঢাকা') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Dhaka') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('School Name') }}</label>
                               <input type="text" :name="'sections[district][people][' + item._uid + '][school]'" x-model="item.school"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ঢাকা মডেল স্কুল') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Dhaka Model School') }}">
                             </div>
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Phone') }}</label>
                               <input type="text" :name="'sections[district][people][' + item._uid + '][phone]'" x-model="item.phone"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. +৮৮০ ১২৩৪ ৫৬৭৮৯০') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. +880 1234 567890') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Email') }}</label>
@@ -992,7 +992,7 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Question') }}</label>
                             <input type="text" :name="'sections[faq][items][' + item._uid + '][q]'" x-model="item.q"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. পেন কী এবং এটি কীভাবে কাজ করে?') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. What is PEN and how does it work?') }}">
                           </div>
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Answer') }}</label>
@@ -1040,7 +1040,7 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Date') }}</label>
                               <input type="text" :name="'sections[timeline][items][' + item._uid + '][date]'" x-model="item.date"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. জুন ২০১৯') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. June 2019') }}">
                             </div>
                           </div>
                           <div class="form-group">
@@ -1084,12 +1084,12 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Name') }}</label>
                               <input type="text" :name="'sections[stories][items][' + item._uid + '][name]'" x-model="item.name"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. সাজেদা বেগম') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Sajeda Begum') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Role') }}</label>
                               <input type="text" :name="'sections[stories][items][' + item._uid + '][role]'" x-model="item.role"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. সহকারী শিক্ষক, কুড়িগ্রাম') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Assistant Teacher, Kurigram') }}">
                             </div>
                           </div>
                           <div class="form-group">
@@ -1149,7 +1149,7 @@
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Label') }}</label>
                               <input type="text" :name="'sections[gallery][items][' + item._uid + '][label]'" x-model="item.label"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. বার্ষিক প্রশিক্ষণ ২০২৬') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Annual Training 2026') }}">
                             </div>
                           </div>
                         </div>
@@ -1171,14 +1171,14 @@
                       <input type="text" name="sections[president][name]"
                              value="{{ $stored['name'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. অধ্যাপক ড. আব্দুল্লাহ আল-মামুন') }}">
+                             placeholder="{{ __('e.g. Prof. Dr. Abdullah Al-Mamun') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Heading') }}</label>
                       <input type="text" name="sections[president][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. সভাপতির বার্তা') }}">
+                             placeholder="{{ __('e.g. President\'s Message') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -1197,14 +1197,14 @@
                       <input type="text" name="sections[president][date]"
                              value="{{ $stored['date'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. জুন ২০২৬') }}">
+                             placeholder="{{ __('e.g. June 2026') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Designation') }}</label>
                       <input type="text" name="sections[president][designation]"
                              value="{{ $stored['designation'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. সভাপতি, প্রাথমিক শিক্ষা নেটওয়ার্ক') }}">
+                             placeholder="{{ __('e.g. President, Primary Education Network') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Photo URL') }}</label>
@@ -1223,7 +1223,7 @@
                       <input type="text" name="sections[committee][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. নির্বাহী কমিটি ২০২৬-২০২৮') }}">
+                             placeholder="{{ __('e.g. Executive Committee 2026-2028') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -1251,13 +1251,13 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Name') }}</label>
                             <input type="text" :name="'sections[committee][items][' + item._uid + '][name]'" x-model="item.name"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. অধ্যাপক ড. আব্দুল্লাহ আল-মামুন') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Prof. Dr. Abdullah Al-Mamun') }}">
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Role') }}</label>
                               <input type="text" :name="'sections[committee][items][' + item._uid + '][role]'" x-model="item.role"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. সভাপতি') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. President') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Initial') }}</label>
@@ -1288,7 +1288,7 @@
                       <input type="text" name="sections[advisors][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. উপদেষ্টা পরিষদ') }}">
+                             placeholder="{{ __('e.g. Advisory Council') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -1316,18 +1316,18 @@
                           <div class="form-group">
                             <label class="form-label text-xs">{{ __('Name') }}</label>
                             <input type="text" :name="'sections[advisors][items][' + item._uid + '][name]'" x-model="item.name"
-                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. অধ্যাপক ড. মোহাম্মদ জহির') }}">
+                                   class="form-input w-full text-sm" placeholder="{{ __('e.g. Prof. Dr. Mohammad Zahir') }}">
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Role') }}</label>
                               <input type="text" :name="'sections[advisors][items][' + item._uid + '][role]'" x-model="item.role"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. শিক্ষা গবেষক') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. Education Researcher') }}">
                             </div>
                             <div class="form-group">
                               <label class="form-label text-xs">{{ __('Experience') }}</label>
                               <input type="text" :name="'sections[advisors][items][' + item._uid + '][exp]'" x-model="item.exp"
-                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. ৪০+ বছর') }}">
+                                     class="form-input w-full text-sm" placeholder="{{ __('e.g. 40+ Years') }}">
                             </div>
                           </div>
                         </div>
@@ -1348,7 +1348,7 @@
                       <input type="text" name="sections[governance][heading]"
                              value="{{ $stored['heading'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. শাসন ও স্বচ্ছতা') }}">
+                             placeholder="{{ __('e.g. Governance & Transparency') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Description') }}</label>
@@ -1361,7 +1361,7 @@
                       <input type="text" name="sections[governance][pledge_title]"
                              value="{{ $stored['pledge_title'] ?? '' }}"
                              class="form-input w-full text-sm"
-                             placeholder="{{ __('e.g. আমাদের অঙ্গীকার') }}">
+                             placeholder="{{ __('e.g. Our Commitment') }}">
                     </div>
                     <div class="form-group">
                       <label class="form-label text-xs">{{ __('Pledge Text') }}</label>
@@ -1431,7 +1431,7 @@
                       <label class="form-label text-xs">{{ __('Update Text') }}</label>
                       <textarea name="sections[updates][text]" rows="2"
                                 class="form-input w-full text-sm"
-                                placeholder="{{ __('e.g. সর্বশেষ আপডেট: জুন ২০২৬') }}">{{ $stored['text'] ?? '' }}</textarea>
+                                placeholder="{{ __('e.g. Last Updated: June 2026') }}">{{ $stored['text'] ?? '' }}</textarea>
                     </div>
                   </div>
                   @endif

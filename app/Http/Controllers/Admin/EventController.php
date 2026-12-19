@@ -189,7 +189,7 @@ class EventController extends Controller
             ->orderBy('registered_at')
             ->get();
 
-        $csv = "নাম,ইমেইল,মোবাইল,পদবী,স্থিতি,নিবন্ধনের তারিখ,উপস্থিতির তারিখ\n";
+        $csv = "Name,Email,Mobile,Designation,Status,Registered At,Attended At\n";
 
         foreach ($registrations as $reg) {
             $csv .= sprintf(

@@ -74,7 +74,7 @@ class UserController extends Controller
         $user->update($data);
 
         return redirect()->route('admin.members.show', $user)
-            ->with('success', __(':name এর তথ্য আপডেট করা হয়েছে।', ['name' => $user->name]));
+            ->with('success', __(':name has been updated.', ['name' => $user->name]));
     }
 
     public function approve(User $user): RedirectResponse
@@ -83,7 +83,7 @@ class UserController extends Controller
 
         UserApproved::dispatch($user, Auth::user());
 
-        return back()->with('success', __(':name অনুমোদিত হয়েছেন।', ['name' => $user->name]));
+        return back()->with('success', __(':name has been approved.', ['name' => $user->name]));
     }
 
     public function reject(Request $request, User $user): RedirectResponse
@@ -96,7 +96,7 @@ class UserController extends Controller
 
         UserRejected::dispatch($user, Auth::user(), $data['reason'] ?? null);
 
-        return back()->with('success', __(':name প্রত্যাখ্যান করা হয়েছে।', ['name' => $user->name]));
+        return back()->with('success', __(':name has been rejected.', ['name' => $user->name]));
     }
 
     public function suspend(Request $request, User $user): RedirectResponse
@@ -109,7 +109,7 @@ class UserController extends Controller
 
         UserSuspended::dispatch($user, Auth::user(), $data['reason'] ?? null);
 
-        return back()->with('success', __(':name স্থগিত করা হয়েছে।', ['name' => $user->name]));
+        return back()->with('success', __(':name has been suspended.', ['name' => $user->name]));
     }
 
     public function destroy(User $user): RedirectResponse
@@ -120,6 +120,6 @@ class UserController extends Controller
 
         $user->delete();
 
-        return back()->with('success', __(':name মুছে ফেলা হয়েছে।', ['name' => $user->name]));
+        return back()->with('success', __(':name has been deleted.', ['name' => $user->name]));
     }
 }

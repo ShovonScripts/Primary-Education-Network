@@ -43,7 +43,7 @@
       {{-- Logo area --}}
       <div class="flex items-center h-16 border-b border-border flex-shrink-0 px-3"
            :class="sidebarCollapsed ? 'justify-center' : 'justify-start px-4'">
-        <a href="{{ route('admin.dashboard') }}" class="no-underline hover:no-underline min-w-0">
+        <a href="{{ route('admin.dashboard') }}" wire:navigate class="no-underline hover:no-underline min-w-0">
           <div x-show="!sidebarCollapsed" x-cloak class="flex items-center gap-2.5 min-w-0">
             <div class="flex items-center justify-center w-9 h-9 rounded-radius-lg bg-gradient-to-br from-deep-green-500 to-deep-green-700 text-white font-bold text-sm shadow-sm shrink-0" style="font-family:var(--font-family-display)">P</div>
             <div class="flex flex-col leading-tight min-w-0">
@@ -155,6 +155,7 @@
               $isIndent = $item['indent'] ?? false;
             @endphp
             <a href="{{ route($item['route']) }}"
+               wire:navigate
                aria-current="{{ $isActive ? 'page' : 'false' }}"
                @click="sidebarMobileOpen = false"
                class="relative flex items-center gap-3 px-3 py-2.5 rounded-radius-lg text-sm font-medium
@@ -337,13 +338,13 @@
                 </div>
 
                 <div class="py-1">
-                  <a href="{{ route('admin.settings') }}" role="menuitem"
+                  <a href="{{ route('admin.settings') }}" wire:navigate role="menuitem"
                      class="flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
                             hover:bg-neutral-50 hover:text-text-primary transition-colors duration-100">
                     <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     <span>{{ __('Settings') }}</span>
                   </a>
-                  <a href="{{ route('admin.reports') }}" role="menuitem"
+                  <a href="{{ route('admin.reports') }}" wire:navigate role="menuitem"
                      class="flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
                             hover:bg-neutral-50 hover:text-text-primary transition-colors duration-100">
                     <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
