@@ -19,8 +19,8 @@
 
 @section('content')
   {{-- Key metrics --}}
-  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
-    <div class="stat-card-premium">
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-6">
+    <a href="{{ route('admin.members') }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-text-tertiary">{{ __('Total Members') }}</span>
         <div class="w-10 h-10 rounded-radius-lg bg-gradient-to-br from-deep-green-50 to-deep-green-100 text-deep-green-600 flex items-center justify-center">
@@ -32,8 +32,8 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         <span>{{ __('Active') }}</span>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.members', ['status' => 'active']) }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-text-tertiary">{{ __('Active Users') }}</span>
         <div class="w-10 h-10 rounded-radius-lg bg-gradient-to-br from-success-50 to-success-100 text-success-600 flex items-center justify-center">
@@ -44,8 +44,8 @@
       <div class="flex items-center gap-1.5 mt-1.5 text-xs text-text-tertiary">
         <span>{{ __('Approved accounts') }}</span>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.opinions') }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-text-tertiary">{{ __('Opinions') }}</span>
         <div class="w-10 h-10 rounded-radius-lg bg-gradient-to-br from-gold-50 to-gold-100 text-gold-600 flex items-center justify-center">
@@ -56,8 +56,8 @@
       <div class="flex items-center gap-1.5 mt-1.5 text-xs text-warning-600 font-medium">
         <span>{{ $pendingOpinions }} {{ __('pending review') }}</span>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.events') }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-text-tertiary">{{ __('Events') }}</span>
         <div class="w-10 h-10 rounded-radius-lg bg-gradient-to-br from-soft-blue-50 to-soft-blue-100 text-soft-blue-600 flex items-center justify-center">
@@ -68,11 +68,11 @@
       <div class="flex items-center gap-1.5 mt-1.5 text-xs text-soft-blue-600 font-medium">
         <span>{{ $upcomingEvents }} {{ __('upcoming') }}</span>
       </div>
-    </div>
+    </a>
   </div>
 
   {{-- Opinion workflow + recent submissions --}}
-  <div class="grid lg:grid-cols-2 gap-6 mb-8">
+  <div class="grid lg:grid-cols-2 gap-6 mb-6 items-start">
     <div class="card card-bordered">
       <div class="card-header flex items-center justify-between">
         <h3 class="text-sm font-bold text-text-primary">{{ __('Opinion Workflow') }}</h3>
@@ -118,8 +118,9 @@
       </div>
     </div>
     <div class="card card-bordered">
-      <div class="card-header">
+      <div class="card-header flex items-center justify-between">
         <h3 class="text-sm font-bold text-text-primary">{{ __('Recent Submissions') }}</h3>
+        <a href="{{ route('admin.opinions', ['status' => 'pending']) }}" class="text-xs text-deep-green-600 hover:text-deep-green-700 font-medium no-underline hover:underline">{{ __('View All') }}</a>
       </div>
       <div class="card-body !p-0">
         <div class="divide-y divide-border">

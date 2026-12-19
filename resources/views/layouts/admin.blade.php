@@ -101,7 +101,7 @@
             'partners' => [
               'label' => __('Partners'),
               'route' => 'admin.partners',
-              'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+              'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>',
             ],
             '_monitor' => ['type' => 'group', 'label' => __('Monitoring')],
             'activities' => [
@@ -437,13 +437,13 @@
 
         {{-- Page header --}}
         @hasSection('page_header')
-          <div class="px-4 sm:px-6 pt-4 sm:pt-6 animate-fade-in">
+          <div class="px-4 sm:px-6 pt-5 pb-1 animate-fade-in">
             @yield('page_header')
           </div>
         @endif
 
         {{-- Main content --}}
-        <div class="px-4 sm:px-6 py-6 animate-fade-in">
+        <div class="px-4 sm:px-6 pt-3 pb-8 animate-fade-in">
           @yield('content')
         </div>
       </main>

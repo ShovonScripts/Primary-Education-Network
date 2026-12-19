@@ -5,19 +5,19 @@
 @section('breadcrumb')
   <x-breadcrumb :items="[
       ['label' => __('Admin'), 'url' => route('admin.dashboard')],
-      ['label' => __('User'), 'url' => route('admin.members')],
+      ['label' => __('Members'), 'url' => route('admin.members')],
       ['label' => $user->name, 'url' => route('admin.members.show', $user)],
       ['label' => __('Edit')],
   ]" />
 @endsection
 
 @section('page_header')
-  <div class="flex items-center justify-between">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold font-display text-text-primary">{{ __('Edit Member') }}</h1>
       <p class="text-text-secondary mt-1">{{ $user->name . ' — ' . $user->email }}</p>
     </div>
-    <a href="{{ route('admin.members.show', $user) }}" class="btn btn-ghost btn-sm">{{ __('Cancel') }}</a>
+    <a href="{{ route('admin.members.show', $user) }}" class="btn btn-ghost btn-sm shrink-0 self-start sm:self-auto">{{ __('Cancel') }}</a>
   </div>
 @endsection
 
@@ -33,19 +33,25 @@
         <h2 class="text-lg font-semibold text-text-primary">{{ __('Personal Information') }}</h2>
       </div>
       <div class="px-6 py-5 space-y-5">
-        <div class="flex items-center gap-6">
-          <div class="avatar avatar-lg bg-deep-green-100 text-deep-green-600 text-xl">
-            @if($user->photo)
-              <img src="{{ asset('storage/' . $user->photo) }}" alt="">
-            @else
-              {{ strtoupper(substr($user->name, 0, 2)) }}
-            @endif
+        <div class="flex items-center gap-6" x-data="{ photoPreview: null }">
+          <div class="avatar avatar-lg bg-deep-green-100 text-deep-green-600 text-xl shrink-0">
+            <template x-if="photoPreview">
+              <img :src="photoPreview" alt="{{ $user->name }}">
+            </template>
+            <template x-if="!photoPreview">
+              @if($user->photo)
+                <img src="{{ asset('storage/' . $user->photo) }}" alt="{{ $user->name }}">
+              @else
+                <span>{{ preg_match('/^[A-Za-z]/', $user->name) ? strtoupper(mb_substr($user->name, 0, 2)) : mb_substr($user->name, 0, 1) }}</span>
+              @endif
+            </template>
           </div>
           <div>
             <label for="photo" class="btn btn-secondary btn-sm cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               {{ __('Change Photo') }}
-              <input type="file" id="photo" name="photo" accept="image/*" class="sr-only">
+              <input type="file" id="photo" name="photo" accept="image/*" class="sr-only"
+                     @change="const f = $event.target.files[0]; if (f) { const r = new FileReader(); r.onload = e => photoPreview = e.target.result; r.readAsDataURL(f); }">
             </label>
             <p class="text-xs text-text-tertiary mt-1">{{ __('JPG, PNG, WEBP. Max 5MB.') }}</p>
           </div>

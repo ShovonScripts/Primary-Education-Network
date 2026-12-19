@@ -22,7 +22,7 @@
 
   {{-- Stats Cards --}}
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="stat-card-premium">
+    <a href="{{ route('admin.members') }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-deep-green-50 to-deep-green-100 text-deep-green-600 flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -32,8 +32,8 @@
           <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Total Members') }}</p>
         </div>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.members', ['status' => 'active']) }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-success-50 to-success-100 text-success-600 flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -43,8 +43,8 @@
           <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Active') }}</p>
         </div>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.members', ['status' => 'pending']) }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-warning-50 to-warning-100 text-warning-600 flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -54,8 +54,8 @@
           <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Pending') }}</p>
         </div>
       </div>
-    </div>
-    <div class="stat-card-premium">
+    </a>
+    <a href="{{ route('admin.members', ['status' => 'suspended']) }}" class="stat-card-premium block no-underline hover:no-underline">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-error-50 to-error-100 text-error-600 flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
@@ -65,7 +65,7 @@
           <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Suspended') }}</p>
         </div>
       </div>
-    </div>
+    </a>
   </div>
 
   {{-- Filters --}}
@@ -77,15 +77,18 @@
       <a href="{{ route('admin.members', ['status' => 'suspended']) }}" class="filter-pill {{ request('status') === 'suspended' ? 'active' : '' }}">{{ __('Suspended') }}</a>
       <a href="{{ route('admin.members', ['status' => 'rejected']) }}" class="filter-pill {{ request('status') === 'rejected' ? 'active' : '' }}">{{ __('Rejected') }}</a>
     </div>
-    <div class="sm:ml-auto w-full sm:w-72">
-      <form method="GET" action="{{ route('admin.members') }}">
+    <div class="sm:ml-auto w-full sm:w-80">
+      <form method="GET" action="{{ route('admin.members') }}" class="flex items-center gap-2">
         @if(request('status'))
           <input type="hidden" name="status" value="{{ request('status') }}">
         @endif
-        <div class="form-input-wrapper">
+        <div class="form-input-wrapper flex-1">
           <svg class="form-icon w-4 h-4 text-text-tertiary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" name="search" value="{{ request('search') }}" class="form-input form-input-lg !pl-10" placeholder="{{ __('Search by name, email or mobile...') }}">
+          <input type="search" name="search" value="{{ request('search') }}" class="form-input !pl-10" placeholder="{{ __('Search by name, email or mobile...') }}">
         </div>
+        @if(request('search'))
+          <a href="{{ route('admin.members', request('status') ? ['status' => request('status')] : []) }}" class="btn btn-ghost btn-sm shrink-0">{{ __('Clear') }}</a>
+        @endif
       </form>
     </div>
   </div>
@@ -111,11 +114,11 @@
               <tr class="hover:bg-neutral-50/50 transition-colors group">
                 <td class="px-4 py-3.5">
                   <a href="{{ route('admin.members.show', $user) }}" class="flex items-center gap-3 no-underline">
-                    <div class="avatar avatar-sm bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-600 shadow-sm">
+                    <div class="avatar avatar-sm bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-600 shadow-sm shrink-0">
                       @if($user->photo)
-                        <img src="{{ asset('storage/' . $user->photo) }}" alt="">
+                        <img src="{{ asset('storage/' . $user->photo) }}" alt="{{ $user->name }}">
                       @else
-                        {{ strtoupper(substr($user->name, 0, 2)) }}
+                        {{ preg_match('/^[A-Za-z]/', $user->name) ? strtoupper(mb_substr($user->name, 0, 2)) : mb_substr($user->name, 0, 1) }}
                       @endif
                     </div>
                     <div>

@@ -5,18 +5,21 @@
     'breadcrumb' => [],
     'size' => 'default', // default | sm | lg
     'gradient' => false,
+    'fullWidth' => false,
 ])
 
 @php
+    $isAdminContext = $fullWidth || request()->routeIs('admin.*') || request()->routeIs('member.*');
     $paddingClasses = match($size) {
-        'sm' => 'py-6',
+        'sm' => $isAdminContext ? 'pt-1 pb-3' : 'py-6',
         'lg' => 'py-12 md:py-16',
-        default => 'py-8 md:py-10',
+        default => $isAdminContext ? 'pt-2 pb-4' : 'py-8 md:py-10',
     };
+    $containerClasses = $isAdminContext ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 @endphp
 
 <div class="{{ $paddingClasses }} {{ $gradient ? 'bg-gradient-to-br from-deep-green-50 via-white to-neutral-50 rounded-radius-2xl' : '' }}">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="{{ $containerClasses }}">
     {{-- Breadcrumb --}}
     @if(!empty($breadcrumb))
       <div class="mb-4">

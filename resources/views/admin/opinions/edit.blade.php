@@ -12,11 +12,11 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Edit Opinion') }}" description="{{ $opinion->title }}" />
+  <x-page-header title="{{ __('Edit Opinion') }}" description="{{ $opinion->title }}" size="sm" />
 @endsection
 
 @section('content')
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-4xl">
     <form action="{{ route('admin.opinions.update', $opinion) }}" method="POST" class="space-y-6">
       @csrf
       @method('PUT')

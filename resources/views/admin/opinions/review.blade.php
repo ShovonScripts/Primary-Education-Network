@@ -11,7 +11,7 @@
 @endsection
 
 @section('page_header')
-  <div class="flex items-center justify-between">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="min-w-0">
       <h1 class="text-heading font-bold text-text-primary !font-family-display truncate">{{ $opinion->title }}</h1>
       <div class="flex items-center gap-2 mt-0.5">
@@ -19,16 +19,16 @@
         <span class="text-micro text-text-tertiary">{{ __('Submitted') }}: {{ $opinion->submitted_at?->format('j F Y') ?? $opinion->created_at->format('j F Y') }}</span>
       </div>
     </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button @click="openRevisionModal()" class="btn btn-secondary btn-md hidden sm:inline-flex items-center gap-1.5">
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" @click="$dispatch('review-revision')" class="btn btn-secondary btn-md hidden sm:inline-flex items-center gap-1.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
         <span>{{ __('Request Revision') }}</span>
       </button>
-      <button @click="rejectArticle()" class="btn btn-danger btn-md inline-flex items-center gap-1.5">
+      <button type="button" @click="$dispatch('review-reject')" class="btn btn-danger btn-md inline-flex items-center gap-1.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         <span>{{ __('Reject') }}</span>
       </button>
-      <button @click="approveArticle()" class="btn btn-primary btn-md inline-flex items-center gap-1.5">
+      <button type="button" @click="$dispatch('review-approve')" class="btn btn-primary btn-md inline-flex items-center gap-1.5">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         <span>{{ __('Approve') }}</span>
       </button>
@@ -37,9 +37,12 @@
 @endsection
 
 @section('content')
-  <div x-data="reviewScreen()" x-init="init()">
-    <a href="{{ route('admin.opinions') }}" class="btn btn-ghost btn-md btn-icon mb-4" aria-label="{{ __('Back') }}">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  <div x-data="reviewScreen()" x-init="init()"
+       @review-revision.window="openRevisionModal()"
+       @review-reject.window="rejectArticle()"
+       @review-approve.window="approveArticle()">
+    <a href="{{ route('admin.opinions') }}" class="btn btn-ghost btn-sm inline-flex items-center gap-1.5 mb-4">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
       <span>{{ __('Back to list') }}</span>
     </a>
 

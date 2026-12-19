@@ -9,7 +9,7 @@
 @section('page_header')
   <x-page-header title="{{ __('Opinion Management') }}" description="{{ __('Review, approve and publish all opinions') }}" size="sm">
     <x-slot:actions>
-      <button class="btn btn-secondary btn-md">
+      <button type="button" @click="$dispatch('export-opinions')" class="btn btn-secondary btn-md">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>{{ __('Export') }}</span>
       </button>
@@ -21,16 +21,17 @@
   <div
     x-data="opinionsAdmin()"
     x-init="init()"
+    @export-opinions.window="exportCsv()"
     class="space-y-6"
   >
     {{-- Stats Row --}}
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Total') }}</span></div><div class="stat-card-value" x-text="stats.total"></div><div class="stat-card-change positive" x-text="'+' + stats.thisMonth + ' ' + __('This Month')"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Total') }}</span></div><div class="stat-card-value" x-text="stats.total"></div><div class="stat-card-change positive" x-text="'+' + stats.thisMonth + ' {{ __('This Month') }}'"></div></div>
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Pending') }}</span></div><div class="stat-card-value text-warning-600" x-text="stats.pending"></div><div class="stat-card-change neutral" x-text="stats.pending + ' অপেক্ষমাণ'"></div></div>
       <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Drafts') }}</span></div><div class="stat-card-value" x-text="stats.draft"></div><div class="stat-card-change neutral" x-text="stats.draft + ' অসম্পূর্ণ'"></div></div>
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Published') }}</span></div><div class="stat-card-value text-success-600" x-text="stats.published"></div><div class="stat-card-change positive" x-text="'+' + stats.publishedToday + ' ' + __('Today')"></div></div>
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Authors') }}</span></div><div class="stat-card-value" x-text="stats.authors"></div><div class="stat-card-change positive" x-text="'+' + stats.newAuthors + ' ' + __('New')"></div></div>
-      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Rejected') }}</span></div><div class="stat-card-value text-error-600" x-text="stats.rejected"></div><div class="stat-card-change neutral" x-text="__('All Time')"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Published') }}</span></div><div class="stat-card-value text-success-600" x-text="stats.published"></div><div class="stat-card-change positive" x-text="'+' + stats.publishedToday + ' {{ __('Today') }}'"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Authors') }}</span></div><div class="stat-card-value" x-text="stats.authors"></div><div class="stat-card-change positive" x-text="'+' + stats.newAuthors + ' {{ __('New') }}'"></div></div>
+      <div class="stat-card-premium"><div class="stat-card-header"><span class="stat-card-label">{{ __('Rejected') }}</span></div><div class="stat-card-value text-error-600" x-text="stats.rejected"></div><div class="stat-card-change neutral">{{ __('All Time') }}</div></div>
     </div>
 
     {{-- Search + Filters + Bulk Actions --}}
@@ -110,7 +111,7 @@
               <template x-for="article in currentArticles" :key="article.id">
                 <tr :class="selectedIds.includes(article.id) ? 'bg-deep-green-50/30' : 'hover:bg-neutral-50/50'" class="transition-colors group">
                   <td class="px-4 py-3.5">
-                    <input type="checkbox" :value="article.id" x-model="selectedIds" class="form-checkbox">
+                    <input type="checkbox" :value="article.id" x-model.number="selectedIds" class="form-checkbox">
                   </td>
                   <td class="px-4 py-3.5">
                     <div class="flex items-center gap-2">
@@ -217,8 +218,8 @@
 @push('admin-scripts')
 <script>
   window.__opinions = <?php echo json_encode($opinions->map(function ($o) {
-      $authorName = $o->author->name_bn ?? $o->author->name;
-      $initials = preg_match('/^[A-Za-z]/', $authorName) ? strtoupper(substr($authorName, 0, 1)) : mb_substr($authorName, 0, 1);
+      $authorName = $o->author?->name_bn ?? $o->author?->name ?? __('Unknown');
+      $initials = preg_match('/^[A-Za-z]/', $authorName) ? strtoupper(mb_substr($authorName, 0, 1)) : mb_substr($authorName, 0, 1);
       return [
           'id' => $o->id,
           'title' => $o->title,
@@ -236,11 +237,13 @@
 </script>
 <script>
   function opinionsAdmin() {
+    const initialStatus = @js(request('status', 'all'));
+    const validTabs = (@json($tabs) || []).map(t => t.key);
     return {
       search: '',
       filterCategory: '',
       sortOrder: 'newest',
-      activeTab: 'all',
+      activeTab: validTabs.includes(initialStatus) ? initialStatus : 'all',
       currentPage: 1,
       perPage: 15,
       selectedIds: [],
@@ -337,11 +340,27 @@
         } catch { alert('{{ __('Server error') }}'); }
       },
 
+      exportCsv() {
+        const rows = [['ID', 'Title', 'Author', 'Category', 'Status', 'Date']];
+        for (const a of this.filteredArticles) {
+          rows.push([a.id, a.title, a.author, a.category, a.status, a.date]);
+        }
+        const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'opinions-' + new Date().toISOString().slice(0, 10) + '.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+
       renderStatus(status) {
         const map = {
           published: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>প্রকাশিত</span>',
           approved: '<span class="badge badge-sm badge-success"><span class="badge-dot bg-success-500"></span>অনুমোদিত</span>',
           pending: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>বিচারাধীন</span>',
+          revision_requested: '<span class="badge badge-sm badge-warning"><span class="badge-dot bg-warning-500"></span>সংশোধন প্রয়োজন</span>',
           draft: '<span class="badge badge-sm badge-neutral">খসড়া</span>',
           rejected: '<span class="badge badge-sm badge-error"><span class="badge-dot bg-error-500"></span>প্রত্যাখ্যাত</span>',
         };
