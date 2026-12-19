@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\Admin\OpinionController as AdminOpinionController;
 use App\Http\Controllers\Admin\PageSettingController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ResourceCategoryController;
 use App\Http\Controllers\Admin\ResourceController as AdminResourceController;
@@ -329,6 +330,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/page-settings/{pageSetting}/edit', [PageSettingController::class, 'edit'])->name('page-settings.edit');
     Route::put('/page-settings/{pageSetting}', [PageSettingController::class, 'update'])->name('page-settings.update');
 
+    Route::get('/partners', [PartnerController::class, 'index'])->name('partners');
+    Route::get('/partners/create', [PartnerController::class, 'create'])->name('partners.create');
+    Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');
+    Route::get('/partners/{partner}/edit', [PartnerController::class, 'edit'])->name('partners.edit');
+    Route::put('/partners/{partner}', [PartnerController::class, 'update'])->name('partners.update');
+    Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
+    Route::post('/partners/{partner}/toggle-active', [PartnerController::class, 'toggleActive'])->name('partners.toggle-active');
+
     Route::get('/notifications', [AdminNotificationController::class, 'index'])->name('notifications');
     Route::post('/notifications/{id}/read', [AdminNotificationController::class, 'read'])->name('notifications.read');
     Route::post('/notifications/read-all', [AdminNotificationController::class, 'readAll'])->name('notifications.read-all');
@@ -343,5 +352,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     Route::get('/activities', [ActivityController::class, 'index'])->name('activities');
     Route::get('/reports', [ReportController::class, 'index'])->name('reports');
-    Route::get('/search', fn () => view('admin.dashboard'))->name('search');
+    Route::get('/search', function (Request $request) {
+        $q = trim((string) $request->query('q', ''));
+        if ($q !== '') {
+            return redirect()->route('admin.members', ['search' => $q]);
+        }
+
+        return redirect()->route('admin.dashboard');
+    })->name('search');
 });

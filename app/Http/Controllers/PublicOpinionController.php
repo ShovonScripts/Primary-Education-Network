@@ -65,7 +65,7 @@ class PublicOpinionController extends Controller
 
         $related = $this->publicOpinionService->getRelatedOpinions($opinion, limit: 8);
 
-        $authorOpinionCount = $opinion->author->publishedOpinions()->count();
+        $authorOpinionCount = $opinion->author?->publishedOpinions()->count() ?? 0;
 
         $popularOpinions = $this->publicOpinionService->getPopularOpinions(limit: 10);
 

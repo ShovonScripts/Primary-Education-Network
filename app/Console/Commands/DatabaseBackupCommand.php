@@ -30,7 +30,7 @@ class DatabaseBackupCommand extends Command
         $username = $db['username'];
         $password = $db['password'];
 
-        $tempFile = storage_path("app/temp_{$filename}");
+        $tempSqlFile = storage_path("app/temp_db_backup_{$timestamp}.sql");
 
         $command = sprintf(
             'mysqldump --host=%s --port=%s --user=%s %s %s > %s',
@@ -39,12 +39,14 @@ class DatabaseBackupCommand extends Command
             escapeshellarg($username),
             $password ? '--password='.escapeshellarg($password) : '',
             escapeshellarg($database),
-            escapeshellarg($tempFile)
+            escapeshellarg($tempSqlFile)
         );
 
         if ($compress) {
-            $command .= ' && gzip '.escapeshellarg($tempFile);
-            $tempFile .= '.gz';
+            $command .= ' && gzip '.escapeshellarg($tempSqlFile);
+            $tempFile = "{$tempSqlFile}.gz";
+        } else {
+            $tempFile = $tempSqlFile;
         }
 
         $exitCode = 0;

@@ -2134,7 +2134,7 @@
   transition: background-color 0.1s var(--ease-default);
 }
 .list-row-hover:hover {
-  background-color: var(--color-deep-green-50/50);
+  background-color: color-mix(in srgb, var(--color-deep-green-50) 50%, transparent);
 }
 
 /* Gradient text for premium headings */

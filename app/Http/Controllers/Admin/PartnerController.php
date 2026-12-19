@@ -47,6 +47,7 @@ class PartnerController extends Controller
     {
         $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
+        $data['sort_order'] = $data['sort_order'] ?? 0;
         $this->partnerService->create($request->user(), $data);
 
         return redirect()->route('admin.partners')
@@ -62,6 +63,7 @@ class PartnerController extends Controller
     {
         $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
+        $data['sort_order'] = $data['sort_order'] ?? 0;
         $this->partnerService->update($partner, $data);
 
         return redirect()->route('admin.partners')
