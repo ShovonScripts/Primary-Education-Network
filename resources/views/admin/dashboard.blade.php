@@ -42,7 +42,7 @@
       </div>
       <div class="metric-value text-text-primary">{{ number_format($activeUsers) }}</div>
       <div class="flex items-center gap-1.5 mt-1.5 text-xs text-text-tertiary">
-        <span>{{ __('Currently online') }}</span>
+        <span>{{ __('Approved accounts') }}</span>
       </div>
     </div>
     <div class="stat-card-premium">
@@ -66,7 +66,7 @@
       </div>
       <div class="metric-value text-text-primary">{{ number_format($events) }}</div>
       <div class="flex items-center gap-1.5 mt-1.5 text-xs text-soft-blue-600 font-medium">
-        <span>{{ __('This month') }}</span>
+        <span>{{ $upcomingEvents }} {{ __('upcoming') }}</span>
       </div>
     </div>
   </div>
@@ -98,19 +98,19 @@
           </div>
         </div>
         <div class="space-y-1">
-          <a href="{{ route('admin.opinions') }}?tab=pending" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
+          <a href="{{ route('admin.opinions', ['status' => 'pending']) }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
             <span class="text-sm text-text-primary group-hover:text-deep-green-600">{{ __('Awaiting Review') }}</span>
             <span class="badge badge-sm badge-warning">{{ $pendingOpinions }}</span>
           </a>
-          <a href="{{ route('admin.opinions') }}?tab=draft" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
+          <a href="{{ route('admin.opinions', ['status' => 'draft']) }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
             <span class="text-sm text-text-primary group-hover:text-deep-green-600">{{ __('Drafts') }}</span>
             <span class="badge badge-sm badge-neutral">{{ $pendingDraftCount }}</span>
           </a>
-          <a href="{{ route('admin.opinions') }}?tab=published" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
+          <a href="{{ route('admin.opinions', ['status' => 'published']) }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
             <span class="text-sm text-text-primary group-hover:text-deep-green-600">{{ __('Published This Month') }}</span>
             <span class="badge badge-sm badge-success">{{ $publishedThisMonth }}</span>
           </a>
-          <a href="{{ route('admin.opinions') }}?tab=rejected" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
+          <a href="{{ route('admin.opinions', ['status' => 'rejected']) }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-radius-lg hover:bg-neutral-50 transition-colors no-underline group">
             <span class="text-sm text-text-primary group-hover:text-deep-green-600">{{ __('Rejected') }}</span>
             <span class="badge badge-sm badge-error">{{ $rejectedCount }}</span>
           </a>
@@ -162,8 +162,13 @@
             @forelse($recentMembers as $member)
               <tr class="hover:bg-neutral-50/50 transition-colors group">
                 <td class="px-4 py-3.5">
+                  @php
+                    $memberInitials = preg_match('/^[A-Za-z]/', $member->name)
+                      ? strtoupper(mb_substr($member->name, 0, 2))
+                      : mb_substr($member->name, 0, 1);
+                  @endphp
                   <a href="{{ route('admin.members.show', $member) }}" class="flex items-center gap-3 no-underline">
-                    <div class="avatar avatar-sm bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-600 shadow-sm">{{ strtoupper(substr($member->name, 0, 2)) }}</div>
+                    <div class="avatar avatar-sm bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-600 shadow-sm">{{ $memberInitials }}</div>
                     <span class="text-sm font-medium text-text-primary group-hover:text-deep-green-600 transition-colors">{{ $member->name }}</span>
                   </a>
                 </td>

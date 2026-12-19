@@ -18,6 +18,7 @@ class DashboardController extends Controller
         $activeUsers = User::where('status', UserStatus::Active)->count();
         $opinions = Opinion::count();
         $events = Event::count();
+        $upcomingEvents = Event::published()->upcoming()->count();
 
         $pendingOpinions = Opinion::where('status', OpinionStatus::Pending)->count();
         $publishedToday = Opinion::where('status', OpinionStatus::Published)
@@ -28,6 +29,7 @@ class DashboardController extends Controller
 
         $pendingDraftCount = Opinion::where('status', OpinionStatus::Draft)->count();
         $publishedThisMonth = Opinion::where('status', OpinionStatus::Published)
+            ->whereYear('published_at', now()->year)
             ->whereMonth('published_at', now()->month)
             ->count();
         $rejectedCount = Opinion::where('status', OpinionStatus::Rejected)->count();
@@ -43,7 +45,7 @@ class DashboardController extends Controller
             ->get();
 
         return view('admin.dashboard', compact(
-            'totalMembers', 'activeUsers', 'opinions', 'events',
+            'totalMembers', 'activeUsers', 'opinions', 'events', 'upcomingEvents',
             'pendingOpinions', 'publishedToday', 'totalOpinions', 'totalAuthors',
             'pendingDraftCount', 'publishedThisMonth', 'rejectedCount',
             'recentOpinions', 'recentMembers'

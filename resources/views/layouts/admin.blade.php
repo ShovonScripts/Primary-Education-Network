@@ -98,6 +98,11 @@
               'route' => 'admin.page-settings.index',
               'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
             ],
+            'partners' => [
+              'label' => __('Partners'),
+              'route' => 'admin.partners',
+              'icon' => '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            ],
             '_monitor' => ['type' => 'group', 'label' => __('Monitoring')],
             'activities' => [
               'label' => __('Activities'),
@@ -274,8 +279,14 @@
                       aria-haspopup="true"
                       :aria-expanded="open">
 
+                @php
+                  $adminName = auth()->user()?->name ?? '';
+                  $adminInitials = $adminName !== ''
+                    ? (preg_match('/^[A-Za-z]/', $adminName) ? strtoupper(mb_substr($adminName, 0, 2)) : mb_substr($adminName, 0, 1))
+                    : 'AD';
+                @endphp
                 <div class="avatar avatar-sm bg-gradient-to-br from-deep-green-500 to-deep-green-700 text-white shadow-sm" aria-hidden="true">
-                  {{ auth()->user() ? strtoupper(substr(auth()->user()->name, 0, 2)) : 'AD' }}
+                  {{ $adminInitials }}
                 </div>
 
                 <div class="hidden lg:block text-left min-w-0 max-w-[140px]">
