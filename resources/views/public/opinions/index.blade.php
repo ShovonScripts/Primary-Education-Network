@@ -22,9 +22,16 @@
            ============================================================ --}}
       <div class="mt-10 max-w-xl mx-auto">
         @auth
+          @if(auth()->user()->isActive())
+          @php
+            $oldCategoryId = old('category_id', '');
+            $oldCategoryObj = $oldCategoryId ? $allCategories->firstWhere('id', (int) $oldCategoryId) : null;
+            $oldCategoryLabel = $oldCategoryObj ? ($oldCategoryObj->name_bn ?? $oldCategoryObj->name) : 'বিষয় নির্বাচন করুন';
+          @endphp
           <div class="bg-deep-green-900 border border-deep-green-700/50 rounded-2xl text-left"
-               x-data="{ expanded: false, submitting: false }">
-            <form action="{{ route('opinions.quick') }}" method="POST" @submit="submitting = true">
+               x-data="{ expanded: {{ $errors->any() ? 'true' : 'false' }}, submitting: false, categoryError: false }">
+            <form action="{{ route('opinions.quick') }}" method="POST"
+                  @submit="if (!$el.querySelector('input[name=category_id]').value) { $event.preventDefault(); categoryError = true; return; } submitting = true">
               @csrf
 
               {{-- COLLAPSED --}}
@@ -61,14 +68,20 @@
 
                 {{-- Fields --}}
                 <div class="p-5 space-y-4">
-                  <input type="text" name="title" id="qt-title"
-                         placeholder="শিরোনাম"
-                         maxlength="255" required
-                         class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all">
+                  <div>
+                    <input type="text" name="title" id="qt-title"
+                           value="{{ old('title') }}"
+                           placeholder="শিরোনাম"
+                           maxlength="255" required
+                           class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all">
+                    @error('title')
+                      <p class="mt-1.5 text-xs text-red-300">{{ $message }}</p>
+                    @enderror
+                  </div>
 
                   {{-- Category --}}
                   <div class="relative"
-                       x-data="{ open: false, selected: '', selectedLabel: 'বিষয় নির্বাচন করুন' }">
+                       x-data="{ open: false, selected: @js($oldCategoryId), selectedLabel: @js($oldCategoryLabel) }">
                     <button type="button"
                             @click="open = !open"
                             @click.away="open = false"
@@ -84,20 +97,29 @@
                          class="absolute z-[100] top-full left-0 right-0 mt-1.5 rounded-xl bg-deep-green-800 border border-deep-green-600 shadow-xl max-h-56 overflow-y-auto">
                       <template x-for="cat in {{ json_encode($allCategories->map(fn($c) => ['id' => $c->id, 'label' => $c->name_bn ?? $c->name])->values()) }}" :key="cat.id">
                         <button type="button"
-                                @click="selected = cat.id; selectedLabel = cat.label; open = false; $el.closest('.relative').querySelector('input[name=category_id]').value = cat.id"
+                                @click="selected = cat.id; selectedLabel = cat.label; open = false; categoryError = false; $el.closest('.relative').querySelector('input[name=category_id]').value = cat.id"
                                 class="w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition-colors hover:bg-white/[0.08]"
-                                :class="selected === cat.id ? 'text-gold-300 font-medium bg-gold-500/15' : 'text-white/80'">
+                                :class="selected == cat.id ? 'text-gold-300 font-medium bg-gold-500/15' : 'text-white/80'">
                           <span x-text="cat.label"></span>
                         </button>
                       </template>
                     </div>
-                    <input type="hidden" name="category_id" :value="selected" required>
+                    <input type="hidden" name="category_id" :value="selected">
+                    <p x-show="categoryError" x-cloak class="mt-1.5 text-xs text-red-300">অনুগ্রহ করে একটি বিষয় নির্বাচন করুন।</p>
+                    @error('category_id')
+                      <p class="mt-1.5 text-xs text-red-300">{{ $message }}</p>
+                    @enderror
                   </div>
 
-                  <textarea name="content" rows="4"
-                            placeholder="আপনার মতামত লিখুন... (ন্যূনতম ৫০ অক্ষর)"
-                            minlength="50" required
-                            class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all resize-y min-h-[120px] leading-relaxed"></textarea>
+                  <div>
+                    <textarea name="content" rows="4"
+                              placeholder="আপনার মতামত লিখুন... (ন্যূনতম ৫০ অক্ষর)"
+                              minlength="50" required
+                              class="w-full bg-deep-green-800/60 border border-deep-green-600/40 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/20 transition-all resize-y min-h-[120px] leading-relaxed">{{ old('content') }}</textarea>
+                    @error('content')
+                      <p class="mt-1.5 text-xs text-red-300">{{ $message }}</p>
+                    @enderror
+                  </div>
                 </div>
 
                 {{-- Footer --}}
@@ -120,6 +142,11 @@
               </div>
             </form>
           </div>
+          @else
+          <div class="bg-deep-green-900 border border-deep-green-700/40 rounded-2xl px-8 py-6 text-center">
+            <p class="text-sm text-white/75">আপনার অ্যাকাউন্টটি অনুমোদনের অপেক্ষায় আছে। অনুমোদিত হলে আপনি সরাসরি মতামত প্রকাশ করতে পারবেন।</p>
+          </div>
+          @endif
         @else
           {{-- Guest state --}}
           <div class="bg-deep-green-900 border border-deep-green-700/40 rounded-2xl px-8 py-8 text-center">
@@ -153,7 +180,10 @@
 
         {{-- LEFT — FEED (Livewire) --}}
         <div class="lg:col-span-2">
-          <livewire:public.opinion-directory :categories="$categories" :category-id="(string) request('category_id', '')" />
+          <livewire:public.opinion-directory
+            :categories="$categories"
+            :category-id="(string) request('category_id', '')"
+            :author-id="(string) request('author_id', '')" />
         </div>
 
         {{-- RIGHT — SIDEBAR --}}
@@ -208,7 +238,7 @@
                       : mb_substr($author->name, 0, 1);
                   @endphp
                   <a href="{{ route('opinions', ['author_id' => $author->id]) }}"
-                     class="flex items-center gap-3 p-3 rounded-radius-xl transition-colors duration-150 no-underline hover:no-underline hover:bg-surface-secondary">
+                     class="flex items-center gap-3 p-3 rounded-radius-xl transition-colors duration-150 no-underline hover:no-underline {{ request('author_id') == $author->id ? 'bg-deep-green-50 ring-1 ring-deep-green-200' : 'hover:bg-surface-secondary' }}">
                     <div class="w-9 h-9 rounded-full bg-gradient-to-br from-deep-green-100 to-deep-green-200 text-deep-green-700 flex items-center justify-center text-xs font-bold font-display shrink-0">
                       {{ $aInitials }}
                     </div>
@@ -224,16 +254,20 @@
           @endif
 
           {{-- NEWSLETTER --}}
-          <div class="bg-gradient-to-br from-deep-green-50 to-gold-50 rounded-radius-2xl border border-deep-green-100 p-6">
+          <div class="bg-gradient-to-br from-deep-green-50 to-gold-50 rounded-radius-2xl border border-deep-green-100 p-6"
+               x-data="{ subscribed: false }">
             <div class="w-10 h-10 rounded-radius-lg bg-deep-green-100 flex items-center justify-center text-deep-green-600 mb-3">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </div>
             <h3 class="text-heading-sm font-bold !font-family-display text-text-primary">{{ __('আপডেট পান') }}</h3>
             <p class="mt-1 text-body-sm text-text-secondary">{{ __('সপ্তাহে একবার নতুন মতামত ও ইভেন্টের তথ্য।') }}</p>
-            <form class="mt-4 flex gap-2" @submit.prevent="">
+            <form x-show="!subscribed" class="mt-4 flex gap-2" @submit.prevent="subscribed = true">
               <input type="email" placeholder="{{ __('ইমেইল') }}" class="form-input form-input-sm flex-1 min-w-0 text-sm" required>
               <button type="submit" class="btn btn-primary btn-sm shrink-0">{{ __('সাবস্ক্রাইব') }}</button>
             </form>
+            <p x-show="subscribed" x-cloak class="mt-4 text-xs font-medium text-deep-green-700">
+              {{ __('ধন্যবাদ! সাবস্ক্রিপশন সম্পন্ন হয়েছে।') }}
+            </p>
           </div>
 
         </aside>

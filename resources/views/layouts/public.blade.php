@@ -498,10 +498,19 @@
     {{-- Bottom bar --}}
     <div class="border-t border-deep-green-700">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p class="text-xs text-deep-green-300">
-          &copy; {{ date('Y') }} {{ $footerCopyrightText ?: config('app.name', 'Primary Education Network (PEN)') }}.
-          {{ __('All rights reserved.') }}
-        </p>
+        <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-xs text-deep-green-300 text-center sm:text-left">
+          <p>
+            &copy; {{ date('Y') }} {{ $footerCopyrightText ?: config('app.name', 'Primary Education Network (PEN)') }}.
+            {{ __('All rights reserved.') }}
+          </p>
+          <span class="hidden sm:inline text-deep-green-600" aria-hidden="true">&bull;</span>
+          <p>
+            Crafted by
+            <a href="https://prodo.top/" target="_blank" rel="noopener noreferrer" class="text-deep-green-100 hover:text-white font-medium transition-colors no-underline hover:underline">Prodo</a>
+            with
+            <a href="https://www.facebook.com/shovon.5271" target="_blank" rel="noopener noreferrer" class="text-deep-green-100 hover:text-white font-medium transition-colors no-underline hover:underline">Shovon</a>
+          </p>
+        </div>
         <nav aria-label="{{ __('Footer legal navigation') }}" class="flex items-center justify-center gap-2 flex-wrap">
           @php
             $footerLegalLinks = [

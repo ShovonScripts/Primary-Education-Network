@@ -19,13 +19,16 @@ class OpinionDirectory extends Component
     #[Url(as: 'category_id', except: '')]
     public string $categoryId = '';
 
+    #[Url(as: 'author_id', except: '')]
+    public string $authorId = '';
+
     #[Url(except: 'latest')]
     public string $sort = 'latest';
 
     /** @var Collection<int, OpinionCategory> */
     public Collection $categories;
 
-    public function mount(?Collection $categories = null, string $categoryId = ''): void
+    public function mount(?Collection $categories = null, string $categoryId = '', string $authorId = ''): void
     {
         $this->categories = $categories ?? OpinionCategory::where('is_active', true)
             ->withCount(['opinions' => fn ($q) => $q->published()])
@@ -34,6 +37,10 @@ class OpinionDirectory extends Component
 
         if ($categoryId !== '' && $this->categoryId === '') {
             $this->categoryId = $categoryId;
+        }
+
+        if ($authorId !== '' && $this->authorId === '') {
+            $this->authorId = $authorId;
         }
     }
 
@@ -53,11 +60,18 @@ class OpinionDirectory extends Component
         $this->resetPage();
     }
 
+    public function clearAuthor(): void
+    {
+        $this->authorId = '';
+        $this->resetPage();
+    }
+
     public function render()
     {
         $opinions = Opinion::published()
             ->with(['author', 'category'])
             ->when($this->categoryId !== '', fn ($q) => $q->where('category_id', $this->categoryId))
+            ->when($this->authorId !== '', fn ($q) => $q->where('user_id', $this->authorId))
             ->when(trim($this->search) !== '', function ($q) {
                 $term = trim($this->search);
                 $q->where(function ($sub) use ($term) {

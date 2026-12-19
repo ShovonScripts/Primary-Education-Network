@@ -20,7 +20,7 @@
   </div>
 
   {{-- Category filter pills --}}
-  <div class="flex flex-wrap gap-2 mb-8">
+  <div class="flex flex-wrap items-center gap-2 mb-8">
     <button type="button"
             wire:click="setCategory('')"
             class="px-4 py-2 rounded-radius-xl text-caption font-medium transition-all duration-200
@@ -36,6 +36,14 @@
         <span class="text-micro opacity-60">({{ $cat->opinions_count }})</span>
       </button>
     @endforeach
+    @if($authorId !== '')
+      <button type="button"
+              wire:click="clearAuthor"
+              class="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-radius-xl text-caption font-medium bg-gold-50 text-gold-800 border border-gold-200 hover:bg-gold-100 transition-colors">
+        <span>{{ __('লেখক ফিল্টার সরান') }}</span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    @endif
   </div>
 
   {{-- Feed cards --}}
