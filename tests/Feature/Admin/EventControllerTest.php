@@ -302,7 +302,7 @@ class EventControllerTest extends TestCase
         $response->assertStatus(200);
         $content = $response->getContent();
         $this->assertStringContainsString('Name', $content);
-        $this->assertStringContainsString('ইমেইল', $content);
+        $this->assertStringContainsString('Email', $content);
     }
 
     public function test_guest_cannot_export_participants(): void
