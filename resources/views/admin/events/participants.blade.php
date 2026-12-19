@@ -12,7 +12,7 @@
 @endsection
 
 @section('page_header')
-  <x-page-header title="{{ __('Participants') }}" description="{{ $event->title }}">
+  <x-page-header title="{{ __('Participants') }}" description="{{ $event->title }}" size="sm">
     <x-slot:actions>
       <a href="{{ route('admin.events.participants.export', $event) }}" class="btn btn-primary btn-sm">
         {{ __('Export CSV') }}
@@ -22,18 +22,18 @@
 @endsection
 
 @section('content')
-  <div class="grid grid-cols-3 gap-4 mb-6">
-    <div class="card card-bordered p-4">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+    <div class="stat-card-premium">
       <p class="text-2xl font-bold text-text-primary">{{ $stats['total'] }}</p>
-      <p class="text-sm text-text-secondary">{{ __('Total') }}</p>
+      <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider mt-1">{{ __('Total') }}</p>
     </div>
-    <div class="card card-bordered p-4">
-      <p class="text-2xl font-bold text-blue-600">{{ $stats['registered'] }}</p>
-      <p class="text-sm text-text-secondary">{{ __('Registered') }}</p>
+    <div class="stat-card-premium">
+      <p class="text-2xl font-bold text-soft-blue-600">{{ $stats['registered'] }}</p>
+      <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider mt-1">{{ __('Registered') }}</p>
     </div>
-    <div class="card card-bordered p-4">
-      <p class="text-2xl font-bold text-green-600">{{ $stats['attended'] }}</p>
-      <p class="text-sm text-text-secondary">{{ __('Attended') }}</p>
+    <div class="stat-card-premium">
+      <p class="text-2xl font-bold text-success-600">{{ $stats['attended'] }}</p>
+      <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider mt-1">{{ __('Attended') }}</p>
     </div>
   </div>
 
@@ -42,7 +42,7 @@
       @forelse ($event->registrations as $registration)
         <div class="px-6 py-4 flex items-center justify-between">
           <div>
-            <p class="font-medium text-text-primary">{{ $registration->user->name }}</p>
+            <p class="font-medium text-text-primary">{{ $registration->user?->name ?? __('Unknown') }}</p>
             <div class="flex items-center gap-3 mt-0.5 text-sm text-text-secondary">
               <span>{{ $registration->user->email }}</span>
               @if ($registration->user->mobile)

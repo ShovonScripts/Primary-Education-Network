@@ -11,11 +11,11 @@
 @endsection
 
 @section('page_header')
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div>
-        <h1 class="text-2xl font-bold font-display text-text-primary">{{ $event->title }}</h1>
-        <div class="flex items-center gap-2 mt-1">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="min-w-0">
+        <h1 class="text-2xl font-bold font-display text-text-primary truncate">{{ $event->title }}</h1>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
           <x-status-badge :status="$event->status->value ?? $event->status" size="sm" />
           @if ($event->is_featured)
             <span class="badge badge-sm badge-gold">{{ __('Featured') }}</span>
@@ -23,7 +23,7 @@
         </div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
       <a href="{{ route('admin.events.edit', $event) }}" class="btn btn-primary btn-sm">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
         {{ __('Edit') }}

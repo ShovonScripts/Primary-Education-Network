@@ -21,7 +21,7 @@
   <div x-data="eventManager()" x-init="init()" class="space-y-6">
     {{-- Stats Row --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="stat-card-premium">
+      <a href="{{ route('admin.events') }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-deep-green-50 to-deep-green-100 text-deep-green-600 flex items-center justify-center shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -31,8 +31,8 @@
             <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Total Events') }}</p>
           </div>
         </div>
-      </div>
-      <div class="stat-card-premium">
+      </a>
+      <a href="{{ route('admin.events', ['status' => 'published']) }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-success-50 to-success-100 text-success-600 flex items-center justify-center shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -42,7 +42,7 @@
             <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Published') }}</p>
           </div>
         </div>
-      </div>
+      </a>
       <div class="stat-card-premium">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-soft-blue-50 to-soft-blue-100 text-soft-blue-600 flex items-center justify-center shadow-sm">
@@ -54,7 +54,7 @@
           </div>
         </div>
       </div>
-      <div class="stat-card-premium">
+      <a href="{{ route('admin.events', ['status' => 'draft']) }}" class="stat-card-premium block no-underline hover:no-underline">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-radius-lg bg-gradient-to-br from-warning-50 to-warning-100 text-warning-600 flex items-center justify-center shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -64,7 +64,7 @@
             <p class="text-xs text-text-tertiary font-medium uppercase tracking-wider">{{ __('Drafts') }}</p>
           </div>
         </div>
-      </div>
+      </a>
     </div>
 
     {{-- Filters --}}
@@ -98,10 +98,10 @@
             </select>
           </div>
           <input type="hidden" name="dir" value="{{ request('dir', 'desc') }}">
-          <div class="flex items-center gap-2 pb-0.5">
-            <button type="submit" class="btn btn-primary btn-sm">{{ __('Filter') }}</button>
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn btn-primary btn-md">{{ __('Filter') }}</button>
             @if (request()->anyFilled(['search', 'status', 'sort']))
-              <a href="{{ route('admin.events') }}" class="btn btn-ghost btn-sm">{{ __('Clear') }}</a>
+              <a href="{{ route('admin.events') }}" class="btn btn-ghost btn-md">{{ __('Clear') }}</a>
             @endif
           </div>
         </form>
@@ -197,7 +197,7 @@
                   <span class="text-xs text-text-tertiary">{{ $event->capacity ? __(':cap max', ['cap' => $event->capacity]) : __('Unlimited') }}</span>
                 </td>
                 <td class="px-4 py-3.5 text-center">
-                  <div class="flex items-center justify-center gap-1.5">
+                  <div class="flex flex-wrap items-center justify-center gap-1.5">
                     <x-status-badge :status="$event->status->value" size="sm" />
                     @if ($event->is_featured)
                       <span class="badge badge-sm badge-gold">{{ __('Featured') }}</span>
@@ -214,10 +214,13 @@
                     <a href="{{ route('admin.events.review', $event) }}" class="action-btn" title="{{ __('Review') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </a>
+                    <a href="{{ route('admin.events.edit', $event) }}" class="action-btn" title="{{ __('Edit') }}">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </a>
                     <button @click="toggleFeatured({{ $event->id }})" class="action-btn {{ $event->is_featured ? 'text-amber-500 active' : '' }}" title="{{ $event->is_featured ? __('Unfeature') : __('Feature') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     </button>
-                    <a href="{{ route('admin.events.participants', $event) }}" class="action-btn opacity-0 group-hover:opacity-100 transition-all" title="{{ __('Participants') }}">
+                    <a href="{{ route('admin.events.participants', $event) }}" class="action-btn" title="{{ __('Participants') }}">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </a>
                   </div>
