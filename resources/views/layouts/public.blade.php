@@ -502,11 +502,23 @@
           &copy; {{ date('Y') }} {{ $footerCopyrightText ?: config('app.name', 'Primary Education Network (PEN)') }}.
           {{ __('All rights reserved.') }}
         </p>
-        <div class="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap text-xs text-deep-green-300">
-          <a href="{{ route('privacy') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Privacy Policy') }}</a>
-          <a href="{{ route('terms') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Terms of Service') }}</a>
-          <a href="{{ route('committee') }}" class="hover:text-white transition-colors no-underline hover:no-underline">{{ __('Committee') }}</a>
-        </div>
+        <nav aria-label="{{ __('Footer legal navigation') }}" class="flex items-center justify-center gap-2 flex-wrap">
+          @php
+            $footerLegalLinks = [
+                ['route' => 'privacy', 'label' => __('Privacy Policy')],
+                ['route' => 'terms', 'label' => __('Terms of Service')],
+                ['route' => 'committee', 'label' => __('Committee')],
+            ];
+          @endphp
+          @foreach ($footerLegalLinks as $link)
+            @php $isActive = request()->routeIs($link['route']); @endphp
+            <a href="{{ route($link['route']) }}"
+               @if ($isActive) aria-current="page" @endif
+               class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-150 no-underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 {{ $isActive ? 'bg-deep-green-700/80 text-white border-deep-green-500/60 shadow-sm' : 'bg-deep-green-800/60 text-deep-green-200 border-deep-green-700/70 hover:bg-deep-green-700 hover:text-white hover:border-deep-green-500' }}">
+              {{ $link['label'] }}
+            </a>
+          @endforeach
+        </nav>
       </div>
     </div>
   </footer>
